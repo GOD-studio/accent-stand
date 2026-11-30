@@ -18,6 +18,11 @@
 .notification__title + .notification__text { margin-top: 4px; }
 .notification__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding-top: 12px; }
 .notification__actions .btn .icon { --icon-size: 16px; --icon-stroke-width: 1.2px; }
+/* Только заголовок (без текста и кнопок): иконка и заголовок по центру, поля сверху и снизу равные.
+   В макете у такого варианта остаётся пустой блок кнопок — в коде его нет. */
+.notification:not(:has(.notification__text, .notification__actions)) { align-items: center; padding: 20px 2px 20px 20px; }
+.notification:not(:has(.notification__text, .notification__actions)) .notification__icon { margin-top: 0; }
+.notification:not(:has(.notification__text, .notification__actions)) .notification__body { padding-top: 0; }
 
 /* кнопка закрытия: ButtonClose Small, зона нажатия 44, подложка 24 */
 .notification__close { position: absolute; top: 2px; right: 2px; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: var(--basic-grey-3); }

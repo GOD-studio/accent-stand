@@ -30,7 +30,13 @@
 .banner__price { font-size: var(--typography-h3-size); line-height: var(--typography-h3-line-height); letter-spacing: var(--typography-letter-spacing); }
 .banner__buttons { display: flex; flex-wrap: wrap; gap: 16px; }
 .banner__image { position: absolute; z-index: -1; left: var(--banner-info); right: 0; top: 0; bottom: 0; max-height: 100%; margin: auto; aspect-ratio: 16 / 10; }
+/* Под картинкой — светлая подложка Soft/Brand Red 10: картинка с прозрачным фоном читается на красном и чёрном баннере */
+.banner__image { background: var(--soft-brand-red-10); }
 .banner__image img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* Ghost на цветном фоне берёт цвет текста баннера: на красном и чёрном — белая */
+.banner .btn[data-type="ghost"]:not(:disabled) { color: var(--banner-text); }
+.banner:is([data-background="red"], [data-background="black"], :not([data-background])) .btn[data-type="ghost"]:not(:disabled):hover, .banner__slide:is([data-background="red"], [data-background="black"]) .btn[data-type="ghost"]:not(:disabled):hover { background: var(--static-opacity-stc-white-10); }
+.banner:is([data-background="red"], [data-background="black"], :not([data-background])) .btn[data-type="ghost"]:not(:disabled):active, .banner__slide:is([data-background="red"], [data-background="black"]) .btn[data-type="ghost"]:not(:disabled):active { background: var(--static-opacity-stc-white-20); }
 .banner:where([data-is-image-full-width]) .banner__image { left: auto; width: 448px; max-width: calc(100% - var(--banner-info)); margin: 0; aspect-ratio: auto; }
 
 /* Карусель: поля 32 под стрелки, точки под слайдом */

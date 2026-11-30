@@ -100,9 +100,13 @@
       return h;
     },
     icons: function () {
-      return intro('Иконки', 'В Figma на странице Icon — 4 077 иконок с русскими названиями, размер и толщина линии задаются осью Size Icon (16 · 20 · 24 · 32). В стенд попадают только те, что уже используются в коде.') +
-        '<section class="ds-section"><h3 class="t-h3">В коде сейчас</h3><div class="ds-icons">' + Object.keys(S.ICONS).map(function (k) { return '<figure>' + I(k) + '<figcaption class="t-caption-tight">' + k + '</figcaption></figure>'; }).join('') + '</div></section>' +
-        '<section class="ds-section"><h3 class="t-h3">Размеры</h3><div class="ds-example ds">' + ['16', '20', '24', '32'].map(function (s) { return I('components', s); }).join('') + '</div></section>';
+      return intro('Иконки', 'Все иконки системы — страница Icon в Figma. Размер и толщина линии задаются осью Size Icon. Ищите по названию, по-русски или по-английски; нажатие на иконку копирует её SVG.') +
+        '<section class="ds-section"><div class="ds-icons-bar">' +
+        '<div class="search" data-type="compact"><label class="search__input"><span class="search__icon">' + I('search') + '</span><input class="search__control" type="search" id="icons-q" aria-label="Поиск иконки" placeholder="Поиск: стрелка, календарь, chevron…" autocomplete="off"><button class="search__clear" type="button" id="icons-clear" aria-label="Очистить">' + I('x') + '</button></label></div>' +
+        '<div class="tabs" data-color-theme="gray" role="tablist" aria-label="Размер иконки" id="icons-size">' + ['16', '20', '24', '32'].map(function (s) { return '<button class="tabs__tab" role="tab" data-icon-size="' + s + '" aria-selected="' + (s === iconsState.size) + '">' + s + '</button>'; }).join('') + '</div></div>' +
+        '<div class="chips" id="icons-cats" aria-label="Категории"></div>' +
+        '<p class="ds-note t-paragraph-wide" id="icons-count" aria-live="polite">Загружаю иконки…</p>' +
+        '<div class="ds-icons" id="icons-grid" data-size-icon="' + iconsState.size + '"></div><div id="icons-more" aria-hidden="true"></div></section>';
     },
     illustrations: function () {
       return intro('Иллюстрации', 'Собственных иллюстраций в системе пока нет: в компонентах и макетах на их месте стоит заглушка _Placeholder Image. Когда появятся — будут лежать здесь наборами по темам.') +
@@ -119,6 +123,65 @@
     }
   };
 
+  /* ---------- Иконки: данные подгружаются при открытии страницы, сетка дорисовывается при прокрутке ---------- */
+  var iconsState = { q: '', cat: -1, size: '24', list: [], shown: 0, observer: null }, ICONS_STEP = 240;
+  function norm(t) { return String(t).toLowerCase().replace(/ё/g, 'е'); }
+  function iconSvg(it) {
+    return '<svg viewBox="0 0 24 24">' + (it[4] ? '<path d="' + it[4] + '"/>' : '') + (it[5] ? '<path d="' + it[5] + '" fill="currentColor" stroke="none"/>' : '') + (it[6] ? '<path d="' + it[6] + '" fill="currentColor"/>' : '') + '</svg>';
+  }
+  function iconCode(it) {
+    var w = { '16': '1.2', '20': '1.5', '24': '1.8', '32': '2.4' }[iconsState.size], k = 24 / iconsState.size;
+    return '<svg xmlns="http://www.w3.org/2000/svg" width="' + iconsState.size + '" height="' + iconsState.size + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (Math.round(w * k * 100) / 100) + '" stroke-linecap="round" stroke-linejoin="round">' +
+      (it[4] ? '<path d="' + it[4] + '"/>' : '') + (it[5] ? '<path d="' + it[5] + '" fill="currentColor" stroke="none"/>' : '') + (it[6] ? '<path d="' + it[6] + '" fill="currentColor"/>' : '') + '</svg>';
+  }
+  function iconsMore() {
+    var D = window.ACCENT_ICONS, grid = document.getElementById('icons-grid'); if (!grid) return;
+    var part = iconsState.list.slice(iconsState.shown, iconsState.shown + ICONS_STEP), h = '';
+    part.forEach(function (i) { var it = D.items[i]; h += '<button class="ds-icon" type="button" data-icon="' + i + '" title="' + esc(D.cats[it[0]][0] + ' / ' + it[1] + ' — ' + it[2]) + '"><span class="icon">' + iconSvg(it) + '</span><span class="ds-icon__name t-caption-tight">' + esc(it[1]) + '</span><span class="ds-icon__ru t-caption-tight">' + esc(it[2].split(',')[0]) + '</span></button>'; });
+    grid.insertAdjacentHTML('beforeend', h); iconsState.shown += part.length;
+  }
+  function iconsFilter() {
+    var D = window.ACCENT_ICONS, words = norm(iconsState.q).split(/\s+/).filter(Boolean), list = [];
+    D.items.forEach(function (it, i) {
+      if (iconsState.cat > -1 && it[0] !== iconsState.cat) return;
+      if (words.length) { var hay = it.hay || (it.hay = norm(it[1] + ' ' + it[2] + ' ' + it[3] + ' ' + D.cats[it[0]][0] + ' ' + D.cats[it[0]][1])); for (var w = 0; w < words.length; w++) if (hay.indexOf(words[w]) < 0) return; }
+      list.push(i);
+    });
+    iconsState.list = list; iconsState.shown = 0;
+    document.getElementById('icons-grid').innerHTML = '';
+    document.getElementById('icons-count').textContent = list.length ? 'Найдено: ' + list.length + ' из ' + D.items.length : 'Ничего не найдено. Попробуйте другое слово или сбросьте категорию.';
+    iconsMore();
+  }
+  function iconsCats() {
+    var D = window.ACCENT_ICONS, h = '<button class="chip" type="button" data-cat="-1" aria-pressed="' + (iconsState.cat === -1) + '"><span class="chip__title">Все</span></button>';
+    D.cats.forEach(function (c, i) { h += '<button class="chip" type="button" data-cat="' + i + '" aria-pressed="' + (iconsState.cat === i) + '" title="' + esc(c[1]) + '"><span class="chip__title">' + esc(c[0]) + '</span></button>'; });
+    document.getElementById('icons-cats').innerHTML = h;
+  }
+  function initIcons(root) {
+    function start() {
+      if (!document.getElementById('icons-grid')) return;
+      var q = document.getElementById('icons-q'); q.value = iconsState.q;
+      iconsCats(); iconsFilter();
+      q.addEventListener('input', function () { iconsState.q = q.value; iconsFilter(); });
+      document.getElementById('icons-clear').addEventListener('click', function () { q.value = ''; iconsState.q = ''; iconsFilter(); q.focus(); });
+      document.getElementById('icons-cats').addEventListener('click', function (e) { var c = e.target.closest('[data-cat]'); if (!c) return; iconsState.cat = +c.getAttribute('data-cat'); iconsCats(); iconsFilter(); });
+      document.getElementById('icons-size').addEventListener('click', function (e) { var t = e.target.closest('[data-icon-size]'); if (!t) return; iconsState.size = t.getAttribute('data-icon-size'); document.getElementById('icons-grid').setAttribute('data-size-icon', iconsState.size); this.querySelectorAll('.tabs__tab').forEach(function (b) { b.setAttribute('aria-selected', String(b === t)); }); });
+      document.getElementById('icons-grid').addEventListener('click', function (e) {
+        var b = e.target.closest('[data-icon]'); if (!b) return;
+        if (navigator.clipboard) navigator.clipboard.writeText(iconCode(window.ACCENT_ICONS.items[+b.getAttribute('data-icon')]));
+        b.setAttribute('data-copied', ''); setTimeout(function () { b.removeAttribute('data-copied'); }, 1400);
+      });
+      if (iconsState.observer) iconsState.observer.disconnect();
+      if (window.IntersectionObserver) { iconsState.observer = new IntersectionObserver(function (en) { if (en[0].isIntersecting && iconsState.shown < iconsState.list.length) iconsMore(); }, { rootMargin: '600px' }); iconsState.observer.observe(document.getElementById('icons-more')); }
+      else while (iconsState.shown < iconsState.list.length) iconsMore();
+    }
+    if (window.ACCENT_ICONS) return start();
+    var sc = document.createElement('script'); sc.src = 'icons-data.js?v=' + ICONS_VERSION; sc.onload = start;
+    sc.onerror = function () { var c = document.getElementById('icons-count'); if (c) c.textContent = 'Не удалось загрузить иконки. Обновите страницу.'; };
+    document.head.appendChild(sc);
+  }
+  var ICONS_VERSION = '20261130a';
+
   /* ---------- Сборка страницы ---------- */
   function render() {
     var id = location.hash.replace('#', '') || 'buttons';
@@ -132,6 +195,7 @@
     var body;
     body = FOUND[id] ? FOUND[id]() : componentPage(id);
     var root = document.getElementById('content'); root.innerHTML = body;
+    if (id === 'icons') initIcons(root);
     if (PAGES[id] && PAGES[id].init && (state.view[id] || 'examples') === 'examples') PAGES[id].init(root);
     document.title = 'ACCENT DS · ' + (PAGES[id] ? PAGES[id].title : (FOUNDATIONS.filter(function (f) { return f[0] === id; })[0] || [0, 'Стенд'])[1]);
   }

@@ -34,6 +34,7 @@ python3 -m http.server 8770
 | `ds/pages/<id>.js` | Страница компонента в витрине: примеры, код, таблица свойств |
 | `ds/components.css`, `ds/pages.js` | **Собираются скриптом** `tools/build.py` из `ds/src` и `ds/pages`, руками не править |
 | `ds/stand.css`, `ds/stand.js` | Оболочка стенда: полоса, сайдбар, тема, логотип, иконки |
+| `ds/icons-data.js` | Все иконки страницы Icon из Figma: категория, имя, русские и английские теги, контуры. Подгружается только на странице «Иконки» |
 | `tokens/figma-tokens.json` | Снимок переменных Figma с Code Syntax (копия из репозитория accent-ds) |
 | `tools/build_tokens.py` | Сборка `tokens.css` и `tokens-data.js` из снимка |
 | `tools/build.py` | Сборка `components.css` и `pages.js` |

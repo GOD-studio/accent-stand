@@ -82,9 +82,20 @@ a.list-data:hover { background: var(--system-button-hover-gray); }
 .ds-radii { display: flex; flex-wrap: wrap; gap: 24px; }
 .ds-radius { display: flex; flex-direction: column; gap: 8px; width: 140px; }
 .ds-radius i { display: block; width: 120px; height: 120px; background: var(--basic-grey-0); box-shadow: inset 0 0 0 1px var(--basic-grey-2); }
-.ds-icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 16px; align-self: stretch; }
-.ds-icons figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 16px 8px; border-radius: var(--corner-radius-m); background: var(--basic-grey-0); }
-.ds-icons figcaption { color: var(--basic-grey-4); }
+.ds-icons-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; align-self: stretch; }
+.ds-icons-bar .search { flex: 1 1 320px; max-width: 480px; }
+.ds-icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 12px; align-self: stretch; }
+.ds-icon { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; padding: 16px 8px 12px; border-radius: var(--corner-radius-m); background: var(--basic-grey-0); color: var(--basic-content); text-align: center; }
+.ds-icon:hover { background: var(--basic-grey-1); }
+.ds-icon:focus-visible { outline: 2px solid var(--system-attention); outline-offset: 2px; }
+.ds-icon .icon { height: 32px; width: 32px; margin-bottom: 4px; }
+.ds-icon .icon svg { width: var(--icon-size); height: var(--icon-size); }
+.ds-icon__name, .ds-icon__ru { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ds-icon__ru { color: var(--basic-grey-3); }
+.ds-icon[data-copied] { background: var(--soft-brand-red-10); }
+.ds-icon[data-copied] .ds-icon__ru { visibility: hidden; position: relative; }
+.ds-icon[data-copied] .ds-icon__ru::after { content: "SVG скопирован"; visibility: visible; position: absolute; left: 50%; transform: translateX(-50%); color: var(--basic-brand-red); }
+#icons-more { height: 1px; }
 
 @media (max-width: 1023px) {
   .ds-layout { grid-template-columns: minmax(0, 1fr); }
