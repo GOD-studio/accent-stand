@@ -82,7 +82,7 @@
   'use strict';
   var I = S.icon;
   S.addIcons({ 'user': 'M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2M8 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0' });
-  var PIC = '<span class="avatar" data-type="pic"><img src="../assets/placeholder.png" alt=""></span>';
+  var PIC = '<span class="avatar" data-type="pic"><img src="../assets/placeholder.png?v=2" alt=""></span>';
   function letters(c) { return '<span class="avatar" data-type="letters" data-color="' + c + '">СГ</span>'; }
   function placeholder(c) { return '<span class="avatar" data-type="placeholder" data-color="' + c + '" role="img" aria-label="Нет фото">' + I('user') + '</span>'; }
   S.page('avatar', {
@@ -253,7 +253,7 @@
       '              <div class="banner__top"><span class="info-badge" data-theme="white-gray">' + I('clock') + '<span>Статус</span></span><span class="banner__advertising">#реклама</span></div>\n' +
       '              <div class="banner__text">\n                <h2 class="banner__title">Заголовок баннера</h2>\n                <p class="banner__subtitle">Подзаголовок баннера</p>\n                <p class="banner__coast"><span>от</span><span class="banner__price">0 000 ₽</span></p>\n              </div>\n            </div>\n' +
       '            <div class="banner__buttons">' + buttons(bg) + '</div>\n          </div>\n' +
-      '          <div class="banner__image"><img src="../assets/placeholder-plate.png" alt=""></div>\n        </div>\n      </article>';
+      '          <div class="banner__image"><img src="../assets/placeholder-plate.png?v=2" alt=""></div>\n        </div>\n      </article>';
   }
   function dots(n, type, colors) {
     var d = ''; for (var i = 0; i < n; i++) d += '<span class="banner__dot"' + (i === 0 ? ' aria-current="true"' : '') + '></span>';
@@ -448,7 +448,7 @@
   var STACK_THEME = { onwhite: 'ongray', color: 'oncolor' };   // фон карточки → тема стека
   var BADGE_THEME = { onwhite: 'white', color: 'white' };      // фон карточки → тема счётчика CounterBadge
   function content(o) {
-    if (o.type === 'illustration') return '<img class="card__image" src="../assets/placeholder.png" alt="">';
+    if (o.type === 'illustration') return '<img class="card__image" src="../assets/placeholder.png?v=2" alt="">';
     if (o.type === 'badge') return '<span class="counter-badge" data-type="limitedcount" data-theme="' + (BADGE_THEME[o.theme] || 'red') + '"><span>0/0</span>' + I('bolt') + '</span>';
     if (o.type === 'stack') {
       var it = '<span class="stack__item">' + I('user') + '</span>', t = STACK_THEME[o.theme];
@@ -517,7 +517,7 @@
   var I = S.icon;
   S.addIcons({ 'chevron-left': 'M15 6L9 12L15 18', 'arrow-right': 'M5 12H19M13 6L19 12L13 18' });
   /* карточка слота — компонент Card с иллюстрацией */
-  var CARD = '<a class="card" href="#carousel">\n        <span class="card__content"><img class="card__image" src="../assets/placeholder.png" alt=""></span>\n        <span class="card__text"><span class="card__titles"><span class="card__title">Заголовок карточки</span><span class="card__subtitle">Описание карточки</span></span><span class="card__arrow">' + I('arrow-right') + '</span></span>\n      </a>';
+  var CARD = '<a class="card" href="#carousel">\n        <span class="card__content"><img class="card__image" src="../assets/placeholder.png?v=2" alt=""></span>\n        <span class="card__text"><span class="card__titles"><span class="card__title">Заголовок карточки</span><span class="card__subtitle">Описание карточки</span></span><span class="card__arrow">' + I('arrow-right') + '</span></span>\n      </a>';
   function dots(n) { var d = ''; for (var i = 0; i < n; i++) d += '<span class="carousel__dot"' + (i === 0 ? ' aria-current="true"' : '') + '></span>'; return d; }
   function arrow(theme, dir) { return '<button class="nav-arrow carousel__arrow" type="button" data-theme="' + theme + '" data-direction="' + dir + '" aria-label="' + (dir === 'left' ? 'Назад' : 'Вперёд') + '">' + I('chevron-' + dir) + '</button>'; }
   /* theme light | red · n — число карточек */
@@ -721,6 +721,16 @@
       ['data-state', 'hover · opened · down', '—', 'Только для витрины: показать состояние без наведения']
     ],
     init: function (root) {
+      /* Ряд с прокруткой показывает только целые элементы: ширина подрезается до последнего чипса, который помещается */
+      function fit() {
+        Array.prototype.forEach.call(root.querySelectorAll('.chips[data-scrollable], .chips-suggest[data-scrollable]'), function (el) {
+          el.style.width = '';
+          var max = el.clientWidth, gap = parseFloat(getComputedStyle(el).columnGap) || 0, w = 0, n = 0;
+          Array.prototype.some.call(el.children, function (c) { var cw = c.getBoundingClientRect().width, next = w + (n ? gap : 0) + cw; if (next > max + .5) return true; w = next; n += 1; });
+          if (n && n < el.children.length) el.style.width = Math.ceil(w) + 'px';
+        });
+      }
+      fit(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
       root.addEventListener('click', function (e) {
         var c = e.target.closest('.chips .chip');
         if (!c) return;
@@ -773,7 +783,7 @@
   function view(o) {
     var a = (o.mobile ? ' data-platform="mobile"' : '') + (o.fullscreen ? ' data-is-fullscreen' : '') + (o.full ? ' data-button-full-width' : '') + (o.link === 'text' ? ' data-link-type="text"' : '');
     var buttons = o.noButtons ? '' : '\n  <div class="content-view__actions">\n    <div class="content-view__buttons">\n      ' + h.btn('primary', 'Обновить') + (o.noLink ? '' : '\n      ' + h.btn(o.link === 'text' ? 'ghost' : 'secondary', 'Перейти')) + '\n    </div>\n  </div>';
-    return '<div class="content-view"' + a + '>\n  <div class="content-view__main">\n    <img class="content-view__illustration" src="../assets/placeholder.png" alt="">\n    <div class="content-view__text">\n      <h3 class="content-view__title">Заголовок состояния</h3>\n      <p class="content-view__description">' + TEXT + '</p>\n    </div>\n  </div>' + buttons + '\n</div>';
+    return '<div class="content-view"' + a + '>\n  <div class="content-view__main">\n    <img class="content-view__illustration" src="../assets/placeholder.png?v=2" alt="">\n    <div class="content-view__text">\n      <h3 class="content-view__title">Заголовок состояния</h3>\n      <p class="content-view__description">' + TEXT + '</p>\n    </div>\n  </div>' + buttons + '\n</div>';
   }
   /* ширина варианта в Figma — 360; у полноэкранного ещё и высота 560 */
   function w(html, height) { return '<div style="width:360px' + (height ? ';height:' + height + 'px' : '') + '">\n' + html + '\n</div>'; }
@@ -1046,7 +1056,7 @@
   'use strict';
   var I = S.icon, h = S.h;
   S.addIcons({ 'x': 'M18 6l-12 12M6 6l12 12' });
-  var AVATAR = '<span class="avatar" data-type="pic"><img src="../assets/placeholder.png" alt=""></span>';
+  var AVATAR = '<span class="avatar" data-type="pic"><img src="../assets/placeholder.png?v=2" alt=""></span>';
   var SELECTOR = '<label class="selector"><input type="checkbox" aria-label="Выбрать пункт" checked><span class="selector__box"></span></label>';
   function row(o) { var p = { title: 'Заголовок пункта', sub: 'Подпись пункта', value: '0 000 ₽', valueSub: 'Подпись значения' }; Object.keys(o || {}).forEach(function (k) { p[k] = o[k]; }); return h.listData(p); }
   function box(html, w) { return '<div style="width:' + (w || 472) + 'px;max-width:100%">\n' + html + '\n</div>'; }
@@ -1132,7 +1142,7 @@
       (o.title !== false && !o.outside && !o.image ? '\n    <h3 class="modal-header__title">Заголовок окна</h3>' : '') + (o.close !== false ? '\n    ' + mbtn('close', { attrs: o.closeAttrs }) : '') + '\n  </header>';
     var body = (o.outside ? '<p class="t-paragraph-wide">Тут содержимое окна.</p>' : TEXT) + (o.actions !== false ? '\n    ' + ACTIONS : '');
     var content = '\n  <div class="modal__content">\n    ' + (o.card ? '<div class="modal__card">' + body + '</div>' : body) + '\n  </div>';
-    return '<' + tag + ' class="modal"' + (tag === 'div' ? ' role="dialog" aria-label="Заголовок окна"' : '') + a + '>' + hd + (o.image ? '\n  <img class="modal__image" src="../assets/placeholder.png" alt="">' : '') + content + '\n</' + tag + '>';
+    return '<' + tag + ' class="modal"' + (tag === 'div' ? ' role="dialog" aria-label="Заголовок окна"' : '') + a + '>' + hd + (o.image ? '\n  <img class="modal__image" src="../assets/placeholder.png?v=2" alt="">' : '') + content + '\n</' + tag + '>';
   }
   function screen(o) { return '<div class="modal-overlay" data-platform="mobile" style="width:360px;height:591px">\n' + modal(o) + '\n</div>'; }
   var STATES = ['', 'hover', 'down'];
@@ -2349,7 +2359,7 @@
   'use strict';
   var I = S.icon;
   S.addIcons({ 'user': 'M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2M8 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0' });
-  var INNER = { pic: '<img src="../assets/placeholder.png" alt="">', placeholder: I('user'), serviceicon: I('components') };
+  var INNER = { pic: '<img src="../assets/placeholder.png?v=2" alt="">', placeholder: I('user'), serviceicon: I('components') };
   /* кружок: type pic | placeholder | serviceicon | more; extra — бейдж уведомления внутри кружка */
   function item(type, extra) {
     if (type === 'more') return '<span class="stack__item" data-type="morecount">+2</span>';

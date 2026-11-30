@@ -2,7 +2,7 @@
   'use strict';
   var I = S.icon;
   S.addIcons({ 'user': 'M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2M8 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0' });
-  var INNER = { pic: '<img src="../assets/placeholder.png" alt="">', placeholder: I('user'), serviceicon: I('components') };
+  var INNER = { pic: '<img src="../assets/placeholder.png?v=2" alt="">', placeholder: I('user'), serviceicon: I('components') };
   /* кружок: type pic | placeholder | serviceicon | more; extra — бейдж уведомления внутри кружка */
   function item(type, extra) {
     if (type === 'more') return '<span class="stack__item" data-type="morecount">+2</span>';

@@ -17,7 +17,7 @@
       (o.title !== false && !o.outside && !o.image ? '\n    <h3 class="modal-header__title">Заголовок окна</h3>' : '') + (o.close !== false ? '\n    ' + mbtn('close', { attrs: o.closeAttrs }) : '') + '\n  </header>';
     var body = (o.outside ? '<p class="t-paragraph-wide">Тут содержимое окна.</p>' : TEXT) + (o.actions !== false ? '\n    ' + ACTIONS : '');
     var content = '\n  <div class="modal__content">\n    ' + (o.card ? '<div class="modal__card">' + body + '</div>' : body) + '\n  </div>';
-    return '<' + tag + ' class="modal"' + (tag === 'div' ? ' role="dialog" aria-label="Заголовок окна"' : '') + a + '>' + hd + (o.image ? '\n  <img class="modal__image" src="../assets/placeholder.png" alt="">' : '') + content + '\n</' + tag + '>';
+    return '<' + tag + ' class="modal"' + (tag === 'div' ? ' role="dialog" aria-label="Заголовок окна"' : '') + a + '>' + hd + (o.image ? '\n  <img class="modal__image" src="../assets/placeholder.png?v=2" alt="">' : '') + content + '\n</' + tag + '>';
   }
   function screen(o) { return '<div class="modal-overlay" data-platform="mobile" style="width:360px;height:591px">\n' + modal(o) + '\n</div>'; }
   var STATES = ['', 'hover', 'down'];

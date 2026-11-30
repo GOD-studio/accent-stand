@@ -15,7 +15,7 @@
       '              <div class="banner__top"><span class="info-badge" data-theme="white-gray">' + I('clock') + '<span>Статус</span></span><span class="banner__advertising">#реклама</span></div>\n' +
       '              <div class="banner__text">\n                <h2 class="banner__title">Заголовок баннера</h2>\n                <p class="banner__subtitle">Подзаголовок баннера</p>\n                <p class="banner__coast"><span>от</span><span class="banner__price">0 000 ₽</span></p>\n              </div>\n            </div>\n' +
       '            <div class="banner__buttons">' + buttons(bg) + '</div>\n          </div>\n' +
-      '          <div class="banner__image"><img src="../assets/placeholder-plate.png" alt=""></div>\n        </div>\n      </article>';
+      '          <div class="banner__image"><img src="../assets/placeholder-plate.png?v=2" alt=""></div>\n        </div>\n      </article>';
   }
   function dots(n, type, colors) {
     var d = ''; for (var i = 0; i < n; i++) d += '<span class="banner__dot"' + (i === 0 ? ' aria-current="true"' : '') + '></span>';

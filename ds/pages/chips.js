@@ -88,6 +88,16 @@
       ['data-state', 'hover · opened · down', '—', 'Только для витрины: показать состояние без наведения']
     ],
     init: function (root) {
+      /* Ряд с прокруткой показывает только целые элементы: ширина подрезается до последнего чипса, который помещается */
+      function fit() {
+        Array.prototype.forEach.call(root.querySelectorAll('.chips[data-scrollable], .chips-suggest[data-scrollable]'), function (el) {
+          el.style.width = '';
+          var max = el.clientWidth, gap = parseFloat(getComputedStyle(el).columnGap) || 0, w = 0, n = 0;
+          Array.prototype.some.call(el.children, function (c) { var cw = c.getBoundingClientRect().width, next = w + (n ? gap : 0) + cw; if (next > max + .5) return true; w = next; n += 1; });
+          if (n && n < el.children.length) el.style.width = Math.ceil(w) + 'px';
+        });
+      }
+      fit(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
       root.addEventListener('click', function (e) {
         var c = e.target.closest('.chips .chip');
         if (!c) return;

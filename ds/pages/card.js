@@ -5,7 +5,7 @@
   var STACK_THEME = { onwhite: 'ongray', color: 'oncolor' };   // фон карточки → тема стека
   var BADGE_THEME = { onwhite: 'white', color: 'white' };      // фон карточки → тема счётчика CounterBadge
   function content(o) {
-    if (o.type === 'illustration') return '<img class="card__image" src="../assets/placeholder.png" alt="">';
+    if (o.type === 'illustration') return '<img class="card__image" src="../assets/placeholder.png?v=2" alt="">';
     if (o.type === 'badge') return '<span class="counter-badge" data-type="limitedcount" data-theme="' + (BADGE_THEME[o.theme] || 'red') + '"><span>0/0</span>' + I('bolt') + '</span>';
     if (o.type === 'stack') {
       var it = '<span class="stack__item">' + I('user') + '</span>', t = STACK_THEME[o.theme];

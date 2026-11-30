@@ -3,7 +3,7 @@
   var I = S.icon;
   S.addIcons({ 'chevron-left': 'M15 6L9 12L15 18', 'arrow-right': 'M5 12H19M13 6L19 12L13 18' });
   /* карточка слота — компонент Card с иллюстрацией */
-  var CARD = '<a class="card" href="#carousel">\n        <span class="card__content"><img class="card__image" src="../assets/placeholder.png" alt=""></span>\n        <span class="card__text"><span class="card__titles"><span class="card__title">Заголовок карточки</span><span class="card__subtitle">Описание карточки</span></span><span class="card__arrow">' + I('arrow-right') + '</span></span>\n      </a>';
+  var CARD = '<a class="card" href="#carousel">\n        <span class="card__content"><img class="card__image" src="../assets/placeholder.png?v=2" alt=""></span>\n        <span class="card__text"><span class="card__titles"><span class="card__title">Заголовок карточки</span><span class="card__subtitle">Описание карточки</span></span><span class="card__arrow">' + I('arrow-right') + '</span></span>\n      </a>';
   function dots(n) { var d = ''; for (var i = 0; i < n; i++) d += '<span class="carousel__dot"' + (i === 0 ? ' aria-current="true"' : '') + '></span>'; return d; }
   function arrow(theme, dir) { return '<button class="nav-arrow carousel__arrow" type="button" data-theme="' + theme + '" data-direction="' + dir + '" aria-label="' + (dir === 'left' ? 'Назад' : 'Вперёд') + '">' + I('chevron-' + dir) + '</button>'; }
   /* theme light | red · n — число карточек */

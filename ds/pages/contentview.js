@@ -6,7 +6,7 @@
   function view(o) {
     var a = (o.mobile ? ' data-platform="mobile"' : '') + (o.fullscreen ? ' data-is-fullscreen' : '') + (o.full ? ' data-button-full-width' : '') + (o.link === 'text' ? ' data-link-type="text"' : '');
     var buttons = o.noButtons ? '' : '\n  <div class="content-view__actions">\n    <div class="content-view__buttons">\n      ' + h.btn('primary', 'Обновить') + (o.noLink ? '' : '\n      ' + h.btn(o.link === 'text' ? 'ghost' : 'secondary', 'Перейти')) + '\n    </div>\n  </div>';
-    return '<div class="content-view"' + a + '>\n  <div class="content-view__main">\n    <img class="content-view__illustration" src="../assets/placeholder.png" alt="">\n    <div class="content-view__text">\n      <h3 class="content-view__title">Заголовок состояния</h3>\n      <p class="content-view__description">' + TEXT + '</p>\n    </div>\n  </div>' + buttons + '\n</div>';
+    return '<div class="content-view"' + a + '>\n  <div class="content-view__main">\n    <img class="content-view__illustration" src="../assets/placeholder.png?v=2" alt="">\n    <div class="content-view__text">\n      <h3 class="content-view__title">Заголовок состояния</h3>\n      <p class="content-view__description">' + TEXT + '</p>\n    </div>\n  </div>' + buttons + '\n</div>';
   }
   /* ширина варианта в Figma — 360; у полноэкранного ещё и высота 560 */
   function w(html, height) { return '<div style="width:360px' + (height ? ';height:' + height + 'px' : '') + '">\n' + html + '\n</div>'; }

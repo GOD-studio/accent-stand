@@ -2,7 +2,7 @@
   'use strict';
   var I = S.icon, h = S.h;
   S.addIcons({ 'x': 'M18 6l-12 12M6 6l12 12' });
-  var AVATAR = '<span class="avatar" data-type="pic"><img src="../assets/placeholder.png" alt=""></span>';
+  var AVATAR = '<span class="avatar" data-type="pic"><img src="../assets/placeholder.png?v=2" alt=""></span>';
   var SELECTOR = '<label class="selector"><input type="checkbox" aria-label="Выбрать пункт" checked><span class="selector__box"></span></label>';
   function row(o) { var p = { title: 'Заголовок пункта', sub: 'Подпись пункта', value: '0 000 ₽', valueSub: 'Подпись значения' }; Object.keys(o || {}).forEach(function (k) { p[k] = o[k]; }); return h.listData(p); }
   function box(html, w) { return '<div style="width:' + (w || 472) + 'px;max-width:100%">\n' + html + '\n</div>'; }
