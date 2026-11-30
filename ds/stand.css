@@ -9,8 +9,8 @@ body.stand { min-height: 100vh; background: var(--system-background-gray); }
 
 /* ---------- Главная ---------- */
 .home { display: flex; flex-direction: column; min-height: 100vh; }
-.home__hero { flex: 1 1 auto; min-height: 480px; display: flex; align-items: center; justify-content: center; overflow: hidden; background: var(--system-background-gray); }
-.home__hero img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.home__hero { position: relative; flex: 1 1 auto; min-height: 480px; display: flex; align-items: center; justify-content: center; overflow: hidden; background: var(--system-background-gray); }
+.home__hero img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
 .home__hero-note { display: none; flex-direction: column; align-items: center; gap: 8px; padding: 32px 48px; border-radius: var(--corner-radius-l); box-shadow: inset 0 0 0 1px var(--basic-grey-2); color: var(--basic-grey-3); text-align: center; }
 .home__hero.is-empty img { display: none; }
 .home__hero.is-empty .home__hero-note { display: flex; }
@@ -92,6 +92,7 @@ a.list-data:hover { background: var(--system-button-hover-gray); }
   .ds-rule { display: none; }
   .ds-head { padding: 24px; }
   .ds-content { padding: 32px 24px 48px; }
+  .home__hero { flex: none; min-height: 0; aspect-ratio: 3 / 2; }
   .home__sheet { padding: 24px 16px; }
   .home__tiles { grid-template-columns: minmax(0, 1fr); }
   .ds-type__row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
