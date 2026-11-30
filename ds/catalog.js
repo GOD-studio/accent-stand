@@ -106,7 +106,7 @@
     },
     illustrations: function () {
       return intro('Иллюстрации', 'Собственных иллюстраций в системе пока нет: в компонентах и макетах на их месте стоит заглушка _Placeholder Image. Когда появятся — будут лежать здесь наборами по темам.') +
-        '<section class="ds-section"><h3 class="t-h3">Заглушка</h3><div class="ds-example ds"><img src="../assets/placeholder.png" width="144" height="144" alt="Заглушка картинки"></div></section>';
+        '<section class="ds-section"><h3 class="t-h3">Заглушка</h3><div class="ds-example ds"><img src="../assets/placeholder.png" width="144" height="144" style="object-fit: cover" alt="Заглушка картинки"></div></section>';
     },
     tokens: function () {
       var h = intro('Токены в коде', 'У каждой переменной Figma заполнено поле Code Syntax на трёх платформах — эти же имена стоят в tokens.css. Снимок от ' + T.exported + '.');
