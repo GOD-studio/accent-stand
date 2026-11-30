@@ -459,7 +459,7 @@
   /* o: type icon | illustration | badge | stack · align up · size small · theme onwhite | color · title h3 | caption */
   function card(o) {
     o = o || {};
-    var a = (o.align === 'up' ? ' data-text-aligment="up"' : '') + (o.size === 'small' ? ' data-size="small"' : '') + (o.theme ? ' data-theme="' + o.theme + '"' : '') + (o.title ? ' data-title="' + o.title + '"' : '');
+    var a = (o.align === 'up' ? ' data-text-alignment="up"' : '') + (o.size === 'small' ? ' data-size="small"' : '') + (o.theme ? ' data-theme="' + o.theme + '"' : '') + (o.title ? ' data-title="' + o.title + '"' : '');
     return '<a class="card" href="#card"' + a + '>\n  <span class="card__content">' + content(o) + '</span>\n  <span class="card__text">\n    <span class="card__titles"><span class="card__title">' + (o.title === 'h3' ? '0 000 ₽' : 'Заголовок карточки') + '</span><span class="card__subtitle">Описание карточки</span></span>\n    <span class="card__arrow">' + I('arrow-right') + '</span>\n  </span>\n</a>';
   }
   var TYPES = ['icon', 'illustration', 'badge', 'stack'];
@@ -476,8 +476,8 @@
     title: 'Card', lead: 'Плитка-ссылка на раздел или действие: сверху или снизу — иконка, иллюстрация, метка или стек, рядом заголовок с описанием и стрелка. Тянется на ширину ячейки.',
     sections: [
       { title: 'Содержимое', note: 'ContentType: Icon · Illustration · Badge (счётчик CounterBadge) · Stack. Карточка темы onGray — белая, кладётся на серый фон.', groups: [
-        { label: 'TextAligment Down — текст снизу', surface: 'gray', html: types({}), code: card({}) },
-        { label: 'TextAligment Up — текст сверху', surface: 'gray', html: types({ align: 'up' }), code: card({ align: 'up' }) }
+        { label: 'TextAlignment Down — текст снизу', surface: 'gray', html: types({}), code: card({}) },
+        { label: 'TextAlignment Up — текст сверху', surface: 'gray', html: types({ align: 'up' }), code: card({ align: 'up' }) }
       ] },
       { title: 'Тема', note: 'Theme называет фон под карточкой: onGray — белая карточка на сером, onWhite — серая на белом, Color — тёмная.', groups: [
         { label: 'onWhite', html: types({ theme: 'onwhite' }), code: card({ theme: 'onwhite' }) },
@@ -501,7 +501,7 @@
       ] }
     ],
     props: [
-      ['data-text-aligment', 'down · up', 'down', 'Где текст: снизу (содержимое сверху) или сверху'],
+      ['data-text-alignment', 'down · up', 'down', 'Где текст: снизу (содержимое сверху) или сверху'],
       ['data-theme', 'ongray · onwhite · color', 'ongray', 'Фон под карточкой: белая · серая · тёмная карточка'],
       ['data-size', 'medium · small', 'medium', 'Small — только Mobile: поля 8, минимальная высота 84'],
       ['data-title', 'h5 · h3 · caption', 'h5', 'Стиль заголовка на Mobile; на Desktop всегда H3'],
@@ -946,7 +946,7 @@
   var I = S.icon;
   S.addIcons({ 'rotate-clockwise': 'M4.05 11C4.303 9.071 5.25 7.3 6.715 6.019C8.179 4.737 10.06 4.034 12.006 4.04C13.952 4.046 15.829 4.76 17.286 6.05C18.742 7.34 19.679 9.117 19.92 11.048C20.162 12.978 19.691 14.931 18.597 16.54C17.502 18.148 15.859 19.303 13.975 19.788C12.09 20.272 10.094 20.053 8.359 19.172C6.624 18.291 5.27 16.808 4.55 15M4.05 20V15H9.05' });
   var TITLE = 'Не удалось загрузить данные', TEXT = 'Описание ошибки загрузки: что произошло и что делать дальше.';
-  /* o: dir vertical | horisontal · big · caching · color (on color) · w — ширина примера, как у варианта в Figma */
+  /* o: dir vertical | horizontal · big · caching · color (on color) · w — ширина примера, как у варианта в Figma */
   function el(o) {
     var size = o.caching ? 'xsmall' : (o.big && o.dir === 'vertical' ? 'medium' : 'small');
     var btn = '<button class="btn" type="button" data-type="' + (o.color ? 'secondary' : 'primary') + '" data-size="' + size + '" data-icon-only aria-label="Повторить загрузку">' + I('rotate-clockwise') + '</button>';
@@ -970,25 +970,25 @@
     title: 'ErrorLoad',
     lead: 'Состояние, когда данные не загрузились: коротко сообщает о проблеме и даёт повторить загрузку. Встаёт на место блока, который не пришёл.',
     sections: [
-      { title: 'On base', note: 'На базовом фоне: кнопка Primary. vertical — для блоков с крупными и мелкими заглушками, которые грузятся поэтапно; horisontal — для небольших блоков.',
+      { title: 'On base', note: 'На базовом фоне: кнопка Primary. vertical — для блоков с крупными и мелкими заглушками, которые грузятся поэтапно; horizontal — для небольших блоков.',
         groups: [
           { label: 'vertical · big on · big off', html: row('vertical'), code: el({ dir: 'vertical', big: true }) },
-          { label: 'horisontal · big on · big off · caching on', note: 'caching — рядом с сообщением остаются сохранённые данные: строка с маленькой кнопкой слева.', html: row('horisontal'), code: el({ dir: 'horisontal', big: true }) + '\n\n' + el({ dir: 'horisontal', caching: true }) }
+          { label: 'horizontal · big on · big off · caching on', note: 'caching — рядом с сообщением остаются сохранённые данные: строка с маленькой кнопкой слева.', html: row('horizontal'), code: el({ dir: 'horizontal', big: true }) + '\n\n' + el({ dir: 'horizontal', caching: true }) }
         ] },
       { title: 'On color', note: 'На цветной подложке: текст белый, кнопка Secondary с тенью.',
         groups: [
           { label: 'vertical · big on · big off', layout: 'column', html: onColor(row('vertical', true)), code: el({ dir: 'vertical', big: true, color: true }) },
-          { label: 'horisontal · big on · big off · caching on', layout: 'column', html: onColor(row('horisontal', true)), code: el({ dir: 'horisontal', big: true, color: true }) }
+          { label: 'horizontal · big on · big off · caching on', layout: 'column', html: onColor(row('horizontal', true)), code: el({ dir: 'horizontal', big: true, color: true }) }
         ] },
       { title: 'Platform Mobile', note: 'На Mobile меняется только заголовок крупного варианта: H3 18 / 24 вместо 20 / 28.',
         groups: [
-          { label: 'vertical · horisontal', html: onBase(row('vertical', false, true) + '\n' + row('horisontal', false, true), true), code: '<div data-platform="mobile">\n' + el({ dir: 'vertical', big: true }) + '\n</div>' }
+          { label: 'vertical · horizontal', html: onBase(row('vertical', false, true) + '\n' + row('horizontal', false, true), true), code: '<div data-platform="mobile">\n' + el({ dir: 'vertical', big: true }) + '\n</div>' }
         ] }
     ],
     props: [
-      ['data-cardinal-direction', 'vertical · horisontal', 'vertical', 'Сообщение над кнопкой или в строку с ней'],
+      ['data-cardinal-direction', 'vertical · horizontal', 'vertical', 'Сообщение над кнопкой или в строку с ней'],
       ['data-big', 'атрибут', '—', 'Крупный вариант: поля 16, заголовок H3 и описание; в vertical кнопка Medium'],
-      ['data-caching', 'атрибут', '—', 'Строка с кнопкой ExtraSmall слева — когда рядом показаны сохранённые данные (только horisontal, без big)'],
+      ['data-caching', 'атрибут', '—', 'Строка с кнопкой ExtraSmall слева — когда рядом показаны сохранённые данные (только horizontal, без big)'],
       ['data-background', 'on-color', 'on base', 'Для цветной подложки: белый текст; кнопку ставят Secondary'],
       ['.btn', 'primary · secondary', 'primary', 'Кнопка «повторить» — Button с одной иконкой, нужен aria-label'],
       ['data-platform', 'mobile', 'по ширине экрана', 'Размер заголовка big по токену Typography/H3']

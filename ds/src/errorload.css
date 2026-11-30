@@ -1,4 +1,4 @@
-/* ---------- ErrorLoad (✅ ErrorLoad): Platform mobile | 768+ · cardinal direction vertical | horisontal · big · caching · background on base | on color ----------
+/* ---------- ErrorLoad (✅ ErrorLoad): Platform mobile | 768+ · cardinal direction vertical | horizontal · big · caching · background on base | on color ----------
    Состояние ошибки загрузки: сообщение и кнопка «повторить» (Button с иконкой). Тянется на ширину ячейки.
    По умолчанию — vertical, малый: заголовок H5 и кнопка Small. data-big — поля 16, заголовок H3 и описание;
    data-caching — строка с кнопкой ExtraSmall слева (рядом показаны сохранённые данные).
@@ -11,10 +11,10 @@
 .error-load[data-big] { padding: 16px; }
 .error-load[data-big] .error-load__title { font-size: var(--typography-h3-size); line-height: var(--typography-h3-line-height); letter-spacing: var(--typography-letter-spacing); }
 
-.error-load[data-cardinal-direction="horisontal"] { flex-direction: row; text-align: left; }
-.error-load[data-cardinal-direction="horisontal"] .error-load__text { align-self: auto; flex: 0 1 auto; }
-.error-load[data-cardinal-direction="horisontal"][data-big] { gap: 8px; }
-.error-load[data-cardinal-direction="horisontal"][data-big] .error-load__text { flex: 1 1 0; }
+.error-load[data-cardinal-direction="horizontal"] { flex-direction: row; text-align: left; }
+.error-load[data-cardinal-direction="horizontal"] .error-load__text { align-self: auto; flex: 0 1 auto; }
+.error-load[data-cardinal-direction="horizontal"][data-big] { gap: 8px; }
+.error-load[data-cardinal-direction="horizontal"][data-big] .error-load__text { flex: 1 1 0; }
 
 .error-load[data-caching] { gap: 8px; }
 .error-load[data-caching] .error-load__title { font-size: 12px; line-height: 14px; font-weight: 400; }

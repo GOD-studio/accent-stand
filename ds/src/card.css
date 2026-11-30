@@ -1,4 +1,4 @@
-/* ---------- Card (✅ Card · Card [beta]): Platform mobile | desktop · TextAligment down | up · ContentType stack | icon | illustration | badge · Size small | medium · Theme ongray | onwhite | color ----------
+/* ---------- Card (✅ Card · Card [beta]): Platform mobile | desktop · TextAlignment down | up · ContentType stack | icon | illustration | badge · Size small | medium · Theme ongray | onwhite | color ----------
    Плитка-ссылка: слот содержимого (.card__content) и текст со стрелкой (.card__text, в Figma .Elements/CardText).
    Тянется на ширину ячейки. Theme — фон, на котором лежит карточка: ongray — белая, onwhite — серая, color — тёмная.
    Size small есть только на Mobile. Title (ось CardText): h5 | h3 | caption — на Desktop заголовок всегда H3 */
@@ -14,19 +14,19 @@
 .card[data-size="small"] { --card-pad: 8px; --card-min: 84px; --card-gap: 8px; }
 .card[data-theme="onwhite"] { background: var(--basic-grey-0); }
 .card[data-theme="color"] { background: var(--basic-content); color: var(--static-stc-white); }
-.card[data-text-aligment="up"] { flex-direction: column-reverse; }
+.card[data-text-alignment="up"] { flex-direction: column-reverse; }
 .card:focus-visible { outline: 2px solid var(--system-attention); outline-offset: 2px; }
 
 /* Слот содержимого: иконка на плашке, иллюстрация, бейдж или стек */
 .card__content { display: flex; align-items: flex-start; padding-bottom: var(--card-gap); }
-.card[data-text-aligment="up"] .card__content { padding: var(--card-gap) 0 0; }
+.card[data-text-alignment="up"] .card__content { padding: var(--card-gap) 0 0; }
 .card__icon { display: flex; align-items: center; flex: none; padding: 4px; border-radius: var(--corner-radius-s); background: var(--soft-brand-red-10); color: var(--basic-brand-red); }
 .card__icon .icon { --icon-size: 32px; --icon-stroke-width: 2.4px; }
 .card[data-size="small"] .card__icon .icon { --icon-size: 20px; --icon-stroke-width: 1.5px; }
 .card[data-theme="onwhite"] .card__icon { background: var(--basic-base); }
 .card[data-theme="color"] .card__icon { background: var(--static-opacity-stc-white-20); color: var(--static-stc-white); }
 .card__image { display: block; flex: none; width: var(--card-image); height: var(--card-image); object-fit: cover; }
-.card[data-text-aligment="up"] .card__image { width: var(--card-image-up); height: var(--card-image-up); }
+.card[data-text-alignment="up"] .card__image { width: var(--card-image-up); height: var(--card-image-up); }
 
 /* Текст карточки: заголовок, описание, стрелка */
 .card__text { display: flex; align-items: center; gap: 4px; }

@@ -180,7 +180,7 @@
     sc.onerror = function () { var c = document.getElementById('icons-count'); if (c) c.textContent = 'Не удалось загрузить иконки. Обновите страницу.'; };
     document.head.appendChild(sc);
   }
-  var ICONS_VERSION = '20261130a';
+  var ICONS_VERSION = '20261130b';
 
   /* ---------- Сборка страницы ---------- */
   function render() {

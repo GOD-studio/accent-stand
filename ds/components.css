@@ -585,7 +585,7 @@
 .calendar__week[data-size="small"] .calendar__day[data-state="start"] { border-radius: var(--corner-radius-l) 0 0 var(--corner-radius-l); }
 .calendar__week[data-size="small"] .calendar__day[data-state="end"] { border-radius: 0 var(--corner-radius-l) var(--corner-radius-l) 0; }
 
-/* ---------- Card (✅ Card · Card [beta]): Platform mobile | desktop · TextAligment down | up · ContentType stack | icon | illustration | badge · Size small | medium · Theme ongray | onwhite | color ----------
+/* ---------- Card (✅ Card · Card [beta]): Platform mobile | desktop · TextAlignment down | up · ContentType stack | icon | illustration | badge · Size small | medium · Theme ongray | onwhite | color ----------
    Плитка-ссылка: слот содержимого (.card__content) и текст со стрелкой (.card__text, в Figma .Elements/CardText).
    Тянется на ширину ячейки. Theme — фон, на котором лежит карточка: ongray — белая, onwhite — серая, color — тёмная.
    Size small есть только на Mobile. Title (ось CardText): h5 | h3 | caption — на Desktop заголовок всегда H3 */
@@ -601,19 +601,19 @@
 .card[data-size="small"] { --card-pad: 8px; --card-min: 84px; --card-gap: 8px; }
 .card[data-theme="onwhite"] { background: var(--basic-grey-0); }
 .card[data-theme="color"] { background: var(--basic-content); color: var(--static-stc-white); }
-.card[data-text-aligment="up"] { flex-direction: column-reverse; }
+.card[data-text-alignment="up"] { flex-direction: column-reverse; }
 .card:focus-visible { outline: 2px solid var(--system-attention); outline-offset: 2px; }
 
 /* Слот содержимого: иконка на плашке, иллюстрация, бейдж или стек */
 .card__content { display: flex; align-items: flex-start; padding-bottom: var(--card-gap); }
-.card[data-text-aligment="up"] .card__content { padding: var(--card-gap) 0 0; }
+.card[data-text-alignment="up"] .card__content { padding: var(--card-gap) 0 0; }
 .card__icon { display: flex; align-items: center; flex: none; padding: 4px; border-radius: var(--corner-radius-s); background: var(--soft-brand-red-10); color: var(--basic-brand-red); }
 .card__icon .icon { --icon-size: 32px; --icon-stroke-width: 2.4px; }
 .card[data-size="small"] .card__icon .icon { --icon-size: 20px; --icon-stroke-width: 1.5px; }
 .card[data-theme="onwhite"] .card__icon { background: var(--basic-base); }
 .card[data-theme="color"] .card__icon { background: var(--static-opacity-stc-white-20); color: var(--static-stc-white); }
 .card__image { display: block; flex: none; width: var(--card-image); height: var(--card-image); object-fit: cover; }
-.card[data-text-aligment="up"] .card__image { width: var(--card-image-up); height: var(--card-image-up); }
+.card[data-text-alignment="up"] .card__image { width: var(--card-image-up); height: var(--card-image-up); }
 
 /* Текст карточки: заголовок, описание, стрелка */
 .card__text { display: flex; align-items: center; gap: 4px; }
@@ -850,7 +850,7 @@
 .dropdown[data-scroll]::-webkit-scrollbar-thumb { min-height: 48px; border: solid transparent; border-width: 0 8px 0 4px; border-radius: 6px 10px 10px 6px / 2px; background: var(--basic-grey-2); background-clip: padding-box; }
 @supports not selector(::-webkit-scrollbar) { .dropdown[data-scroll] { padding-right: 16px; scrollbar-width: thin; scrollbar-color: var(--basic-grey-2) transparent; } }
 
-/* ---------- ErrorLoad (✅ ErrorLoad): Platform mobile | 768+ · cardinal direction vertical | horisontal · big · caching · background on base | on color ----------
+/* ---------- ErrorLoad (✅ ErrorLoad): Platform mobile | 768+ · cardinal direction vertical | horizontal · big · caching · background on base | on color ----------
    Состояние ошибки загрузки: сообщение и кнопка «повторить» (Button с иконкой). Тянется на ширину ячейки.
    По умолчанию — vertical, малый: заголовок H5 и кнопка Small. data-big — поля 16, заголовок H3 и описание;
    data-caching — строка с кнопкой ExtraSmall слева (рядом показаны сохранённые данные).
@@ -863,10 +863,10 @@
 .error-load[data-big] { padding: 16px; }
 .error-load[data-big] .error-load__title { font-size: var(--typography-h3-size); line-height: var(--typography-h3-line-height); letter-spacing: var(--typography-letter-spacing); }
 
-.error-load[data-cardinal-direction="horisontal"] { flex-direction: row; text-align: left; }
-.error-load[data-cardinal-direction="horisontal"] .error-load__text { align-self: auto; flex: 0 1 auto; }
-.error-load[data-cardinal-direction="horisontal"][data-big] { gap: 8px; }
-.error-load[data-cardinal-direction="horisontal"][data-big] .error-load__text { flex: 1 1 0; }
+.error-load[data-cardinal-direction="horizontal"] { flex-direction: row; text-align: left; }
+.error-load[data-cardinal-direction="horizontal"] .error-load__text { align-self: auto; flex: 0 1 auto; }
+.error-load[data-cardinal-direction="horizontal"][data-big] { gap: 8px; }
+.error-load[data-cardinal-direction="horizontal"][data-big] .error-load__text { flex: 1 1 0; }
 
 .error-load[data-caching] { gap: 8px; }
 .error-load[data-caching] .error-load__title { font-size: 12px; line-height: 14px; font-weight: 400; }
