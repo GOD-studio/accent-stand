@@ -111,7 +111,7 @@ a.list-data:hover { background: var(--system-button-hover-gray); }
   .ds-rule { display: none; }
   .ds-head { padding: 24px; }
   .ds-content { padding: 32px 24px 48px; }
-  .home__hero { flex: none; min-height: 0; aspect-ratio: 3 / 2; }
+  .home__hero { flex: none; min-height: 0; aspect-ratio: 16 / 9; }
   .home__sheet { padding: 24px 16px; }
   .home__tiles { grid-template-columns: minmax(0, 1fr); }
   .ds-type__row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
