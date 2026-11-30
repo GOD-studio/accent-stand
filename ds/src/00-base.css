@@ -99,9 +99,10 @@
    Size: medium | large · tabColorTheme: white | gray | red · data-auto-width="no" — вкладки делят ширину поровну
    Вкладка: aria-selected, :hover, :active (data-state="hover | pressed" — для витрины); иконка слева, .tabs__counter, .notification-badge
    Прокрутка: .tabs__arrow — тень со стрелкой у края (data-side="left" — слева) · data-shimmer · Platform: large на мобильном ниже */
-.tabs { --tabs-pad: 4px; display: inline-flex; align-self: flex-start; align-items: center; height: 44px; padding: var(--tabs-pad); border-radius: var(--corner-radius-l); background: var(--basic-grey-0); flex: none; }
-.tabs[data-color-theme="gray"] { background: var(--basic-grey-1); }
-.tabs[data-color-theme="red"] { background: var(--static-opacity-stc-black-20); }
+.tabs { --tabs-pad: 4px; --tabs-track: var(--basic-grey-0); display: inline-flex; align-self: flex-start; align-items: center; height: 44px; padding: var(--tabs-pad); border-radius: var(--corner-radius-l); background: var(--tabs-track); flex: none; }
+.tabs[data-color-theme="gray"] { --tabs-track: var(--basic-grey-1); }
+/* --tabs-track у красной темы — тот же цвет непрозрачным (20 % чёрного на Brand Red): им стрелка прокрутки закрывает вкладку под собой */
+.tabs[data-color-theme="red"] { --tabs-track: color-mix(in srgb, var(--basic-brand-red) 80%, var(--static-stc-black)); background: var(--static-opacity-stc-black-20); }
 .tabs__tab { display: flex; align-items: center; justify-content: center; gap: 4px; flex: none; height: 36px; padding: 2px 12px; border-radius: var(--corner-radius-m); white-space: nowrap; font-size: 15px; line-height: 24px; font-weight: 500;
   color: color-mix(in srgb, var(--basic-content) 80%, transparent); transition: color .15s, background .15s; }
 .tabs__tab:hover, .tabs__tab[data-state="hover"] { color: var(--basic-content); }
@@ -132,8 +133,8 @@
 .tabs:has(> .tabs__arrow)::-webkit-scrollbar { display: none; }
 .tabs:has(> .tabs__arrow[data-side="left"]:not([hidden])) { padding-left: 0; }
 .tabs__arrow { position: sticky; right: 0; z-index: 1; flex: none; display: flex; align-items: center; width: 32px; height: calc(100% + var(--tabs-pad) * 2); margin: calc(var(--tabs-pad) * -1) 0 calc(var(--tabs-pad) * -1) 4px;
-  color: var(--basic-base); background: linear-gradient(to left, var(--static-opacity-stc-black-5), var(--technical-scrim-color) 64%); }
-.tabs__arrow[data-side="left"] { left: 0; right: auto; order: -1; justify-content: flex-end; margin-left: 0; margin-right: 4px; background: linear-gradient(to right, var(--static-opacity-stc-black-5), var(--technical-scrim-color) 64%); }
+  color: var(--basic-base); background: linear-gradient(to left, var(--static-opacity-stc-black-5), var(--technical-scrim-color) 64%), linear-gradient(to right, transparent, var(--tabs-track) 8px); }
+.tabs__arrow[data-side="left"] { left: 0; right: auto; order: -1; justify-content: flex-end; margin-left: 0; margin-right: 4px; background: linear-gradient(to right, var(--static-opacity-stc-black-5), var(--technical-scrim-color) 64%), linear-gradient(to left, transparent, var(--tabs-track) 8px); }
 .tabs__arrow[hidden] { display: none; }
 .tabs__arrow .icon { --icon-size: 16px; --icon-stroke-width: 1.2px; position: relative; width: 20px; height: 20px; padding: 2px; }
 .tabs__arrow .icon::before { content: ""; position: absolute; inset: 2px; border-radius: var(--corner-radius-full); background: var(--basic-content); }
