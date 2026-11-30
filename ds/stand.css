@@ -65,6 +65,7 @@ a.list-data:hover { background: var(--system-button-hover-gray); }
 .ds-table { width: 100%; border-collapse: collapse; }
 .ds-table th { text-align: left; font-weight: 400; color: var(--basic-grey-3); padding: 10px 12px 10px 0; }
 .ds-table td { padding: 12px 12px 12px 0; border-top: 1px solid var(--basic-grey-1); vertical-align: top; }
+.ds-table td, .ds-table code { overflow-wrap: anywhere; }
 .ds-empty { padding: 48px 0; color: var(--basic-grey-3); }
 
 /* ---------- Страницы основы ---------- */
@@ -97,10 +98,12 @@ a.list-data:hover { background: var(--system-button-hover-gray); }
 .ds-icon[data-copied] .ds-icon__ru::after { content: "SVG скопирован"; visibility: visible; position: absolute; left: 50%; transform: translateX(-50%); color: var(--basic-brand-red); }
 #icons-more { height: 1px; }
 
+/* Уже 1280: широкие примеры листаются внутри своей карточки, страница вбок не едет */
+@media (max-width: 1279px) {
+  .ds-example { overflow-x: auto; overscroll-behavior-x: contain; }
+}
 @media (max-width: 1023px) {
   .ds-layout { grid-template-columns: minmax(0, 1fr); }
-  /* На узком экране широкие примеры и таблицы листаются внутри своей карточки, страница вбок не едет */
-  .ds-example { overflow-x: auto; overscroll-behavior-x: contain; }
   .ds-example[data-layout="column"] > *, .ds-example[data-layout="start"] > * { flex: none; }
   .ds-table { display: block; overflow-x: auto; }
   .ds-link { min-width: 0; } .ds-link code { min-width: 0; overflow-x: auto; white-space: nowrap; }
