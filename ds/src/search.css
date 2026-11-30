@@ -1,0 +1,56 @@
+/* ---------- Search (✅ Search) ----------
+   Type: textfield | compact · Theme: default | white (только compact) · Text configuration: Placeholder | Label | Mask | Input text ·
+   Focused · Verification: no | error | valid · Disabled · Shimmer · SearchArea · булевы NoticeText, Required, Show Icon, Show Result, Show Loader.
+   Type textfield собран на TextField: .search > .textfield + .search__list — для ввода с подсказками в формах.
+   Type compact — поисковая строка высотой 40: .search > .search__input + .search__notice + .search__list.
+   Список общий, см. «Общее для полей с выпадающим списком». */
+
+/* Type textfield: иконка поиска в цвет текста; Show Loader — спиннер на её месте */
+.search .textfield__icon { color: var(--basic-content); }
+.search .textfield:has(input:disabled, textarea:disabled) .textfield__icon { color: var(--basic-grey-2); }
+.search__loader { display: none; align-items: center; justify-content: center; flex: none; width: 32px; height: 32px; }
+.search[data-show-loader] .search__loader { display: flex; }
+.search[data-show-loader] .textfield__icon { display: none; }
+
+/* SearchArea: контрол — textarea, поле растёт по тексту от 60 до 189 */
+.search .textfield__input:has(textarea) { align-items: flex-start; min-height: 60px; max-height: 189px; padding: 10px 16px; }
+.search .textfield__input:has(textarea) .textfield__title { justify-content: flex-end; min-height: 40px; padding-top: 15px; }
+.search .textfield__input:has(textarea) .textfield__label { top: 1px; }
+.search .textfield:has(textarea.textfield__control:placeholder-shown):not(:focus-within, [data-focused]) .textfield__label { top: 8px; }
+.search textarea.textfield__control { width: 100%; height: auto; min-height: 24px; max-height: 144px; margin: 0; padding: 0; field-sizing: content; }
+.search .textfield__input:has(textarea) :is(.textfield__icon, .search__loader) { margin: 4px 0; }
+
+/* Type compact */
+.search__input { display: flex; align-items: center; gap: 12px; height: 40px; padding: 8px 12px; border-radius: var(--corner-radius-m); background: var(--basic-grey-0); color: var(--basic-content); cursor: text; transition: background .15s, box-shadow .15s; }
+.search__icon { display: flex; align-items: center; justify-content: center; flex: none; width: 20px; height: 20px; }
+.search__icon .icon { --icon-size: 16px; --icon-stroke-width: 1.2px; }
+.search__control { flex: 1 1 0; min-width: 0; height: 24px; margin: 0; padding: 0; border: 0; border-radius: 0; outline: 0; background: none; box-shadow: none; appearance: none; font: inherit; font-size: 15px; line-height: 24px; font-weight: 400; color: var(--basic-content); caret-color: var(--basic-brand-red); text-overflow: ellipsis; }
+.search__control::-webkit-search-cancel-button, .search__control::-webkit-search-decoration { display: none; appearance: none; }
+/* Label — Title/H5, в фокусе, при проверке и в недоступном поле — Text/Paragraph */
+.search__control::placeholder { color: var(--basic-grey-3); opacity: 1; font-weight: 500; }
+.search:is(:focus-within, [data-focused], [data-verification], :has(.search__control:disabled)) .search__control::placeholder { font-weight: 400; }
+.search__input .search__loader { width: 16px; height: 16px; }
+.search__clear { display: none; align-items: center; justify-content: center; flex: none; width: 24px; height: 24px; border-radius: var(--corner-radius-s); color: var(--basic-grey-3); cursor: pointer; }
+.search__clear .icon { --icon-size: 24px; --icon-stroke-width: 1.8px; }
+.search__clear:focus-visible { outline: 2px solid var(--system-attention); outline-offset: 2px; }
+.search__notice { padding-top: 4px; font-size: 12px; line-height: 18px; color: var(--basic-grey-3); }
+
+.search:is(:focus-within, [data-focused], :has([aria-expanded="true"])) .search__input { background: var(--basic-grey-1); }
+.search:is(:focus-within, [data-focused], :has([aria-expanded="true"])) .search__clear { display: flex; }
+.search[data-verification="error"] .search__input { box-shadow: inset 0 0 0 1px var(--system-error); }
+.search[data-verification="error"] .search__notice { color: var(--system-error); }
+.search[data-verification="valid"] .search__input { box-shadow: inset 0 0 0 1px var(--system-success); }
+.search:has(.search__control:disabled) .search__input { cursor: default; background: var(--basic-grey-0); }
+.search:has(.search__control:disabled) .search__icon { color: var(--basic-grey-2); }
+.search__control:disabled { color: var(--basic-grey-3); -webkit-text-fill-color: currentColor; opacity: 1; }
+
+/* Theme white: строка на сером фоне */
+.search[data-theme="white"] .search__input { background: var(--basic-base); }
+.search[data-theme="white"]:has(.search__control:disabled) .search__input { background: var(--basic-grey-0); box-shadow: inset 0 0 0 1px var(--basic-grey-2); }
+
+/* Shimmer (compact; у Type textfield — data-shimmer на .textfield) */
+.search[data-shimmer] { pointer-events: none; }
+.search[data-shimmer] .search__input { background: var(--basic-grey-1); box-shadow: none; }
+.search[data-shimmer] .search__input > * { visibility: hidden; }
+.search[data-shimmer] .search__notice { position: relative; min-height: 22px; color: transparent; }
+.search[data-shimmer] .search__notice::before { content: ""; position: absolute; left: 0; bottom: 3px; width: 160px; height: 12px; border-radius: var(--corner-radius-2xl); background: var(--basic-grey-1); }

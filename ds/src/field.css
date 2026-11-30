@@ -1,0 +1,9 @@
+/* ---------- Общее для полей с выпадающим списком: Search, Select, MultipleSelect ----------
+   Список — панель .dropdown (✅ Dropdown) с пунктами .item; её вид задан там, здесь — только место и открытие.
+   Разметка списка: class="dropdown select__list" (или search__list, multiple-select__list); пунктов больше шести — ещё data-scroll.
+   Список стоит вплотную под полем на всю его ширину и открыт, пока у контрола поля aria-expanded="true". */
+.search, .select, .multiple-select { position: relative; display: flex; flex-direction: column; width: 100%; }
+.search__list, .select__list, .multiple-select__list { display: none; position: absolute; z-index: 10; top: 100%; left: 0; right: 0; width: auto; max-width: none; }
+.search:has([aria-expanded="true"]) > .search__list, .select:has([aria-expanded="true"]) > .select__list, .multiple-select:has([aria-expanded="true"]) > .multiple-select__list { display: block; }
+/* пункт, скрытый фильтром по вводу */
+:is(.search__list, .select__list, .multiple-select__list) [hidden] { display: none; }

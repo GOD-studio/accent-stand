@@ -1,0 +1,29 @@
+/* ---------- Header (✅ Header): Type page | card · слоты Badges, Actions, Meta, Tabs ----------
+   Шапка приложения, тянется на ширину области контента.
+   Ряд 1 (.header__nav, 56, Base, тень): хлебные крошки (.breadcrumbs) и справа уведомления с точкой (.notification-badge) и карточка пользователя.
+   Ряд 2 (.header__main, прозрачный): кнопка «назад» (только card), заголовок H2, слот Badges, слот Actions, под ними слот Meta.
+   Ряд 3 (.header__tabs, только card): вкладки (.tabs). Части без содержимого в разметку не ставятся.
+   Если заголовок с метками и действия не помещаются в строку — действия, затем метки переносятся */
+.header { display: flex; flex-direction: column; width: 100%; min-width: 0; color: var(--basic-content); }
+
+.header__nav { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; padding: 8px 24px; background: var(--basic-base); box-shadow: var(--shadow-default); }
+.header__right { display: flex; align-items: center; gap: 16px; min-width: 0; }
+.header__notifications { position: relative; display: flex; flex: none; }
+.header__notifications > .notification-badge { position: absolute; top: -2px; right: -2px; }
+
+/* .Elements/Name card: Avatar 40, имя и подпись */
+.header__name-card { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.header__name-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.header__name { font-size: 15px; line-height: 18px; font-weight: 500; }
+.header__subtitle { font-size: 12px; line-height: 14px; font-weight: 400; color: var(--basic-grey-3); }
+
+.header__main { display: flex; flex-direction: column; gap: 4px; padding: 16px 24px; }
+.header__line { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 40px; }
+.header__title-group { display: flex; align-items: center; gap: 16px; flex: 1 1 auto; min-width: 0; }
+.header__title { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; }
+.header__heading { margin: 0; font-size: var(--typography-h2-size); line-height: var(--typography-h2-line-height); font-weight: 600; letter-spacing: var(--typography-letter-spacing); }
+.header__badges { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.header__actions { display: flex; align-items: center; gap: 16px; flex: none; }
+.header__meta { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 15px; line-height: 18px; font-weight: 400; color: var(--basic-grey-3); }
+.header[data-type="card"] .header__meta { padding-left: 56px; }
+.header__tabs { display: flex; align-items: center; padding: 0 24px; min-width: 0; }

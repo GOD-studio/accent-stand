@@ -1,0 +1,71 @@
+/* ---------- Chip (✅ Chips): чипс-фильтр. platform 768+ | 360 · theme white | gray — data-color-theme · color default | black
+   checked — aria-pressed="true" (или data-checked) · disabled · type default | filter · state default | hover | opened · shimmer — data-shimmer
+   Части: .icon (слот Icon), .chip__caption, .chip__counter, .chip__arrow (show Arrow), .chip__reset (ResetButton), .promo-badge (badge) ---------- */
+.chip { --chip-bg: var(--basic-grey-0); --chip-bg-hover: var(--basic-grey-1); --chip-accent: var(--basic-brand-red); --chip-on-accent: var(--static-stc-white); --chip-counter: var(--basic-grey-3);
+  position: relative; display: inline-flex; align-items: center; gap: 6px; flex: none; height: 40px; padding: 0 20px; border-radius: 20px; background: var(--chip-bg); color: var(--basic-content);
+  font-size: 15px; line-height: 24px; font-weight: 500; white-space: nowrap; transition: background .15s; }
+.chip[data-color-theme="gray"], .chips[data-color-theme="gray"] .chip { --chip-bg: var(--basic-grey-1); --chip-bg-hover: var(--basic-grey-2); }
+.chip[data-color="black"], .chips[data-color="black"] .chip { --chip-accent: var(--basic-content); --chip-on-accent: var(--basic-base); }
+.chip .icon { --icon-size: 16px; --icon-stroke-width: 1.2px; width: 20px; height: 20px; padding: 2px; }
+.chip__counter { line-height: 18px; text-align: center; color: var(--chip-counter); }
+.chip__arrow { display: flex; margin: 0 -6px 0 -2px; }
+.chip__action { display: flex; align-items: center; gap: 6px; }
+.chip__reset { display: flex; align-items: center; gap: 4px; height: 20px; margin: 0 -6px 0 -2px; padding: 0 6px 0 4px; color: inherit; }
+.chip__reset::before { content: ""; width: 1px; height: 20px; background: var(--static-opacity-stc-white-20); }
+.chip .promo-badge { position: absolute; right: 0; top: -16px; }
+.chip:focus-visible, .chip__action:focus-visible, .chip__reset:focus-visible { outline: 2px solid var(--system-attention); outline-offset: 2px; }
+
+.chip:hover, .chip[data-state="hover"], .chip[data-state="opened"], .chip[aria-expanded="true"] { background: var(--chip-bg-hover); }
+.chip[aria-pressed="true"], .chip[data-checked] { --chip-counter: var(--chip-on-accent); background: var(--chip-accent); color: var(--chip-on-accent); }
+.chip:disabled, .chip[aria-disabled="true"] { --chip-counter: var(--basic-grey-2); background: var(--chip-bg); color: var(--basic-grey-3); cursor: default; pointer-events: none; }
+
+/* type filter: только иконка; выбранный — счётчик-плашка, фон чипса не меняется */
+.chip[data-type="filter"][aria-pressed="true"], .chip[data-type="filter"][data-checked] { padding-right: 4px; background: var(--chip-bg); color: var(--basic-content); }
+.chip[data-type="filter"][aria-pressed="true"]:hover, .chip[data-type="filter"][aria-pressed="true"][data-state="hover"], .chip[data-type="filter"][aria-pressed="true"][data-state="opened"] { background: var(--chip-bg-hover); }
+.chip[data-type="filter"] .chip__counter { display: flex; align-items: center; justify-content: center; min-width: 32px; height: 32px; padding: 0 6px; border-radius: var(--corner-radius-2xl); background: var(--chip-accent); color: var(--chip-on-accent); }
+
+.chip[data-shimmer] { width: 157px; padding: 0; background: var(--basic-grey-1); pointer-events: none; }
+.chip[data-shimmer] > * { display: none; }
+
+/* ---------- Chips: ряд чипсов. platform · color · theme — наследуются чипсами · isScrollable — data-scrollable · слот Items ---------- */
+.chips { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; min-width: 0; }
+.chips[data-scrollable], .chips-suggest[data-scrollable] { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+.chips[data-scrollable]::-webkit-scrollbar, .chips-suggest[data-scrollable]::-webkit-scrollbar { display: none; }
+
+/* ---------- ChipsSuggest: ряд быстрых действий и его элемент (.Elements / ChipsSuggest → .chips-suggest__item)
+   Platform 768+ | 360 · Size medium | small · Theme white | gray — data-color-theme · State default | hover | down · WithIcon — есть .icon · Shimmer · isScrollable ---------- */
+.chips-suggest { display: flex; flex-wrap: wrap; gap: 12px; min-width: 0; }
+.chips-suggest__item { display: inline-flex; align-items: center; gap: 6px; flex: none; height: 40px; padding: 4px 12px; border-radius: var(--corner-radius-m); background: var(--basic-base); color: var(--basic-content);
+  font-size: 15px; line-height: 24px; font-weight: 500; white-space: nowrap; transition: background .15s; }
+.chips-suggest__item:has(.icon) { padding-right: 20px; }
+.chips-suggest__item .icon { --icon-size: 16px; --icon-stroke-width: 1.2px; width: 20px; height: 20px; padding: 2px; }
+.chips-suggest__item[data-color-theme="gray"], .chips-suggest[data-color-theme="gray"] .chips-suggest__item { background: var(--basic-grey-0); }
+.chips-suggest__item[data-size="small"], .chips-suggest[data-size="small"] .chips-suggest__item { gap: 4px; height: 32px; padding: 4px 8px; border-radius: var(--corner-radius-s); }
+.chips-suggest__item[data-size="small"]:has(.icon), .chips-suggest[data-size="small"] .chips-suggest__item:has(.icon) { padding-right: 12px; }
+.chips-suggest__item:hover, .chips-suggest__item[data-state="hover"], .chips-suggest .chips-suggest__item:hover, .chips-suggest .chips-suggest__item[data-state="hover"] { background: var(--basic-grey-1); }
+.chips-suggest__item:active, .chips-suggest__item[data-state="down"], .chips-suggest .chips-suggest__item:active, .chips-suggest .chips-suggest__item[data-state="down"] { background: var(--basic-grey-2); }
+.chips-suggest__item:focus-visible { outline: 2px solid var(--system-attention); outline-offset: 2px; }
+.chips-suggest__item[data-shimmer], .chips-suggest .chips-suggest__item[data-shimmer] { width: 130px; padding: 0; background: var(--basic-grey-1); pointer-events: none; }
+.chips-suggest__item[data-shimmer][data-size="small"], .chips-suggest[data-size="small"] .chips-suggest__item[data-shimmer] { width: 114px; }
+.chips-suggest__item[data-shimmer] > * { display: none; }
+
+/* Platform 360: чипсы 32, зазор в рядах 8; ChipsSuggest medium = 32 с текстом 15, small — с текстом 12 */
+@media (max-width: 767px) {
+  .chip { height: 32px; padding: 0 12px; }
+  .chip[data-type="filter"] .chip__counter { min-width: 24px; height: 24px; padding: 0 4px; font-size: 12px; line-height: 14px; }
+  .chip[data-shimmer] { width: 149px; padding: 0; }
+  .chips, .chips-suggest { gap: 8px; }
+  .chips-suggest__item, .chips-suggest .chips-suggest__item { gap: 4px; height: 32px; padding: 4px 8px; border-radius: var(--corner-radius-s); }
+  .chips-suggest__item:has(.icon), .chips-suggest .chips-suggest__item:has(.icon) { padding-right: 12px; }
+  .chips-suggest__item[data-size="small"], .chips-suggest[data-size="small"] .chips-suggest__item { font-size: 12px; line-height: 18px; }
+  .chips-suggest__item[data-shimmer], .chips-suggest .chips-suggest__item[data-shimmer] { width: 114px; padding: 0; }
+}
+[data-platform="mobile"] .chip, .chip[data-platform="mobile"] { height: 32px; padding: 0 12px; }
+[data-platform="mobile"] .chip[data-type="filter"][aria-pressed="true"], .chip[data-platform="mobile"][data-type="filter"][aria-pressed="true"] { padding-right: 4px; }
+[data-platform="mobile"] .chip[data-type="filter"] .chip__counter, .chip[data-platform="mobile"][data-type="filter"] .chip__counter { min-width: 24px; height: 24px; padding: 0 4px; font-size: 12px; line-height: 14px; }
+[data-platform="mobile"] .chip[data-shimmer], .chip[data-platform="mobile"][data-shimmer] { width: 149px; padding: 0; }
+.chips[data-platform="mobile"], .chips-suggest[data-platform="mobile"] { gap: 8px; }
+[data-platform="mobile"] .chips-suggest__item, .chips-suggest__item[data-platform="mobile"] { gap: 4px; height: 32px; padding: 4px 8px; border-radius: var(--corner-radius-s); }
+[data-platform="mobile"] .chips-suggest__item:has(.icon), .chips-suggest__item[data-platform="mobile"]:has(.icon) { padding-right: 12px; }
+[data-platform="mobile"] .chips-suggest__item[data-size="small"], .chips-suggest__item[data-platform="mobile"][data-size="small"], .chips-suggest[data-platform="mobile"][data-size="small"] .chips-suggest__item { font-size: 12px; line-height: 18px; }
+[data-platform="mobile"] .chips-suggest__item[data-shimmer], .chips-suggest__item[data-platform="mobile"][data-shimmer] { width: 114px; padding: 0; }

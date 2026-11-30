@@ -1,0 +1,62 @@
+/* ---------- ToolTip (✅ Tooltip): Platform 768+ | mobile · Size big | small · Placement bottom | top | right | left · colorTheme white | black · hasCloseButton ----------
+   Подсказка со стрелкой. Placement — с какой стороны от цели стоит подсказка: bottom — под целью, стрелка сверху.
+   Габариты блока включают стрелку (12), как у варианта в Figma. Тема black стоит на Static-токенах. */
+.tooltip { --tooltip-bg: var(--basic-base); --tooltip-at: 12px; --tooltip-ar: 0px; --tooltip-ab: 0px; --tooltip-al: 0px;
+  position: relative; display: flex; flex-direction: column; gap: 8px; flex: none; width: 343px; max-width: 100%;
+  padding: calc(16px + var(--tooltip-at)) calc(16px + var(--tooltip-ar)) calc(16px + var(--tooltip-ab)) calc(16px + var(--tooltip-al));
+  color: var(--basic-content); filter: drop-shadow(0 2px 12px rgba(0, 0, 0, .10)); }
+/* тело и стрелка — отдельными слоями под содержимым */
+.tooltip::before { content: ""; position: absolute; z-index: -1; inset: var(--tooltip-at) var(--tooltip-ar) var(--tooltip-ab) var(--tooltip-al); border-radius: var(--corner-radius-l); background: var(--tooltip-bg); }
+.tooltip::after { content: ""; position: absolute; z-index: -1; top: 0; left: calc(50% - 16px); width: 32px; height: 12px; background: var(--tooltip-bg);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 10.82' preserveAspectRatio='none'%3E%3Cpath d='M14.378.715c.852-.955 2.39-.953 3.241.003C20.628 4.1 27.21 10.822 32 10.822H0c4.761 0 11.36-6.725 14.378-10.107Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 10.82' preserveAspectRatio='none'%3E%3Cpath d='M14.378.715c.852-.955 2.39-.953 3.241.003C20.628 4.1 27.21 10.822 32 10.822H0c4.761 0 11.36-6.725 14.378-10.107Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+.tooltip[data-placement="top"] { --tooltip-at: 0px; --tooltip-ab: 12px; }
+.tooltip[data-placement="top"]::after { top: auto; bottom: 0; transform: rotate(180deg); }
+.tooltip[data-placement="right"] { --tooltip-at: 0px; --tooltip-al: 12px; }
+.tooltip[data-placement="right"]::after { top: calc(50% - 6px); left: -10px; transform: rotate(-90deg); }
+.tooltip[data-placement="left"] { --tooltip-at: 0px; --tooltip-ar: 12px; }
+.tooltip[data-placement="left"]::after { top: calc(50% - 6px); left: auto; right: -10px; transform: rotate(90deg); }
+
+.tooltip__title { margin: 0; font-size: 15px; line-height: 18px; font-weight: 500; }
+.tooltip:has(.tooltip__close) .tooltip__title { padding-right: 36px; }
+.tooltip__text { margin: 0; font-size: 15px; line-height: 24px; font-weight: 400; }
+.tooltip__link { display: inline-flex; align-items: flex-start; align-self: flex-start; min-height: 24px; padding-top: 4px; font-size: 15px; line-height: 18px; font-weight: 500; color: var(--basic-brand-red); }
+.tooltip__link .icon { --icon-size: 16px; --icon-stroke-width: 1.2px; width: 20px; height: 20px; padding: 2px; }
+.tooltip__link:focus-visible, .tooltip__close:focus-visible { outline: 2px solid var(--system-attention); outline-offset: 2px; }
+
+/* кнопка закрытия: ButtonClose Small, зона нажатия 44, подложка 24 */
+.tooltip__close { position: absolute; top: calc(4px + var(--tooltip-at)); right: calc(4px + var(--tooltip-ar)); display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: var(--basic-grey-3); }
+.tooltip__close::before { content: ""; position: absolute; inset: 10px; border-radius: var(--corner-radius-s); background: var(--basic-grey-0); transition: background .15s; }
+.tooltip__close:hover::before, .tooltip__close[data-state="hover"]::before { background: var(--basic-grey-1); }
+.tooltip__close:active::before, .tooltip__close[data-state="down"]::before { background: var(--basic-grey-2); }
+.tooltip__close .icon { position: relative; --icon-size: 16px; --icon-stroke-width: 1.2px; }
+
+/* Size small: одна строка названия */
+.tooltip[data-size="small"] { width: 288px; }
+.tooltip[data-size="small"] .tooltip__title { line-height: 24px; padding-right: 0; }
+.tooltip[data-size="small"]:has(.tooltip__close) { padding-right: calc(52px + var(--tooltip-ar)); }
+.tooltip[data-size="small"] .tooltip__close { top: calc(6px + var(--tooltip-at)); }
+
+/* colorTheme black */
+.tooltip[data-color-theme="black"] { --tooltip-bg: var(--static-stc-black); color: var(--static-stc-white); }
+.tooltip[data-color-theme="black"] .tooltip__link { color: var(--static-stc-white); }
+.tooltip[data-color-theme="black"] .tooltip__close { color: color-mix(in srgb, var(--static-stc-white) 80%, transparent); }
+.tooltip[data-color-theme="black"] .tooltip__close::before { background: var(--static-opacity-stc-white-20); }
+.tooltip[data-color-theme="black"] .tooltip__close:hover::before, .tooltip[data-color-theme="black"] .tooltip__close[data-state="hover"]::before { background: var(--static-opacity-stc-white-50); }
+.tooltip[data-color-theme="black"] .tooltip__close:active::before, .tooltip[data-color-theme="black"] .tooltip__close[data-state="down"]::before { background: color-mix(in srgb, var(--static-stc-white) 80%, transparent); }
+
+/* Platform mobile: мелкий текст, действие без стрелки */
+@media (max-width: 767px) {
+  .tooltip__text { font-size: 12px; line-height: 18px; }
+  .tooltip__link { align-items: center; height: 24px; padding: 5px 0; font-size: 12px; line-height: 14px; }
+  .tooltip__link .icon { display: none; }
+  .tooltip[data-size="small"] { width: 256px; }
+  .tooltip[data-size="small"] .tooltip__title { font-size: 12px; line-height: 18px; }
+  .tooltip[data-size="small"] .tooltip__close { top: calc(3px + var(--tooltip-at)); }
+}
+[data-platform="mobile"] .tooltip .tooltip__text, .tooltip[data-platform="mobile"] .tooltip__text { font-size: 12px; line-height: 18px; }
+[data-platform="mobile"] .tooltip .tooltip__link, .tooltip[data-platform="mobile"] .tooltip__link { align-items: center; height: 24px; padding: 5px 0; font-size: 12px; line-height: 14px; }
+[data-platform="mobile"] .tooltip .tooltip__link .icon, .tooltip[data-platform="mobile"] .tooltip__link .icon { display: none; }
+[data-platform="mobile"] .tooltip[data-size="small"], .tooltip[data-platform="mobile"][data-size="small"] { width: 256px; }
+[data-platform="mobile"] .tooltip[data-size="small"] .tooltip__title, .tooltip[data-platform="mobile"][data-size="small"] .tooltip__title { font-size: 12px; line-height: 18px; }
+[data-platform="mobile"] .tooltip[data-size="small"] .tooltip__close, .tooltip[data-platform="mobile"][data-size="small"] .tooltip__close { top: calc(3px + var(--tooltip-at)); }

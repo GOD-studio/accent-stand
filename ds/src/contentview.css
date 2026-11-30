@@ -1,0 +1,27 @@
+/* ---------- ContentView (✅ ContentView): Platform mobile | 768+ · isFullscreen · ButtonFullWidth · LinkType primary | text ----------
+   Экран состояния: иллюстрация 144, заголовок H3, текст и кнопки (Button Medium). Тянется на ширину ячейки.
+   768+ — кнопки в ряд по содержимому; Mobile — в столбик, data-button-full-width растягивает их на ширину блока.
+   data-link-type="text" — вторая кнопка Ghost вместо Secondary. data-is-fullscreen — блок занимает высоту экрана:
+   картинка с текстом по центру, кнопки прижаты к низу */
+.content-view { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 32px; width: 100%; min-width: 0; color: var(--basic-content); text-align: center; }
+.content-view__main { display: flex; flex-direction: column; align-items: center; gap: 24px; align-self: stretch; min-width: 0; }
+.content-view__illustration { display: block; flex: none; width: 144px; height: 144px; object-fit: cover; }
+.content-view__text { display: flex; flex-direction: column; gap: 4px; align-self: stretch; padding: 0 16px; }
+.content-view__title { margin: 0; font-size: var(--typography-h3-size); line-height: var(--typography-h3-line-height); font-weight: 500; letter-spacing: var(--typography-letter-spacing); }
+.content-view__description { margin: 0; font-size: 15px; line-height: 24px; font-weight: 400; }
+.content-view__actions { display: flex; flex-direction: column; align-items: center; gap: 24px; align-self: stretch; min-width: 0; }
+.content-view__buttons { display: flex; align-items: center; justify-content: center; gap: 12px; max-width: 100%; }
+.content-view:where([data-link-type="text"]) .content-view__buttons { gap: 28px; }
+
+.content-view[data-is-fullscreen] { justify-content: flex-start; min-height: 100%; padding: 0 16px; }
+.content-view[data-is-fullscreen] .content-view__main { flex: 1 1 auto; justify-content: center; }
+.content-view[data-is-fullscreen] .content-view__text { padding: 0; }
+.content-view[data-is-fullscreen] .content-view__actions { padding-bottom: 24px; }
+
+/* Mobile: кнопки в столбик */
+@media (max-width: 767px) {
+  .content-view .content-view__buttons { flex-direction: column; gap: 12px; }
+  .content-view[data-button-full-width] .content-view__buttons { align-self: stretch; align-items: stretch; }
+}
+[data-platform="mobile"] .content-view .content-view__buttons, .content-view[data-platform="mobile"] .content-view__buttons { flex-direction: column; gap: 12px; }
+[data-platform="mobile"] .content-view[data-button-full-width] .content-view__buttons, .content-view[data-platform="mobile"][data-button-full-width] .content-view__buttons { align-self: stretch; align-items: stretch; }

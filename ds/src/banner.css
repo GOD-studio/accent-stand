@@ -1,0 +1,111 @@
+/* ---------- Banner (✅ Banner): Platform 1600 | 1280 | 1024 | 768 | 360 · background red | red-light | black | gray · Carousel · paginationTop-in · showNextSlide (mobile only) · isImageFullWidth (desktop only) ----------
+   Промо-баннер: метка, заголовок, подзаголовок, цена, кнопки и картинка. Тянется на ширину ячейки.
+   Desktop — текст слева колонкой (688 · 480 · 368), картинка справа: 16 : 10 по центру, data-is-image-full-width — 448 на всю высоту.
+   768 и 360 — столбик: текст, под ним картинка; на 360 заголовок H2, кнопки в столбик.
+   data-carousel — слайды .banner__slide в прокручиваемом ряду .banner__track, точки и стрелки .nav-arrow (стрелки только на Desktop,
+   стоят в полях блока с вылетом за край слайда). data-pagination-top-in — полоски пагинации внутри слайда, сверху.
+   Фон задаётся на блоке или на отдельном слайде. Необязательные части (метка, #реклама, подзаголовок, цена, картинка) убираются из разметки */
+.banner { --banner-bg: var(--basic-brand-red); --banner-text: var(--static-stc-white); --banner-adv: var(--static-stc-white); --banner-info: 480px;
+  display: flex; flex-direction: column; gap: 24px; width: 100%; min-width: 0; padding-top: 24px; }
+.banner__slide[data-background="red"] { --banner-bg: var(--basic-brand-red); --banner-text: var(--static-stc-white); --banner-adv: var(--static-stc-white); }
+.banner[data-background="red-light"], .banner__slide[data-background="red-light"] { --banner-bg: var(--soft-brand-red-10); --banner-text: var(--basic-content); --banner-adv: var(--static-opacity-stc-black-50); }
+.banner[data-background="gray"], .banner__slide[data-background="gray"] { --banner-bg: var(--basic-grey-0); --banner-text: var(--basic-content); --banner-adv: var(--basic-grey-3); }
+.banner[data-background="black"], .banner__slide[data-background="black"] { --banner-bg: var(--basic-content); --banner-text: var(--static-stc-white); --banner-adv: var(--static-stc-white); }
+/* black стоит на Basic/Content со статичным белым текстом: в тёмной теме фон светлеет — текст переводим на Base */
+[data-theme="dark"] .banner[data-background="black"], [data-theme="dark"] .banner__slide[data-background="black"] { --banner-text: var(--basic-base); --banner-adv: var(--basic-base); }
+
+.banner__body { position: relative; display: flex; flex-direction: column; align-items: center; gap: 32px; min-width: 0; }
+.banner__track { display: flex; gap: 16px; align-self: stretch; min-width: 0; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.banner__track::-webkit-scrollbar { display: none; }
+.banner__slide { position: relative; flex: 0 0 100%; min-width: 0; overflow: hidden; padding-left: 80px; border-radius: var(--corner-radius-xl); background: var(--banner-bg); color: var(--banner-text); scroll-snap-align: start; }
+.banner__content { position: relative; isolation: isolate; display: flex; align-items: center; min-height: 420px; padding: 48px 0; }
+.banner__info { display: flex; flex-direction: column; gap: 32px; flex: none; width: var(--banner-info); max-width: 100%; }
+.banner__text-badge { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.banner__top { display: contents; }
+.banner__advertising { position: absolute; top: 16px; right: 16px; font-size: 12px; line-height: 18px; font-weight: 400; color: var(--banner-adv); }
+.banner__text { display: flex; flex-direction: column; gap: 16px; align-self: stretch; min-width: 0; }
+.banner__title { margin: 0; font-size: var(--typography-h1-size); line-height: var(--typography-h1-line-height); font-weight: 700; letter-spacing: var(--typography-letter-spacing); }
+.banner__subtitle { margin: 0; font-size: 15px; line-height: 24px; font-weight: 500; }
+.banner__coast { display: flex; align-items: baseline; gap: 8px; margin: 0; font-size: 15px; line-height: 24px; font-weight: 500; }
+.banner__price { font-size: var(--typography-h3-size); line-height: var(--typography-h3-line-height); letter-spacing: var(--typography-letter-spacing); }
+.banner__buttons { display: flex; flex-wrap: wrap; gap: 16px; }
+.banner__image { position: absolute; z-index: -1; left: var(--banner-info); right: 0; top: 0; bottom: 0; max-height: 100%; margin: auto; aspect-ratio: 16 / 10; }
+.banner__image img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.banner:where([data-is-image-full-width]) .banner__image { left: auto; width: 448px; max-width: calc(100% - var(--banner-info)); margin: 0; aspect-ratio: auto; }
+
+/* Карусель: поля 32 под стрелки, точки под слайдом */
+.banner:where([data-carousel]) .banner__body { padding: 0 32px; }
+.banner__arrow { position: absolute; top: calc((100% - 40px) / 2 - 32px); z-index: 1; }
+.banner__arrow[data-direction="left"] { left: 0; }
+.banner__arrow[data-direction="right"] { right: 0; }
+.banner:where([data-pagination-top-in]) .banner__arrow { top: calc(50% - 32px); }
+
+/* .Elements/BannerPagination: Type dot | flat · цвета по теме (Brand Red и Grey 2) или статичные — data-static-colors light | dark */
+.banner__pagination { display: flex; align-items: center; gap: 12px; flex: none; }
+.banner__dot { flex: none; width: 8px; height: 8px; border-radius: 4px; background: var(--basic-grey-2); transition: width .15s, background .15s; }
+.banner__dot[aria-current="true"] { width: 24px; background: var(--basic-brand-red); }
+.banner__pagination[data-type="flat"] { align-self: stretch; }
+.banner__pagination[data-type="flat"] .banner__dot { flex: 1 1 0; width: auto; height: 2px; border-radius: 24px; }
+.banner__pagination[data-static-colors="light"] .banner__dot { background: var(--static-opacity-stc-white-50); }
+.banner__pagination[data-static-colors="light"] .banner__dot[aria-current="true"] { background: var(--static-stc-white); }
+.banner__pagination[data-static-colors="dark"] .banner__dot { background: var(--static-opacity-stc-black-10); }
+.banner__pagination[data-static-colors="dark"] .banner__dot[aria-current="true"] { background: var(--static-stc-black); }
+.banner:where([data-pagination-top-in]) .banner__pagination { position: absolute; top: 16px; left: 112px; right: 115px; z-index: 1; }
+.banner:where([data-pagination-top-in]) .banner__advertising { top: 8px; }
+
+/* Platform 1600 и 1024: ширина колонки текста */
+@media (min-width: 1600px) { .banner { --banner-info: 688px; } }
+@media (max-width: 1279px) { .banner { --banner-info: 368px; } }
+[data-platform="desktop"] .banner, .banner[data-platform="desktop"] { --banner-info: 480px; }
+[data-platform="tablet-1024"] .banner, .banner[data-platform="tablet-1024"] { --banner-info: 368px; }
+
+/* Platform 768 и 360: столбик, стрелок нет, #реклама в строке с меткой */
+@media (max-width: 1023px) {
+  .banner .banner__body { padding: 0; }
+  .banner .banner__arrow { display: none; }
+  .banner .banner__slide { display: flex; flex-direction: column; padding: 24px 0 0; }
+  .banner .banner__content { flex-direction: column; align-items: stretch; min-height: 0; padding: 0; }
+  .banner .banner__info { width: auto; padding: 0 24px; }
+  .banner .banner__text-badge { align-items: stretch; }
+  .banner .banner__top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+  .banner .banner__advertising { position: static; }
+  .banner .banner__text { text-align: center; }
+  .banner .banner__coast, .banner .banner__buttons { justify-content: center; }
+  .banner .banner__image { position: static; z-index: auto; flex: none; align-self: center; width: 442px; max-width: 100%; height: 230px; margin: 24px 0 0; aspect-ratio: auto; }
+  .banner[data-pagination-top-in] .banner__slide { padding-top: 16px; }
+  .banner[data-pagination-top-in] .banner__top { flex-direction: column-reverse; }
+  .banner[data-pagination-top-in] .banner__advertising { align-self: flex-end; }
+  .banner[data-pagination-top-in] .banner__pagination { top: 24px; left: 24px; right: 94px; }
+}
+@media (max-width: 767px) {
+  .banner .banner__text { text-align: left; }
+  .banner .banner__title { font-size: var(--typography-h2-size); line-height: var(--typography-h2-line-height); font-weight: 600; }
+  .banner .banner__coast { justify-content: flex-start; }
+  .banner .banner__buttons { flex-direction: column; align-items: flex-start; }
+  .banner .banner__image { width: 288px; height: 150px; }
+  .banner[data-show-next-slide] .banner__slide { flex-basis: calc(100% - 50px); }
+  .banner[data-show-next-slide] .banner__image { width: 100%; }
+}
+/* то же по data-platform — на блоке или на предке */
+:is([data-platform="tablet-768"], [data-platform="mobile"]) .banner__body { padding: 0; }
+:is([data-platform="tablet-768"], [data-platform="mobile"]) .banner__arrow { display: none; }
+:is([data-platform="tablet-768"], [data-platform="mobile"]) .banner__slide { display: flex; flex-direction: column; padding: 24px 0 0; }
+:is([data-platform="tablet-768"], [data-platform="mobile"]) .banner__content { flex-direction: column; align-items: stretch; min-height: 0; padding: 0; }
+:is([data-platform="tablet-768"], [data-platform="mobile"]) .banner__info { width: auto; padding: 0 24px; }
+:is([data-platform="tablet-768"], [data-platform="mobile"]) .banner__text-badge { align-items: stretch; }
+:is([data-platform="tablet-768"], [data-platform="mobile"]) .banner__top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+:is([data-platform="tablet-768"], [data-platform="mobile"]) .banner__advertising { position: static; }
+:is([data-platform="tablet-768"], [data-platform="mobile"]) .banner__text { text-align: center; }
+:is([data-platform="tablet-768"], [data-platform="mobile"]) :is(.banner__coast, .banner__buttons) { justify-content: center; }
+:is([data-platform="tablet-768"], [data-platform="mobile"]) .banner__image { position: static; z-index: auto; flex: none; align-self: center; width: 442px; max-width: 100%; height: 230px; margin: 24px 0 0; aspect-ratio: auto; }
+:is([data-platform="tablet-768"], [data-platform="mobile"]) .banner[data-pagination-top-in] .banner__slide, .banner:is([data-platform="tablet-768"], [data-platform="mobile"])[data-pagination-top-in] .banner__slide { padding-top: 16px; }
+:is([data-platform="tablet-768"], [data-platform="mobile"]) .banner[data-pagination-top-in] .banner__top, .banner:is([data-platform="tablet-768"], [data-platform="mobile"])[data-pagination-top-in] .banner__top { flex-direction: column-reverse; }
+:is([data-platform="tablet-768"], [data-platform="mobile"]) .banner[data-pagination-top-in] .banner__advertising, .banner:is([data-platform="tablet-768"], [data-platform="mobile"])[data-pagination-top-in] .banner__advertising { align-self: flex-end; }
+:is([data-platform="tablet-768"], [data-platform="mobile"]) .banner[data-pagination-top-in] .banner__pagination, .banner:is([data-platform="tablet-768"], [data-platform="mobile"])[data-pagination-top-in] .banner__pagination { top: 24px; left: 24px; right: 94px; }
+[data-platform="mobile"] .banner__text { text-align: left; }
+[data-platform="mobile"] .banner__title { font-size: var(--typography-h2-size); line-height: var(--typography-h2-line-height); font-weight: 600; }
+[data-platform="mobile"] .banner__coast { justify-content: flex-start; }
+[data-platform="mobile"] .banner__buttons { flex-direction: column; align-items: flex-start; }
+[data-platform="mobile"] .banner__image { width: 288px; height: 150px; }
+[data-platform="mobile"] .banner[data-show-next-slide] .banner__slide, .banner[data-platform="mobile"][data-show-next-slide] .banner__slide { flex-basis: calc(100% - 50px); }
+[data-platform="mobile"] .banner[data-show-next-slide] .banner__image, .banner[data-platform="mobile"][data-show-next-slide] .banner__image { width: 100%; }

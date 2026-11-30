@@ -1,0 +1,9 @@
+/* ---------- Container (✅ Container): Platform 1280 | 1024 | 768 | 360 · Content full | narrow ----------
+   Контейнер страницы по сетке. Ширина, поля и зазор — токены Grid/Width, Grid/Margin, Grid/Gutter: режим Platform
+   берётся по ширине экрана или из data-platform (desktop | tablet-1024 | tablet-768 | mobile). Вертикальных полей нет —
+   ритм по вертикали задают секции. Блок тянется на ширину родителя, но не шире Grid/Width.
+   narrow — колонка контента Accordion/Width (740) для внутренних страниц без широкого контента */
+.container { display: flex; flex-direction: column; align-items: stretch; gap: var(--grid-gutter); width: 100%; max-width: var(--grid-width); margin-inline: auto; padding: 0 var(--grid-margin); background: var(--basic-grey-0); }
+.container__content { flex: 1 1 auto; min-width: 0; background: var(--basic-base); }
+.container[data-content="narrow"] { align-items: flex-start; }
+.container[data-content="narrow"] > .container__content { width: var(--accordion-width); max-width: 100%; }

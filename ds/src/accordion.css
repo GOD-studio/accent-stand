@@ -1,0 +1,34 @@
+/* ---------- Accordion (✅ Accordion): Platform mobile | 768+ · isOpened — [open] · Hover — :hover · Shimmer ----------
+   Нативный details / summary. Поля, зазор и размер кнопки — токены Accordion/* коллекции Platform: меняются сами
+   по ширине экрана и по data-platform. Тянется на ширину контейнера (в Figma 740 и 288 — --accordion-width). */
+.accordion { display: block; min-width: 0; border-radius: var(--corner-radius-l); background: var(--basic-grey-0); color: var(--basic-content); }
+.accordion__title { display: flex; align-items: center; gap: var(--accordion-title-gap); padding: var(--accordion-padding-vertical) var(--accordion-padding-horizontal); border-radius: var(--corner-radius-l);
+  list-style: none; cursor: pointer; font-size: 15px; line-height: 24px; font-weight: 500; transition: background .15s; }
+.accordion__title::-webkit-details-marker { display: none; }
+.accordion__title > :first-child { flex: 1 1 0; min-width: 0; }
+.accordion__title:hover, .accordion[data-state="hover"] .accordion__title { background: var(--basic-grey-1); }
+.accordion__title:focus-visible { outline: 2px solid var(--system-attention); outline-offset: 2px; }
+.accordion__button { display: flex; align-items: center; justify-content: center; flex: none; width: var(--accordion-button-size); height: var(--accordion-button-size); border-radius: var(--corner-radius-2xl); background: var(--static-stc-white); color: var(--static-stc-black); }
+.accordion__button .icon { --icon-size: 24px; --icon-stroke-width: 1.8px; transition: transform .15s; }
+.accordion[open] .accordion__button .icon { transform: rotate(180deg); }
+.accordion__content { display: flex; flex-direction: column; gap: 16px; padding: 4px var(--accordion-padding-horizontal) var(--accordion-padding-vertical); font-size: 15px; line-height: 24px; }
+.accordion__content > * { margin: 0; }
+.accordion[data-shimmer] { min-height: calc(var(--accordion-padding-vertical) * 2 + var(--accordion-button-size)); pointer-events: none;
+  background: linear-gradient(90deg, var(--basic-grey-1) 0%, var(--basic-grey-0) 50%, var(--basic-grey-1) 100%) 0 0 / 200% 100%; animation: ds-shimmer 1.6s linear infinite; }
+.accordion[data-shimmer] > * { visibility: hidden; }
+
+/* ---------- Accordion Group (✅ Accordion): Platform mobile 8 | 768+ 12 ---------- */
+.accordion-group { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+
+/* Mobile: правое поле 20, заголовок в плотном стиле, иконка 16, содержимое без верхнего поля */
+@media (max-width: 767px) {
+  .accordion__title { padding-right: 20px; line-height: 18px; }
+  .accordion__button .icon { --icon-size: 16px; --icon-stroke-width: 1.2px; }
+  .accordion__content { padding: 0 20px var(--accordion-padding-vertical) var(--accordion-padding-horizontal); }
+  .accordion-group { gap: 8px; }
+}
+[data-platform="mobile"] .accordion__title, .accordion[data-platform="mobile"] .accordion__title { padding-right: 20px; line-height: 18px; }
+[data-platform="mobile"] .accordion__button .icon, .accordion[data-platform="mobile"] .accordion__button .icon { --icon-size: 16px; --icon-stroke-width: 1.2px; }
+[data-platform="mobile"] .accordion__content, .accordion[data-platform="mobile"] .accordion__content { padding: 0 20px var(--accordion-padding-vertical) var(--accordion-padding-horizontal); }
+[data-platform="mobile"] .accordion-group, .accordion-group[data-platform="mobile"] { gap: 8px; }
+@keyframes ds-shimmer { to { background-position: -200% 0; } }

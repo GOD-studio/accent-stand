@@ -1,0 +1,36 @@
+/* ---------- NavArrow (✅ NavArrow): Theme dark | white | red | gray · Direction left | right · State passive | hover | down | disabled · size small 28 | middle 40 | large 64 ----------
+   Круглая кнопка-стрелка каруселей и галерей. Направление задаёт глиф (chevron-left / chevron-right).
+   Тема dark стоит на Static-токенах и с темой страницы не меняется. small есть только у white и gray, gray — только small. */
+.nav-arrow { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 40px; height: 40px; border-radius: var(--corner-radius-full);
+  color: var(--static-stc-white); background: color-mix(in srgb, var(--static-stc-black) 30%, transparent); transition: background .15s, box-shadow .15s; }
+.nav-arrow .icon { --icon-size: 24px; --icon-stroke-width: 1.8px; }
+.nav-arrow[data-size="large"] { width: 64px; height: 64px; }
+.nav-arrow[data-size="small"] { width: 28px; height: 28px; }
+.nav-arrow[data-size="small"] .icon { --icon-size: 16px; }
+.nav-arrow:focus-visible { outline: 2px solid var(--system-attention); outline-offset: 2px; }
+
+/* dark — поверх изображения */
+.nav-arrow:hover, .nav-arrow[data-state="hover"] { background: var(--static-opacity-stc-black-50); }
+.nav-arrow:active, .nav-arrow[data-state="down"] { background: var(--static-stc-black); }
+.nav-arrow:disabled, .nav-arrow[aria-disabled="true"] { background: var(--static-opacity-stc-black-20); }
+
+/* white */
+.nav-arrow[data-theme="white"] { background: var(--static-stc-white); color: var(--static-stc-black); box-shadow: var(--shadow-default); }
+.nav-arrow[data-theme="white"]:hover, .nav-arrow[data-theme="white"][data-state="hover"] { box-shadow: var(--shadow-hover); }
+.nav-arrow[data-theme="white"]:active, .nav-arrow[data-theme="white"][data-state="down"] { box-shadow: 0 2px 8px rgba(0, 0, 0, .16); }
+.nav-arrow[data-theme="white"]:disabled, .nav-arrow[data-theme="white"][aria-disabled="true"] { background: var(--basic-grey-3); color: var(--basic-content); }
+
+/* red */
+.nav-arrow[data-theme="red"] { background: var(--basic-brand-red); }
+.nav-arrow[data-theme="red"]:active, .nav-arrow[data-theme="red"][data-state="down"] { background: var(--system-button-down-red); }
+.nav-arrow[data-theme="red"]:disabled, .nav-arrow[data-theme="red"][aria-disabled="true"] { background: var(--basic-brand-red); }
+
+/* gray */
+.nav-arrow[data-theme="gray"] { background: var(--basic-grey-1); color: var(--static-stc-black); box-shadow: var(--shadow-default); }
+.nav-arrow[data-theme="gray"]:hover, .nav-arrow[data-theme="gray"][data-state="hover"] { background: var(--basic-grey-2); box-shadow: var(--shadow-hover); }
+.nav-arrow[data-theme="gray"]:active, .nav-arrow[data-theme="gray"][data-state="down"] { background: var(--basic-grey-2); box-shadow: 0 2px 8px rgba(0, 0, 0, .16); }
+.nav-arrow[data-theme="gray"]:disabled, .nav-arrow[data-theme="gray"][aria-disabled="true"] { background: var(--basic-grey-0); color: var(--basic-grey-3); }
+
+/* disabled: весь вариант на 30 %, без тени */
+.nav-arrow:disabled, .nav-arrow[aria-disabled="true"] { opacity: .3; cursor: default; pointer-events: none; }
+.nav-arrow[data-theme]:disabled, .nav-arrow[data-theme][aria-disabled="true"] { box-shadow: none; }

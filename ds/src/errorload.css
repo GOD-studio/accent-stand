@@ -1,0 +1,25 @@
+/* ---------- ErrorLoad (✅ ErrorLoad): Platform mobile | 768+ · cardinal direction vertical | horisontal · big · caching · background on base | on color ----------
+   Состояние ошибки загрузки: сообщение и кнопка «повторить» (Button с иконкой). Тянется на ширину ячейки.
+   По умолчанию — vertical, малый: заголовок H5 и кнопка Small. data-big — поля 16, заголовок H3 и описание;
+   data-caching — строка с кнопкой ExtraSmall слева (рядом показаны сохранённые данные).
+   Platform меняет только размер заголовка big — через токен Typography/H3 */
+.error-load { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; min-width: 0; color: var(--basic-content); text-align: center; }
+.error-load__text { display: flex; flex-direction: column; gap: 4px; align-self: stretch; min-width: 0; }
+.error-load__title { margin: 0; font-size: 15px; line-height: 18px; font-weight: 500; }
+.error-load__description { margin: 0; font-size: 12px; line-height: 18px; font-weight: 400; color: var(--basic-grey-3); }
+
+.error-load[data-big] { padding: 16px; }
+.error-load[data-big] .error-load__title { font-size: var(--typography-h3-size); line-height: var(--typography-h3-line-height); letter-spacing: var(--typography-letter-spacing); }
+
+.error-load[data-cardinal-direction="horisontal"] { flex-direction: row; text-align: left; }
+.error-load[data-cardinal-direction="horisontal"] .error-load__text { align-self: auto; flex: 0 1 auto; }
+.error-load[data-cardinal-direction="horisontal"][data-big] { gap: 8px; }
+.error-load[data-cardinal-direction="horisontal"][data-big] .error-load__text { flex: 1 1 0; }
+
+.error-load[data-caching] { gap: 8px; }
+.error-load[data-caching] .error-load__title { font-size: 12px; line-height: 14px; font-weight: 400; }
+
+/* on color: текст статичный белый, кнопка Secondary с тенью (у ExtraSmall тени нет) */
+.error-load[data-background="on-color"], .error-load[data-background="on-color"] .error-load__description { color: var(--static-stc-white); }
+.error-load[data-background="on-color"] .btn { box-shadow: var(--shadow-default); }
+.error-load[data-background="on-color"][data-caching] .btn { box-shadow: none; }

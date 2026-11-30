@@ -1,0 +1,42 @@
+/* ---------- Calendar (✅ Calendar): Type classic | modern · Show Scroll ----------
+   Classic — месяц со стрелками, дни Small (32). Modern — месяцы друг под другом, дни Regular (38), листаются прокруткой.
+   Строительные блоки (.Elements / Month, DaysOfWeek, DayOfWeek, Week, Day, Day Small) — части .calendar__… */
+.calendar { display: flex; flex-direction: column; flex: none; width: 280px; background: var(--basic-base); color: var(--basic-content); }
+.calendar__pane { display: flex; flex-direction: column; gap: 8px; }
+.calendar__header { display: flex; align-items: center; }
+.calendar__nav { flex: none; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: var(--corner-radius-s); color: var(--basic-content); }
+.calendar__nav .icon { --icon-size: 24px; --icon-stroke-width: 1.8px; }
+.calendar__nav:disabled { color: var(--basic-grey-3); cursor: default; }
+.calendar__nav:hover { background: var(--basic-grey-0); }
+.calendar__nav:focus-visible { outline: 2px solid var(--system-attention); outline-offset: 2px; }
+.calendar__month { flex: 1 1 0; min-width: 0; margin: 0; font-size: 15px; line-height: 24px; font-weight: 500; text-align: center; }
+.calendar__days-of-week, .calendar__week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); align-items: center; }
+.calendar__days-of-week { font-size: 15px; line-height: 24px; font-weight: 400; text-align: center; color: var(--basic-grey-3); }
+.calendar__weeks { display: flex; flex-direction: column; gap: 8px; }
+
+/* Type modern: шире, без стрелок и разделителя */
+.calendar[data-type="modern"] { width: 336px; gap: 24px; }
+.calendar[data-type="modern"] .calendar__pane { gap: 10px; }
+.calendar[data-type="modern"] .calendar__month { flex: none; margin-bottom: 6px; }
+.calendar[data-type="modern"] .calendar__weeks { gap: 10px; }
+/* Show Scroll: высота одного месяца, дальше прокрутка; полоса — ScrollBar (класс .scroll-bar на этом же блоке), отступ до неё 12 */
+.calendar[data-show-scroll] { width: 352px; height: 304px; padding-right: 12px; overflow-y: auto; }
+
+/* ---------- .Elements / Day: state regular | hover | active | between | start | end | disabled · Week: Size regular | small ---------- */
+.calendar__day { position: relative; z-index: 0; display: flex; align-items: center; justify-content: center; height: 38px; border-radius: var(--corner-radius-full); font-size: 15px; line-height: 24px; font-weight: 400; text-align: center; color: var(--basic-content); transition: background .15s; }
+.calendar__day::before { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: var(--corner-radius-full); }
+.calendar__day:hover, .calendar__day[data-state="hover"] { background: var(--basic-grey-0); }
+.calendar__day:disabled, .calendar__day[data-state="disabled"] { background: none; color: var(--basic-grey-3); cursor: default; }
+.calendar__day:is([aria-pressed="true"], [data-state="active"]) { background: var(--basic-brand-red); color: var(--static-stc-white); }
+.calendar__day:is([data-state="between"], [data-state="start"], [data-state="end"]) { border-radius: 0; background: var(--basic-grey-1); }
+.calendar__day[data-state="start"] { border-radius: var(--corner-radius-full) 0 0 var(--corner-radius-full); }
+.calendar__day[data-state="end"] { border-radius: 0 var(--corner-radius-full) var(--corner-radius-full) 0; }
+.calendar__day:is([data-state="start"], [data-state="end"]) { color: var(--static-stc-white); }
+.calendar__day:is([data-state="start"], [data-state="end"])::before { background: var(--basic-brand-red); }
+.calendar__day:focus-visible { outline: 2px solid var(--system-attention); outline-offset: 2px; z-index: 1; }
+/* Day Small */
+.calendar__week[data-size="small"] .calendar__day { height: 32px; border-radius: var(--corner-radius-l); font-size: 12px; line-height: 18px; }
+.calendar__week[data-size="small"] .calendar__day::before { border-radius: var(--corner-radius-l); }
+.calendar__week[data-size="small"] .calendar__day:is([data-state="between"], [data-state="start"], [data-state="end"]) { border-radius: 0; }
+.calendar__week[data-size="small"] .calendar__day[data-state="start"] { border-radius: var(--corner-radius-l) 0 0 var(--corner-radius-l); }
+.calendar__week[data-size="small"] .calendar__day[data-state="end"] { border-radius: 0 var(--corner-radius-l) var(--corner-radius-l) 0; }

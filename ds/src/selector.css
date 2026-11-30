@@ -1,0 +1,35 @@
+/* ---------- Selector (✅ Selector): плитка-чекбокс 32 × 32 без подписи. Checked — input:checked · State passive | hover | down | disabled
+   error — data-error · Color dark (для светлого фона) | light (для тёмного, на статичных цветах) · Shimmer — data-shimmer
+   Разметка: label.selector > input[type=checkbox] + .selector__box ---------- */
+.selector { --selector-fill: var(--basic-base); --selector-stroke: var(--basic-grey-2); --selector-mark: var(--static-stc-white);
+  position: relative; display: inline-flex; flex: none; width: 32px; height: 32px; padding: 2px; cursor: pointer; }
+.selector input { position: absolute; left: 2px; top: 2px; width: 28px; height: 28px; margin: 0; opacity: 0; pointer-events: none; }
+.selector__box { position: relative; flex: none; width: 28px; height: 28px; border-radius: 20px; background: var(--selector-fill); box-shadow: inset 0 0 0 2px var(--selector-stroke); transition: background .15s, box-shadow .15s; }
+/* галочка — глиф System/check 24 px, штрих 1.8 */
+.selector__box::after { content: ""; position: absolute; left: 2px; top: 2px; width: 24px; height: 24px; background: var(--selector-mark); opacity: 0;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5l10 -10'/%3E%3C/svg%3E") center / 24px 24px no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5l10 -10'/%3E%3C/svg%3E") center / 24px 24px no-repeat; }
+.selector input:checked + .selector__box::after { opacity: 1; }
+.selector input:focus-visible + .selector__box { outline: 2px solid var(--system-attention); outline-offset: 2px; }
+
+/* Color dark: не выбран — меняется обводка, выбран — заливка */
+.selector:hover, .selector[data-state="hover"] { --selector-stroke: var(--system-button-hover-red); }
+.selector[data-error] { --selector-stroke: var(--system-error); }
+.selector:active, .selector[data-state="down"] { --selector-stroke: var(--system-button-down-red); }
+.selector:has(input:checked) { --selector-fill: var(--basic-brand-red); --selector-stroke: var(--basic-brand-red); }
+.selector:has(input:checked):hover, .selector:has(input:checked)[data-state="hover"] { --selector-fill: var(--system-button-hover-red); --selector-stroke: var(--system-button-hover-red); }
+.selector:has(input:checked):active, .selector:has(input:checked)[data-state="down"] { --selector-fill: var(--system-button-down-red); --selector-stroke: var(--system-button-down-red); }
+
+/* Color light: белый круг, чёрная галочка */
+.selector[data-color="light"], .selector[data-color="light"]:has(input:checked) { --selector-fill: var(--static-stc-white); --selector-stroke: var(--static-stc-white); --selector-mark: var(--static-stc-black); }
+.selector[data-color="light"]:hover, .selector[data-color="light"][data-state="hover"], .selector[data-color="light"]:has(input:checked):hover, .selector[data-color="light"]:has(input:checked)[data-state="hover"] { --selector-fill: var(--basic-grey-2); --selector-stroke: var(--basic-grey-2); }
+.selector[data-color="light"][data-error] { --selector-fill: var(--static-stc-white); --selector-stroke: var(--system-error); }
+.selector[data-color="light"]:active, .selector[data-color="light"][data-state="down"], .selector[data-color="light"]:has(input:checked):active, .selector[data-color="light"]:has(input:checked)[data-state="down"] { --selector-fill: var(--system-button-down-red); --selector-stroke: var(--system-button-down-red); --selector-mark: var(--static-stc-white); }
+
+/* Disabled: перекрывает hover и down в обоих цветах */
+.selector:has(input:disabled), .selector[data-color]:has(input:disabled) { --selector-fill: var(--basic-grey-1); --selector-stroke: var(--basic-grey-2); --selector-mark: var(--static-stc-white); cursor: default; pointer-events: none; }
+.selector:has(input:checked:disabled), .selector[data-color]:has(input:checked:disabled) { --selector-fill: var(--basic-grey-2); }
+
+/* Shimmer */
+.selector[data-shimmer], .selector[data-shimmer]:has(input) { --selector-fill: var(--basic-grey-1); --selector-stroke: var(--basic-grey-1); pointer-events: none; }
+.selector[data-shimmer] .selector__box::after { opacity: 0; }

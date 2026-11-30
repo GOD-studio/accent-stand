@@ -1,0 +1,40 @@
+/* ---------- Parameter (✅ Parameter): Platform · paddingSize small 12 | medium 16 | big 24 · mergedValue · on gray · borderTop · borderBottom · item2 · value · item1 / item2 Subtitle ----------
+   Параметр «заголовок — значение». mergedValue: значение стоит напротив заголовка, подзаголовок под ними (.parameter__item);
+   без него — заголовок сверху, ниже строки «подзаголовок — значение» (.parameter__row).
+   Тянется на ширину контейнера. Platform меняет только ширину и размер значения — он приходит переменными H3. Линии не добавляют высоты. */
+.parameter { --parameter-top: transparent; --parameter-bottom: transparent; display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: 12px 0; color: var(--basic-content);
+  box-shadow: inset 0 1px 0 var(--parameter-top), inset 0 -1px 0 var(--parameter-bottom); }
+.parameter[data-padding-size="medium"] { padding: 16px 0; }
+.parameter[data-padding-size="big"] { padding: 24px 0; }
+.parameter[data-border-top] { --parameter-top: var(--basic-grey-1); }
+.parameter[data-border-bottom] { --parameter-bottom: var(--basic-grey-1); }
+.parameter[data-merged-value] { gap: 20px; }
+.parameter__item { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.parameter__row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-width: 0; }
+
+/* .Elements/TitleParameter: бейдж над заголовком, иконка слева, иконка подсказки справа — всё необязательно */
+.parameter__title { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-width: 0; max-width: 455px; font-size: 15px; line-height: 24px; font-weight: 500; }
+.parameter__title-content { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.parameter__title .icon, .parameter__value .icon { --icon-size: 16px; --icon-stroke-width: 1.2px; width: 20px; height: 20px; padding: 2px; }
+.parameter__tooltip { display: flex; flex: none; color: var(--basic-grey-2); }
+.parameter__tooltip:focus-visible { outline: 2px solid var(--system-attention); outline-offset: 2px; border-radius: var(--corner-radius-s); }
+
+/* .Elements/ValueParameter: breakPoint · valueFrameColor · valueIcon */
+.parameter__value { display: flex; align-items: center; gap: 8px; flex: none; max-width: 265px; padding: 4px 6px 4px 8px; border-radius: var(--corner-radius-m); background: var(--basic-grey-0); text-align: right;
+  font-size: var(--typography-h3-size); line-height: var(--typography-h3-line-height); font-weight: 500; letter-spacing: var(--typography-letter-spacing); }
+.parameter__value .icon { color: var(--basic-grey-2); }
+.parameter[data-on-gray] .parameter__value { background: var(--basic-base); }
+.parameter__value[data-value-frame-color="false"] { background: none; }
+
+/* .Element/Subtitles: view subtitle | manySubtitles | hiddenSubtitle | custom — колонка из текста, ссылки-раскрытия и своих блоков */
+.parameter__subtitle { display: flex; flex-direction: column; gap: 12px; flex: 1 1 0; min-width: 0; font-size: 15px; line-height: 24px; }
+.parameter__item > .parameter__subtitle { flex: none; max-width: 455px; }
+.parameter__link { align-self: flex-start; font-size: 12px; line-height: 18px; color: var(--basic-brand-red); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.parameter__link:focus-visible { outline: 2px solid var(--system-attention); outline-offset: 2px; }
+.parameter__note { display: flex; flex-direction: column; gap: 2px; }
+.parameter__note small { font-size: 12px; line-height: 18px; }
+
+/* ---------- Groups / Parameter Group (✅ Parameter): параметры вплотную, одна линия на стык и по краям ---------- */
+.parameter-group { display: flex; flex-direction: column; min-width: 0; }
+.parameter-group > .parameter { --parameter-top: transparent; --parameter-bottom: var(--basic-grey-1); }
+.parameter-group > .parameter:first-child { --parameter-top: var(--basic-grey-1); }

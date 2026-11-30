@@ -1,0 +1,13 @@
+/* ---------- ScrollBar (✅ ScrollBar): .Elements / ScrollBar_Thumb — ползунок 4 × высота по содержимому ----------
+   .scroll-bar — прокручиваемая область с родной полосой прокрутки в виде ползунка: ширина 4, дорожка прозрачная.
+   .scroll-bar__thumb — сам ползунок как элемент: для статичного показа и для самодельной полосы. */
+.scroll-bar { overflow-y: auto; overscroll-behavior: contain; }
+.scroll-bar::-webkit-scrollbar { width: 4px; height: 4px; }
+.scroll-bar::-webkit-scrollbar-track, .scroll-bar::-webkit-scrollbar-corner { background: transparent; }
+.scroll-bar::-webkit-scrollbar-thumb { min-height: 48px; border-radius: var(--corner-radius-full); background: var(--basic-grey-2); }
+/* там, где полоса настраивается только стандартными свойствами */
+@supports not selector(::-webkit-scrollbar) { .scroll-bar { scrollbar-width: thin; scrollbar-color: var(--basic-grey-2) transparent; } }
+.scroll-bar[data-orientation="horizontal"] { overflow-x: auto; overflow-y: hidden; }
+.scroll-bar:focus-visible { outline: 2px solid var(--system-attention); outline-offset: 2px; }
+
+.scroll-bar__thumb { display: block; flex: none; width: 4px; height: 48px; border-radius: var(--corner-radius-full); background: var(--basic-grey-2); }

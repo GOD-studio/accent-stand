@@ -1,0 +1,51 @@
+/* ---------- SectionAccordion (✅ SectionAccordion): Platform mobile | 768+ · Position single | top | down | between · State — [open] · Shimmer · Show icon ----------
+   Секция-аккордеон для сложного содержимого, лежит на сером фоне. Нативный details / summary.
+   Position стыкует секции в группе: у внешних краёв большое скругление и поле 4, у стыков — 8 и без поля.
+   Скругления 28 (768+) и нижнее 32 у Position down — числа из Figma, на Mobile — Corner Radius/XL. */
+.section-accordion { --sa-r: 28px; --sa-r-down: var(--corner-radius-2xl); --sa-x: 32px; --sa-row: 76px; --sa-bottom: 28px; --sa-gap: 8px; --sa-shimmer-gap: 24px;
+  --sa-title: var(--typography-h3-size)/var(--typography-h3-line-height); --sa-spacing: var(--typography-letter-spacing); --sa-icon: 20px; --sa-icon-stroke: 1.5px; --sa-icon-box: 32px; --sa-button: 32px; --sa-arrow: 20px; --sa-arrow-stroke: 1.5px; --sa-bar-w: 240px; --sa-bar-h: 20px;
+  --sa-rt: var(--sa-r); --sa-rb: var(--sa-r); --sa-pt: 4px; --sa-pb: 4px;
+  display: block; min-width: 0; overflow: hidden; padding: var(--sa-pt) var(--sa-x) var(--sa-pb); border-radius: var(--sa-rt) var(--sa-rt) var(--sa-rb) var(--sa-rb); background: var(--basic-base); color: var(--basic-content); }
+@media (max-width: 767px) {
+  .section-accordion { --sa-r: var(--corner-radius-xl); --sa-r-down: var(--corner-radius-xl); --sa-x: 16px; --sa-row: 56px; --sa-bottom: 16px; --sa-gap: 4px; --sa-shimmer-gap: 16px;
+    --sa-title: 15px/24px; --sa-spacing: 0; --sa-icon: 16px; --sa-icon-stroke: 1.2px; --sa-icon-box: 20px; --sa-button: 24px; --sa-arrow: 16px; --sa-arrow-stroke: 1.2px; --sa-bar-w: 166px; --sa-bar-h: 16px; }
+}
+[data-platform="mobile"] .section-accordion, .section-accordion[data-platform="mobile"] { --sa-r: var(--corner-radius-xl); --sa-r-down: var(--corner-radius-xl); --sa-x: 16px; --sa-row: 56px; --sa-bottom: 16px; --sa-gap: 4px; --sa-shimmer-gap: 16px;
+  --sa-title: 15px/24px; --sa-spacing: 0; --sa-icon: 16px; --sa-icon-stroke: 1.2px; --sa-icon-box: 20px; --sa-button: 24px; --sa-arrow: 16px; --sa-arrow-stroke: 1.2px; --sa-bar-w: 166px; --sa-bar-h: 16px; }
+.section-accordion[data-position="top"] { --sa-rb: var(--corner-radius-s); --sa-pb: 0px; }
+.section-accordion[data-position="between"] { --sa-rt: var(--corner-radius-s); --sa-rb: var(--corner-radius-s); --sa-pt: 0px; --sa-pb: 0px; }
+.section-accordion[data-position="down"] { --sa-rt: var(--corner-radius-s); --sa-rb: var(--sa-r-down); --sa-pt: 0px; }
+
+/* Шапка: иконка, заголовок, бейдж (необязательный), кнопка-шеврон (.Elements / ButtonArrow) */
+.section-accordion__title { display: flex; align-items: center; gap: var(--sa-gap); height: var(--sa-row); list-style: none; cursor: pointer; font: 500 var(--sa-title) "Inter", sans-serif; letter-spacing: var(--sa-spacing); }
+.section-accordion__title::-webkit-details-marker { display: none; }
+.section-accordion__title:focus-visible { outline: 2px solid var(--system-attention); outline-offset: -2px; border-radius: var(--corner-radius-s); }
+.section-accordion__title > .icon { --icon-size: var(--sa-icon); --icon-stroke-width: var(--sa-icon-stroke); width: var(--sa-icon-box); height: var(--sa-icon-box); padding: calc((var(--sa-icon-box) - var(--sa-icon)) / 2); }
+.section-accordion__text { flex: 1 1 0; min-width: 0; }
+.section-accordion__button { display: flex; align-items: center; justify-content: center; flex: none; width: var(--sa-button); height: var(--sa-button); margin-left: var(--sa-gap); border-radius: var(--corner-radius-2xl); background: var(--basic-grey-0); }
+.section-accordion__button .icon { --icon-size: var(--sa-arrow); --icon-stroke-width: var(--sa-arrow-stroke); transition: transform .15s; }
+.section-accordion[open] { --sa-rt: var(--sa-r); --sa-rb: var(--sa-r); --sa-pt: 4px; --sa-pb: var(--sa-bottom); }
+.section-accordion[open] > .section-accordion__title { box-shadow: inset 0 -1px 0 var(--basic-grey-1); }
+.section-accordion[open] > .section-accordion__title .section-accordion__button .icon { transform: rotate(180deg); }
+.section-accordion__content { display: flex; flex-direction: column; gap: 16px; margin-top: 12px; }
+
+/* Shimmer: вместо заголовка — полоса, кнопка сереет; шапка не нажимается */
+.section-accordion[data-shimmer] > .section-accordion__title { pointer-events: none; }
+.section-accordion[data-shimmer] .section-accordion__text { position: relative; align-self: stretch; color: transparent; }
+.section-accordion[data-shimmer] .section-accordion__text::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; margin: auto 0; width: var(--sa-bar-w); max-width: 100%; height: var(--sa-bar-h); border-radius: var(--corner-radius-l);
+  background: linear-gradient(90deg, var(--basic-grey-1) 0%, var(--basic-grey-0) 50%, var(--basic-grey-1) 100%) 0 0 / 200% 100%; animation: ds-shimmer 1.6s linear infinite; }
+.section-accordion[data-shimmer] .section-accordion__button { background: var(--basic-grey-1); }
+.section-accordion[data-shimmer] > .section-accordion__content { margin-top: var(--sa-shimmer-gap); }
+
+/* ---------- SectionAccordionGroup (✅ SectionAccordion): Platform · With icon ----------
+   Колонка секций с зазором 1. Position выставляется сам: первая — top, последняя — down, между — between.
+   Открытая секция отделяется зазором 16 (Elements / OpenGap 14 и зазоры группы) и скругляется целиком, соседи замыкают края. */
+.section-accordion-group { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.section-accordion-group > .section-accordion { --sa-rt: var(--corner-radius-s); --sa-rb: var(--corner-radius-s); --sa-pt: 0px; --sa-pb: 0px; }
+.section-accordion-group > .section-accordion:first-child, .section-accordion-group > .section-accordion[open] + .section-accordion { --sa-rt: var(--sa-r); --sa-pt: 4px; }
+.section-accordion-group > .section-accordion:last-child, .section-accordion-group > .section-accordion:not([open]):has(+ .section-accordion[open]) { --sa-rb: var(--sa-r-down); --sa-pb: 4px; }
+.section-accordion-group > .section-accordion:only-child { --sa-rb: var(--sa-r); }
+.section-accordion-group > .section-accordion[open] { --sa-rt: var(--sa-r); --sa-rb: var(--sa-r); --sa-pt: 4px; --sa-pb: var(--sa-bottom); margin: 15px 0; }
+.section-accordion-group > .section-accordion[open]:first-child { margin-top: 0; }
+.section-accordion-group > .section-accordion[open]:last-child { margin-bottom: 0; }
+@keyframes ds-shimmer { to { background-position: -200% 0; } }

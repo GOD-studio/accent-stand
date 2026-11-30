@@ -1,0 +1,55 @@
+/* ---------- Row (✅ Row): Platform 360 | 768 | 1024 | 1280+ · Size small | big · Attribute default | badge | value | switch/selector | button · with icon no | simple | colored · backgroundView shadow | stroke | gray | white · Shimmer ----------
+   Строка навигации и вызова функций: иконка на плашке (необязательна), заголовок с подзаголовком, справа — атрибут и стрелка.
+   Тянется на ширину контейнера. Platform переключается по ширине экрана (1023 / 767) и по data-platform="tablet-768 | mobile".
+   Size big на 360 в Figma нет — на узком экране он остаётся в виде 768. */
+.row { --row-py: 20px; --row-pl: 24px; --row-pr: 24px; --row-pr-arrow: 16px; --row-icon-gap: 16px; --row-right-gap: 12px; --row-text-gap: 4px; --row-shimmer: 92px;
+  --row-title: 15px/18px; --row-title-spacing: 0; --row-subtitle: 15px/24px; --row-icon-box: 48px; --row-icon: 24px; --row-icon-stroke: 1.8px; --row-arrow-box: 32px; --row-arrow: 24px; --row-arrow-stroke: 1.8px;
+  display: flex; align-items: center; gap: 12px; min-width: 0; padding: var(--row-py) var(--row-pr) var(--row-py) var(--row-pl); border-radius: var(--corner-radius-l); background: var(--basic-base); box-shadow: var(--shadow-default); color: var(--basic-content); }
+.row[data-size="big"] { --row-py: 24px; --row-pl: 32px; --row-pr: 32px; --row-pr-arrow: 20px; --row-icon-box: 56px; --row-shimmer: 104px; --row-title: var(--typography-h3-size)/var(--typography-h3-line-height); --row-title-spacing: var(--typography-letter-spacing); }
+@media (max-width: 1279px) { .row[data-size="big"] { --row-icon-box: 52px; --row-shimmer: 100px; } }
+[data-platform="tablet-1024"] .row[data-size="big"], .row[data-platform="tablet-1024"][data-size="big"] { --row-icon-box: 52px; --row-shimmer: 100px; }
+/* 768 */
+@media (max-width: 1023px) {
+  .row { --row-py: 16px; --row-pl: 20px; --row-pr: 24px; --row-pr-arrow: 16px; --row-icon-gap: 12px; --row-right-gap: 4px; --row-text-gap: 2px; --row-shimmer: 76px; --row-subtitle: 12px/18px; --row-icon-box: 40px; --row-icon: 16px; --row-icon-stroke: 1.2px; --row-arrow-box: 20px; --row-arrow: 16px; --row-arrow-stroke: 1.2px; }
+  .row[data-size="big"] { --row-py: 20px; --row-pl: 24px; --row-pr: 24px; --row-pr-arrow: 16px; --row-icon-gap: 12px; --row-right-gap: 4px; --row-text-gap: 4px; --row-shimmer: 92px; --row-subtitle: 15px/24px; --row-icon-box: 48px; --row-icon: 24px; --row-icon-stroke: 1.8px; --row-arrow-box: 32px; --row-arrow: 24px; --row-arrow-stroke: 1.8px; }
+}
+[data-platform="tablet-768"] .row, .row[data-platform="tablet-768"] { --row-py: 16px; --row-pl: 20px; --row-pr: 24px; --row-pr-arrow: 16px; --row-icon-gap: 12px; --row-right-gap: 4px; --row-text-gap: 2px; --row-shimmer: 76px; --row-subtitle: 12px/18px; --row-icon-box: 40px; --row-icon: 16px; --row-icon-stroke: 1.2px; --row-arrow-box: 20px; --row-arrow: 16px; --row-arrow-stroke: 1.2px; }
+/* 360 */
+@media (max-width: 767px) {
+  .row { --row-py: 12px; --row-pl: 16px; --row-pr: 16px; --row-pr-arrow: 12px; --row-icon-gap: 8px; --row-right-gap: 4px; --row-text-gap: 2px; --row-shimmer: 68px; --row-subtitle: 12px/18px; --row-icon-box: 40px; --row-icon: 16px; --row-icon-stroke: 1.2px; --row-arrow-box: 20px; --row-arrow: 16px; --row-arrow-stroke: 1.2px; }
+  .row:has(> .row__icon) { padding-left: 12px; }
+}
+[data-platform="mobile"] .row, .row[data-platform="mobile"] { --row-py: 12px; --row-pl: 16px; --row-pr: 16px; --row-pr-arrow: 12px; --row-icon-gap: 8px; --row-right-gap: 4px; --row-text-gap: 2px; --row-shimmer: 68px; --row-subtitle: 12px/18px; --row-icon-box: 40px; --row-icon: 16px; --row-icon-stroke: 1.2px; --row-arrow-box: 20px; --row-arrow: 16px; --row-arrow-stroke: 1.2px; }
+[data-platform="mobile"] .row:has(> .row__icon), .row[data-platform="mobile"]:has(> .row__icon) { padding-left: 12px; }
+[data-platform="tablet-768"] .row[data-size="big"], .row[data-platform="tablet-768"][data-size="big"], [data-platform="mobile"] .row[data-size="big"], .row[data-platform="mobile"][data-size="big"] { --row-py: 20px; --row-pl: 24px; --row-pr: 24px; --row-pr-arrow: 16px; --row-icon-gap: 12px; --row-right-gap: 4px; --row-text-gap: 4px; --row-shimmer: 92px; --row-subtitle: 15px/24px; --row-icon-box: 48px; --row-icon: 24px; --row-icon-stroke: 1.8px; --row-arrow-box: 32px; --row-arrow: 24px; --row-arrow-stroke: 1.8px; }
+
+.row:has(.row__arrow) { padding-right: var(--row-pr-arrow); }
+.row[data-background="stroke"] { background: none; box-shadow: inset 0 0 0 1px var(--basic-grey-2); }
+.row[data-background="gray"] { background: var(--basic-grey-0); box-shadow: none; }
+.row[data-background="white"] { box-shadow: none; }
+:is(a, button, label).row { cursor: pointer; }
+.row:focus-visible, .row:has(input:focus-visible) { outline: 2px solid var(--system-attention); outline-offset: 2px; }
+
+.row__icon { display: flex; align-items: center; justify-content: center; flex: none; width: var(--row-icon-box); height: var(--row-icon-box); margin-right: calc(var(--row-icon-gap) - 12px); border-radius: var(--corner-radius-m); background: var(--basic-grey-0); }
+.row[data-with-icon="colored"] .row__icon { background: var(--soft-brand-red-10); }
+.row[data-background="gray"] .row__icon { background: var(--basic-base); }
+.row__icon .icon { --icon-size: var(--row-icon); --icon-stroke-width: var(--row-icon-stroke); }
+.row__text { display: flex; flex-direction: column; justify-content: center; gap: var(--row-text-gap); flex: 1 1 0; min-width: 0; }
+.row__title { font: 500 var(--row-title) "Inter", sans-serif; letter-spacing: var(--row-title-spacing); }
+.row__subtitle { font: 400 var(--row-subtitle) "Inter", sans-serif; color: var(--basic-grey-3); }
+.row__right { display: flex; align-items: center; gap: var(--row-right-gap); flex: none; }
+.row__value { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; text-align: right; font: 500 var(--row-title) "Inter", sans-serif; letter-spacing: var(--row-title-spacing); }
+.row__value small { font: 400 var(--row-subtitle) "Inter", sans-serif; letter-spacing: 0; color: var(--basic-grey-3); }
+.row__arrow { display: flex; align-items: center; justify-content: center; flex: none; width: var(--row-arrow-box); height: var(--row-arrow-box); color: var(--basic-grey-3); }
+.row__arrow .icon { --icon-size: var(--row-arrow); --icon-stroke-width: var(--row-arrow-stroke); }
+
+.row[data-shimmer] { min-height: var(--row-shimmer); box-shadow: none; pointer-events: none;
+  background: linear-gradient(90deg, var(--basic-grey-1) 0%, var(--basic-grey-0) 50%, var(--basic-grey-1) 100%) 0 0 / 200% 100%; animation: ds-shimmer 1.6s linear infinite; }
+.row[data-shimmer] > * { visibility: hidden; }
+
+/* ---------- Groups / Row Group (✅ Row): breakpoint · Size small 12 | big 16 ---------- */
+.row-group { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.row-group[data-size="big"] { gap: 16px; }
+@media (max-width: 1023px) { .row-group[data-size="big"] { gap: 12px; } }
+[data-platform="tablet-768"] .row-group[data-size="big"], .row-group[data-platform="tablet-768"][data-size="big"], [data-platform="mobile"] .row-group[data-size="big"], .row-group[data-platform="mobile"][data-size="big"] { gap: 12px; }
+@keyframes ds-shimmer { to { background-position: -200% 0; } }

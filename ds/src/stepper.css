@@ -1,0 +1,38 @@
+/* ---------- Stepper (✅ Stepper): шаги процесса. view horizontal | vertical · align center | left · items 2–5 — число .stepper__item
+   Шаг: data-state default | active | checked; текущему — aria-current="step". Соединитель рисуется сам: у пройденного шага — сплошной, дальше — пунктир.
+   platform 1600 … 360: шаги делят ширину поровну, но не уже 158 — на узком экране ряд прокручивается.
+   Части: .stepper__marker (.Elements/stepper-icon-button: view number | checkmark | icon), .stepper__content, .stepper__text, .stepper__header, .stepper__paragraph ---------- */
+.stepper { display: flex; align-items: flex-start; gap: 12px; margin: 0; padding: 0; list-style: none; overflow-x: auto; color: var(--basic-content); }
+.stepper::-webkit-scrollbar { height: 26px; }
+.stepper::-webkit-scrollbar-thumb { border-top: 20px solid transparent; background: var(--basic-grey-0); background-clip: padding-box; }
+@supports not selector(::-webkit-scrollbar) { .stepper { scrollbar-width: thin; scrollbar-color: var(--basic-grey-0) transparent; } }
+.stepper__item { position: relative; display: flex; flex-direction: column; align-items: center; gap: 16px; flex: 1 1 0; min-width: 158px; }
+.stepper__item:not(:last-child)::after { content: ""; position: absolute; left: calc(50% + 32px); top: 19px; width: calc(100% - 52px); height: 2px; border-radius: 100px;
+  background: repeating-linear-gradient(to right, var(--basic-grey-1) 0 10px, transparent 10px 16px); }
+.stepper__item[data-state="checked"]:not(:last-child)::after { background: var(--basic-brand-red); }
+
+/* маркер шага: круг 24 в кольце 40 */
+.stepper__marker { display: flex; align-items: center; justify-content: center; flex: none; width: 24px; height: 24px; margin: 8px; border-radius: var(--corner-radius-2xl); background: var(--basic-grey-2); box-shadow: 0 0 0 8px var(--basic-grey-0);
+  color: var(--basic-base); font-size: 15px; line-height: 24px; font-weight: 500; text-align: center; }
+.stepper__marker .icon { --icon-size: 16px; --icon-stroke-width: 1.2px; }
+.stepper__item[data-state="active"] .stepper__marker { background: var(--basic-brand-red); box-shadow: 0 0 0 8px var(--soft-brand-red-20); color: var(--static-stc-white); }
+.stepper__item[data-state="checked"] .stepper__marker { background: var(--basic-brand-red); box-shadow: 0 0 0 8px var(--soft-brand-red-10); color: var(--static-stc-white); }
+
+/* контент шага */
+.stepper__content { display: flex; flex-direction: column; align-items: stretch; gap: 12px; align-self: stretch; min-width: 0; text-align: center; }
+.stepper__text { display: flex; flex-direction: column; gap: 4px; }
+.stepper__header { margin: 0; font-size: 15px; line-height: 24px; font-weight: 500; }
+.stepper__paragraph { margin: 0; font-size: 15px; line-height: 24px; font-weight: 400; }
+
+/* align left */
+.stepper[data-align="left"] .stepper__item { align-items: flex-start; }
+.stepper[data-align="left"] .stepper__item:not(:last-child)::after { left: 52px; }
+.stepper[data-align="left"] .stepper__content, .stepper[data-view="vertical"] .stepper__content { align-items: flex-start; text-align: left; }
+
+/* view vertical */
+.stepper[data-view="vertical"] { flex-direction: column; align-items: stretch; gap: 0; overflow: visible; }
+.stepper[data-view="vertical"] .stepper__item { flex-direction: row; align-items: flex-start; flex: none; min-width: 0; padding-bottom: 20px; }
+.stepper[data-view="vertical"] .stepper__item:last-child { padding-bottom: 0; }
+.stepper[data-view="vertical"] .stepper__content { flex: 1 1 0; align-self: auto; }
+.stepper[data-view="vertical"] .stepper__item:not(:last-child)::after { left: 19px; top: 52px; width: 2px; height: calc(100% - 64px); background: repeating-linear-gradient(to bottom, var(--basic-grey-1) 0 10px, transparent 10px 16px); }
+.stepper[data-view="vertical"] .stepper__item[data-state="checked"]:not(:last-child)::after { background: var(--basic-brand-red); }

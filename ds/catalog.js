@@ -10,6 +10,8 @@
   var FOUNDATIONS = [['colors', 'Цвета', 'palette'], ['typography', 'Типографика', 'typography'], ['grid', 'Сетка и радиусы', 'layout-grid'], ['icons', 'Иконки', 'icons'], ['illustrations', 'Иллюстрации', 'photo'], ['tokens', 'Токены в коде', 'code']];
   var COMPONENTS = ['Accordion', 'Avatar', 'Badges', 'Buttons', 'Calendar', 'Card', 'Checkbox', 'Chips', 'Counter', 'Dropdown', 'ListData', 'Modal', 'MultipleSelect', 'NavArrow', 'Notification', 'Pagination', 'Parameter', 'Preloader', 'Radiobutton', 'Row', 'ScrollBar', 'Search', 'SectionAccordion', 'Select', 'Selector', 'Sliders', 'Snackbar', 'Stack', 'Stepper', 'Switcher', 'Tabs', 'Textfield', 'Tooltip', 'UploadForm', 'ValueField'];
   var CONSTRUCTOR = ['Header', 'Sidebar', 'Container', 'Banner', 'Carousel', 'ContentView', 'ErrorLoad'];
+  /* Блоки, которые есть только в личном кабинете. Пока собраны в экранах и прототипе, в компоненты не вынесены */
+  var LK = ['Показатель портфеля', 'График динамики', 'Панель месяца', 'Структура портфеля', 'Карточка фонда', 'Мои паи', 'Ближайшая выплата', 'Календарь инвестора', 'Таблица операций'];
 
   var PAGES = S.PAGES, READY = Object.keys(PAGES);
 
@@ -20,15 +22,21 @@
   function valueOf(v, mode) { v = (v && typeof v === 'object') ? v[mode] : v; return String(v).replace(/^(#[0-9A-F]{6})\/(0\.\d+)$/i, function (m, h, a) { return h + ' · ' + Math.round(a * 100) + ' %'; }); }
 
   /* ---------- Сайдбар и шапка ---------- */
-  var state = { scope: 'base', view: {} };
+  var state = { scope: 'base', last: 'buttons', view: {} };
+  function figmaButton() { return (FIGMA ? '<a class="btn" data-type="outline" data-size="medium" href="' + FIGMA + '" target="_blank" rel="noopener">Открыть в Figma</a>' : '<button class="btn" type="button" data-type="outline" data-size="medium" disabled title="Ссылка на файл появится позже">Открыть в Figma</button>'); }
   function side(cur) {
     var h = '<a class="ds-side__logo" href="../index.html" aria-label="Стенд ACCENT">' + S.LOGO + '</a><hr class="divider"><nav class="ds-side__group" aria-label="Основа">';
     FOUNDATIONS.forEach(function (f) { h += '<a class="item" href="#' + f[0] + '"' + (cur === f[0] ? ' aria-current="page"' : '') + '>' + I(f[2]) + '<span>' + f[1] + '</span></a>'; });
+    if (state.scope === 'lk') {
+      h += '</nav><hr class="divider"><nav class="ds-side__group" aria-label="Блоки личного кабинета"><span class="ds-side__label t-caption-medium-wide">Блоки ЛК</span>';
+      LK.forEach(function (c) { h += '<a class="item" aria-disabled="true" title="Ещё не вынесен в компонент"><span>' + c + '</span></a>'; });
+      return h + '</nav><hr class="divider">' + figmaButton();
+    }
     h += '</nav><hr class="divider"><nav class="ds-side__group" aria-label="Компоненты"><span class="ds-side__label t-caption-medium-wide">Компоненты</span>';
     COMPONENTS.forEach(function (c) { var id = slug(c), ok = READY.indexOf(id) > -1; h += '<a class="item"' + (ok ? ' href="#' + id + '"' : ' aria-disabled="true" title="Ещё не сверстан"') + (cur === id ? ' aria-current="page"' : '') + '><span>' + c + '</span></a>'; });
     h += '</nav><hr class="divider"><nav class="ds-side__group" aria-label="Конструктор"><span class="ds-side__label t-caption-medium-wide">Конструктор</span>';
     CONSTRUCTOR.forEach(function (c) { var id = slug(c), ok = READY.indexOf(id) > -1; h += '<a class="item"' + (ok ? ' href="#' + id + '"' : ' aria-disabled="true" title="Ещё не сверстан"') + (cur === id ? ' aria-current="page"' : '') + '><span>' + c + '</span></a>'; });
-    return h + '</nav><hr class="divider">' + (FIGMA ? '<a class="btn" data-type="outline" data-size="medium" href="' + FIGMA + '" target="_blank" rel="noopener">Открыть в Figma</a>' : '<button class="btn" type="button" data-type="outline" data-size="medium" disabled title="Ссылка на файл появится позже">Открыть в Figma</button>');
+    return h + '</nav><hr class="divider">' + figmaButton();
   }
   function head() {
     return '<nav class="breadcrumbs" aria-label="Путь"><a href="../index.html" aria-label="Главная стенда">' + I('home') + '</a><span class="breadcrumbs__sep"></span><a href="../index.html">Стенд</a><span class="breadcrumbs__sep"></span><span>ACCENT DS</span></nav>' +
@@ -114,22 +122,23 @@
   /* ---------- Сборка страницы ---------- */
   function render() {
     var id = location.hash.replace('#', '') || 'buttons';
-    if (!PAGES[id] && !FOUND[id]) id = 'buttons';
+    state.scope = id === 'lk' ? 'lk' : 'base';
+    if (state.scope === 'base') { if (!PAGES[id] && !FOUND[id]) id = 'buttons'; state.last = id; }
     document.getElementById('side').innerHTML = side(id);
     document.getElementById('head').innerHTML = head();
     var body;
-    if (state.scope === 'lk') body = intro('Личный кабинет', 'Здесь будут блоки, которые есть только в кабинете: показатели портфеля, график стоимости с панелью месяца, структура портфеля, календарь инвестора, таблица операций. Сейчас они собраны в экранах и прототипе и ещё не вынесены в компоненты.');
+    if (state.scope === 'lk') body = intro('Личный кабинет', 'Блоки, которые есть только в кабинете инвестора, — список слева. Сейчас они собраны в экранах и прототипе и ещё не вынесены в компоненты: пункты станут доступными по мере вёрстки. Основа — цвета, типографика, сетка — у кабинета та же, что у базовой системы; каркас страницы (Header, Sidebar, Container) лежит в «Конструкторе» базовой.');
     else body = FOUND[id] ? FOUND[id]() : componentPage(id);
     var root = document.getElementById('content'); root.innerHTML = body;
     if (state.scope !== 'lk' && PAGES[id] && PAGES[id].init && (state.view[id] || 'examples') === 'examples') PAGES[id].init(root);
-    document.title = 'ACCENT DS · ' + (PAGES[id] ? PAGES[id].title : (FOUNDATIONS.filter(function (f) { return f[0] === id; })[0] || [0, 'Стенд'])[1]);
+    document.title = 'ACCENT DS · ' + (state.scope === 'lk' ? 'Личный кабинет' : PAGES[id] ? PAGES[id].title : (FOUNDATIONS.filter(function (f) { return f[0] === id; })[0] || [0, 'Стенд'])[1]);
   }
   document.getElementById('bar').innerHTML = S.topbar('../');
-  window.addEventListener('hashchange', function () { state.scope = 'base'; render(); window.scrollTo(0, 0); });
+  window.addEventListener('hashchange', function () { render(); window.scrollTo(0, 0); });
   document.addEventListener('change', function (e) { if (e.target && e.target.id === 'stand-theme') render(); });
   document.addEventListener('click', function (e) {
-    var t = e.target.closest('[data-scope-tab]'); if (t) { state.scope = t.getAttribute('data-scope-tab'); return render(); }
-    var v = e.target.closest('[data-view]'); if (v) { state.view[location.hash.replace('#', '') || 'buttons'] = v.getAttribute('data-view'); return render(); }
+    var t = e.target.closest('[data-scope-tab]'); if (t) { location.hash = t.getAttribute('data-scope-tab') === 'lk' ? 'lk' : state.last; return; }
+    var v = e.target.closest('[data-view]'); if (v) { state.view[state.last] = v.getAttribute('data-view'); return render(); }
     var c = e.target.closest('[data-code]'); if (c) { var box = document.getElementById(c.getAttribute('data-code')); box.hidden = !box.hidden; c.setAttribute('aria-expanded', String(!box.hidden)); c.textContent = box.hidden ? 'Показать код' : 'Скрыть код'; return; }
     var cp = e.target.closest('[data-copy]'); if (cp) { var src = document.querySelector(cp.getAttribute('data-copy')); if (src && navigator.clipboard) navigator.clipboard.writeText(src.textContent); cp.innerHTML = I('check'); setTimeout(function () { cp.innerHTML = I('copy'); }, 1400); return; }
     var tab = e.target.closest('.ds-example .tabs__tab'); if (tab) tab.parentNode.querySelectorAll('.tabs__tab').forEach(function (b) { b.setAttribute('aria-selected', String(b === tab)); });

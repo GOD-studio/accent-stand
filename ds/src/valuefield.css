@@ -1,0 +1,33 @@
+/* ---------- ValueField (✅ ValueField) ----------
+   state: default | placeholder | active | filled | disabled · background: default | gray | red — фон, на котором стоит поле ·
+   shimmer · LeftValuePrefix, RightValuePrefix — префикс слева и единица справа.
+   Поле значения внутри других компонентов (слайдеры, счётчики); проверку и подстановку значения делает родитель.
+   state в коде не задаётся: placeholder и active — поле в фокусе, filled — в нём есть значение, disabled — disabled у контрола.
+   Ширина — по значению, не меньше 32; родитель может задать свою. */
+.value-field { display: inline-flex; align-items: center; gap: 4px; flex: none; min-width: 32px; height: 40px; padding: 8px 16px; border-radius: var(--corner-radius-m); box-shadow: inset 0 0 0 1px var(--basic-grey-2); font-size: 15px; line-height: 24px; font-weight: 400; color: var(--basic-content); cursor: text; transition: box-shadow .15s; }
+.value-field__prefix { flex: none; color: var(--basic-grey-3); }
+.value-field__unit { flex: none; }
+.value-field__control { flex: 0 1 auto; width: 3ch; min-width: 1ch; max-width: 100%; height: 24px; margin: 0; padding: 0; border: 0; border-radius: 0; outline: 0; background: none; box-shadow: none; appearance: none; font: inherit; color: inherit; caret-color: var(--basic-brand-red); field-sizing: content; }
+/* ширина контрола — по значению; где field-sizing нет, ширину подгоняет скрипт страницы */
+@supports (field-sizing: content) { .value-field__control { width: auto; } }
+.value-field__control::placeholder { color: transparent; opacity: 1; }
+.value-field__control:disabled { -webkit-text-fill-color: currentColor; opacity: 1; }
+
+/* background: gray — на сером фоне, red — на красном (цвета статичные) */
+.value-field[data-background="gray"] { box-shadow: inset 0 0 0 1px var(--basic-grey-3); }
+.value-field[data-background="red"] { background: var(--static-stc-white); box-shadow: none; color: var(--static-stc-black); }
+
+/* placeholder и active: поле в фокусе */
+.value-field:is(:focus-within, [data-state="active"]) { box-shadow: inset 0 0 0 1px var(--basic-content); }
+.value-field[data-background="red"]:is(:focus-within, [data-state="active"]) { box-shadow: inset 0 0 0 1px var(--static-stc-black); }
+.value-field:is(:focus-within, [data-state="active"]) .value-field__control::placeholder { color: var(--basic-grey-3); }
+
+/* disabled */
+.value-field:has(:disabled) { background: var(--basic-grey-0); box-shadow: none; color: var(--basic-grey-3); cursor: default; }
+.value-field[data-background="gray"]:has(:disabled) { background: var(--basic-base); color: var(--basic-grey-2); }
+.value-field[data-background="gray"]:has(:disabled) .value-field__prefix { color: var(--basic-grey-2); }
+.value-field[data-background="red"]:has(:disabled) { background: var(--basic-grey-1); color: var(--basic-grey-3); }
+
+/* shimmer */
+.value-field[data-shimmer] { background: var(--basic-grey-1); box-shadow: none; pointer-events: none; }
+.value-field[data-shimmer] > * { visibility: hidden; }

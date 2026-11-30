@@ -1,0 +1,40 @@
+/* ---------- Radiobutton (✅ Radiobutton): textSize medium | small · isChecked — input:checked · State passive | hover | down | disabled
+   Color dark (для светлого фона) | light (для тёмного, на статичных цветах) · Shimmer — data-shimmer
+   Разметка: label.radiobutton > input[type=radio] + .radiobutton__box + .radiobutton__label ---------- */
+.radiobutton { --radiobutton-fill: var(--basic-base); --radiobutton-stroke: var(--basic-grey-2); --radiobutton-dot: var(--basic-base);
+  position: relative; display: inline-flex; align-items: flex-start; gap: 6px; flex: none; cursor: pointer; color: var(--basic-content); font-size: 15px; line-height: 24px; font-weight: 400; }
+.radiobutton input { position: absolute; left: 5px; top: 5px; width: 22px; height: 22px; margin: 0; opacity: 0; pointer-events: none; }
+.radiobutton__box { position: relative; flex: none; width: 32px; height: 32px; }
+.radiobutton__box::before { content: ""; position: absolute; left: 5px; top: 5px; width: 22px; height: 22px; border-radius: 50%; background: var(--radiobutton-fill); box-shadow: inset 0 0 0 2px var(--radiobutton-stroke); transition: background .15s, box-shadow .15s; }
+.radiobutton__box::after { content: ""; position: absolute; left: 12px; top: 12px; width: 8px; height: 8px; border-radius: 50%; background: var(--radiobutton-dot); opacity: 0; }
+.radiobutton input:checked + .radiobutton__box::after { opacity: 1; }
+.radiobutton input:focus-visible + .radiobutton__box::before { outline: 2px solid var(--system-attention); outline-offset: 2px; }
+.radiobutton__label { padding: 4px 0; }
+.radiobutton[data-text-size="small"] { font-size: 12px; line-height: 18px; }
+.radiobutton[data-text-size="small"] .radiobutton__label { padding: 7px 0; }
+
+/* Color dark: не выбрана — меняется обводка, выбрана — заливка */
+.radiobutton:hover, .radiobutton[data-state="hover"] { --radiobutton-stroke: var(--system-button-hover-red); }
+.radiobutton:active, .radiobutton[data-state="down"] { --radiobutton-stroke: var(--system-button-down-red); }
+.radiobutton:has(input:checked) { --radiobutton-fill: var(--basic-brand-red); --radiobutton-stroke: var(--basic-brand-red); }
+.radiobutton:has(input:checked):hover, .radiobutton:has(input:checked)[data-state="hover"] { --radiobutton-fill: var(--system-button-hover-red); --radiobutton-stroke: var(--system-button-hover-red); }
+.radiobutton:has(input:checked):active, .radiobutton:has(input:checked)[data-state="down"] { --radiobutton-fill: var(--system-button-down-red); --radiobutton-stroke: var(--system-button-down-red); }
+
+/* Color light: белый круг, чёрная точка */
+.radiobutton[data-color="light"], .radiobutton[data-color="light"]:has(input:checked) { --radiobutton-fill: var(--static-stc-white); --radiobutton-stroke: var(--static-stc-white); --radiobutton-dot: var(--static-stc-black); color: var(--static-stc-white); }
+.radiobutton[data-color="light"]:hover, .radiobutton[data-color="light"][data-state="hover"], .radiobutton[data-color="light"]:has(input:checked):hover, .radiobutton[data-color="light"]:has(input:checked)[data-state="hover"] { --radiobutton-fill: var(--basic-grey-2); --radiobutton-stroke: var(--basic-grey-2); }
+.radiobutton[data-color="light"]:active, .radiobutton[data-color="light"][data-state="down"], .radiobutton[data-color="light"]:has(input:checked):active, .radiobutton[data-color="light"]:has(input:checked)[data-state="down"] { --radiobutton-fill: var(--system-button-down-red); --radiobutton-stroke: var(--system-button-down-red); --radiobutton-dot: var(--static-stc-white); }
+
+/* Disabled: перекрывает hover и down в обоих цветах */
+.radiobutton:has(input:disabled), .radiobutton[data-color]:has(input:disabled) { --radiobutton-fill: var(--basic-grey-1); --radiobutton-stroke: var(--basic-grey-2); cursor: default; pointer-events: none; color: var(--basic-grey-3); }
+.radiobutton:has(input:checked:disabled), .radiobutton[data-color]:has(input:checked:disabled) { --radiobutton-fill: var(--basic-grey-2); }
+.radiobutton[data-color="light"]:has(input:disabled) { --radiobutton-dot: var(--static-stc-white); color: var(--static-opacity-stc-white-50); }
+
+/* Shimmer: круг и линия вместо подписи */
+.radiobutton[data-shimmer], .radiobutton[data-shimmer]:has(input) { --radiobutton-fill: var(--basic-grey-1); --radiobutton-stroke: var(--basic-grey-1); pointer-events: none; }
+.radiobutton[data-shimmer] .radiobutton__box::after { opacity: 0; }
+.radiobutton[data-shimmer] .radiobutton__label { width: 72px; height: 16px; margin: 8px 0; padding: 0; border-radius: 32px; background: var(--basic-grey-1); color: transparent; overflow: hidden; white-space: nowrap; }
+.radiobutton[data-shimmer][data-text-size="small"] .radiobutton__label { width: 56px; height: 12px; margin: 10px 0; }
+
+/* ---------- Radiobutton Group: вертикальный список, зазор 12 ---------- */
+.radiobutton-group { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; margin: 0; padding: 0; border: 0; min-width: 0; }

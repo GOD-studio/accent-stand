@@ -1,0 +1,96 @@
+/* Badges (✅ Badges): NotificationBadge, StatusBadge, CounterBadge, InfoBadge, TimerBadge.
+   PromoBadge лежит в ядре (00-base.css). Общее для всех: иконка 16 в ячейке 20, data-shimmer — скелетон Grey 1. */
+
+/* ---------- NotificationBadge (✅ Badges): Size small 8 | medium 16 | big 24 · Theme red | black ----------
+   small — точка без текста; medium и big — число, с длинным числом растягиваются в пилюлю */
+.notification-badge { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 8px; height: 8px; border-radius: var(--corner-radius-full); overflow: hidden; white-space: nowrap;
+  background: var(--basic-brand-red); color: var(--static-stc-white); font-size: 0; line-height: 0; font-weight: 500; text-align: center; }
+.notification-badge[data-size="medium"] { width: auto; min-width: 16px; height: 16px; padding: 2px 4px; border-radius: var(--corner-radius-m); font-size: 10px; line-height: 12px; }
+.notification-badge[data-size="big"] { width: auto; min-width: 24px; height: 24px; padding: 5px 8px; border-radius: var(--corner-radius-m); font-size: 12px; line-height: 14px; }
+.notification-badge[data-theme="black"] { background: var(--basic-content); color: var(--basic-base); }
+
+/* ---------- StatusBadge (✅ Badges) ----------
+   View: icon | dot · Theme: green | blue | gray | orange | red · background: stroke | white | soft (у dot фона нет)
+   data-is-adaptive — крупный вид для широких экранов · data-underline — пунктир 2 / 2 под подписью у dot (есть подробности) · data-shimmer
+   Стрелка — иконка после подписи (.status-badge__caption + .icon) — ставится, когда по клику открывается подсказка со сведениями о статусе */
+.status-badge { --status-badge-color: var(--system-success); --status-badge-soft: var(--soft-success-20);
+  display: inline-flex; align-items: center; gap: 2px; flex: none; height: 24px; padding: 2px 6px 2px 2px; border-radius: var(--corner-radius-s); white-space: nowrap;
+  color: var(--basic-content); font-size: 12px; line-height: 18px; font-weight: 400; box-shadow: inset 0 0 0 1px var(--basic-grey-1); }
+.status-badge[data-theme="blue"] { --status-badge-color: var(--secondary-blue); --status-badge-soft: var(--soft-blue-20); }
+.status-badge[data-theme="gray"] { --status-badge-color: var(--basic-grey-3); --status-badge-soft: var(--basic-grey-0); }
+.status-badge[data-theme="orange"] { --status-badge-color: var(--system-attention); --status-badge-soft: var(--soft-attention-20); }
+.status-badge[data-theme="red"] { --status-badge-color: var(--system-error); --status-badge-soft: var(--soft-error-20); }
+.status-badge[data-background="white"] { background: var(--basic-base); box-shadow: none; }
+.status-badge[data-background="soft"] { background: var(--status-badge-soft); box-shadow: none; }
+.status-badge .icon { --icon-size: 16px; --icon-stroke-width: 1.2px; width: 20px; height: 20px; padding: 2px; color: var(--status-badge-color); }
+.status-badge .status-badge__caption + .icon { width: 16px; padding: 2px 0; margin-left: -2px; color: var(--basic-grey-3); }
+.status-badge[data-is-adaptive] { gap: 4px; height: 32px; padding: 4px 8px 4px 6px; border-radius: var(--corner-radius-m); font-size: 15px; line-height: 24px; }
+.status-badge[data-is-adaptive] .status-badge__caption + .icon { margin-left: -4px; }
+
+/* dot: точка 8 и подпись; у темы green точка в макете стоит на Brand Red */
+.status-badge[data-view="dot"] { gap: 8px; height: 18px; padding: 0; border-radius: 0; background: none; box-shadow: none; }
+.status-badge[data-view="dot"]:not([data-theme]), .status-badge[data-view="dot"][data-theme="green"] { --status-badge-color: var(--basic-brand-red); }
+.status-badge[data-view="dot"]::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: var(--corner-radius-full); background: var(--status-badge-color); transition: transform .15s; }
+.status-badge[data-view="dot"][data-is-adaptive] { height: 24px; }
+.status-badge[data-underline] .status-badge__caption { --status-badge-line: var(--basic-grey-3); background: linear-gradient(90deg, var(--status-badge-line) 50%, transparent 0) 0 100% / 4px 1px repeat-x; }
+:is(a, button).status-badge[data-view="dot"]:hover::before, .status-badge[data-view="dot"][data-state="hover"]::before { transform: scale(1.25); }
+:is(a, button).status-badge[data-underline]:hover .status-badge__caption, .status-badge[data-underline][data-state="hover"] .status-badge__caption { --status-badge-line: var(--basic-content); }
+
+.status-badge[data-shimmer] { width: 80px; padding: 0; background: var(--basic-grey-1); box-shadow: none; pointer-events: none; }
+.status-badge[data-shimmer][data-is-adaptive] { width: 200px; }
+.status-badge[data-shimmer][data-view="dot"] { height: 20px; border-radius: var(--corner-radius-s); }
+.status-badge[data-shimmer][data-view="dot"][data-is-adaptive] { height: 24px; }
+.status-badge[data-shimmer] > *, .status-badge[data-shimmer]::before { display: none; }
+
+/* ---------- CounterBadge (✅ Badges) ----------
+   Type: limitedCount «0/0» | totalCount «0» · Theme: red | light-blue | white · иконка справа — по наличию .icon (Show Icon)
+   data-is-adaptive — крупный вид · data-shimmer */
+.counter-badge { display: inline-flex; align-items: center; justify-content: center; gap: 4px; flex: none; height: 24px; padding: 4px 12px; border-radius: var(--corner-radius-m); white-space: nowrap;
+  background: var(--soft-brand-red-20); color: var(--basic-content); font-size: 12px; line-height: 14px; font-weight: 500; text-align: center; }
+.counter-badge[data-theme="light-blue"] { background: var(--soft-blue-20); }
+.counter-badge[data-theme="white"] { background: var(--basic-base); }
+.counter-badge:has(.icon) { padding: 4px 4px 4px 12px; }
+.counter-badge .icon { --icon-size: 16px; --icon-stroke-width: 1.2px; width: 20px; height: 20px; padding: 2px; }
+.counter-badge[data-type="totalcount"] { min-width: 24px; padding: 5px 6px; }
+.counter-badge[data-is-adaptive] { height: 28px; border-radius: var(--corner-radius-l); font-size: 15px; line-height: 18px; }
+.counter-badge[data-is-adaptive][data-type="totalcount"] { min-width: 28px; }
+.counter-badge[data-shimmer] { width: 60px; padding: 0; background: var(--basic-grey-1); pointer-events: none; }
+.counter-badge[data-shimmer][data-is-adaptive] { width: 65px; }
+.counter-badge[data-shimmer] > * { display: none; }
+
+/* ---------- InfoBadge (✅ Badges) ----------
+   Theme: grey | brand | red | orange | black | white-gray | white-brand | white-red | white-orange · Size: small | big
+   data-is-adaptive — крупный вид small · data-shimmer · big: иконка 24 в ячейке 32, заголовок с числом и подпись, тянется на ширину */
+.info-badge { --info-badge-color: var(--basic-grey-3); display: inline-flex; align-items: center; gap: 2px; flex: none; height: 24px; padding: 2px 8px 2px 2px; border-radius: var(--corner-radius-s); white-space: nowrap;
+  background: var(--basic-grey-0); color: var(--info-badge-color); font-size: 12px; line-height: 18px; font-weight: 400; }
+.info-badge[data-theme="brand"] { --info-badge-color: var(--basic-brand-red); background: var(--soft-brand-red-10); }
+.info-badge[data-theme="orange"] { --info-badge-color: var(--system-attention); background: var(--soft-attention-20); }
+.info-badge[data-theme="red"] { --info-badge-color: var(--system-error); background: var(--soft-error-20); }
+.info-badge[data-theme="black"] { --info-badge-color: var(--basic-base); background: var(--basic-content); }
+.info-badge[data-theme="white-brand"] { --info-badge-color: var(--basic-brand-red); }
+.info-badge[data-theme="white-orange"] { --info-badge-color: var(--system-attention); }
+.info-badge[data-theme="white-red"] { --info-badge-color: var(--system-error); }
+.info-badge[data-theme^="white-"] { background: var(--basic-base); }
+.info-badge .icon { --icon-size: 16px; --icon-stroke-width: 1.2px; width: 20px; height: 20px; padding: 2px; }
+.info-badge[data-is-adaptive] { gap: 4px; height: 32px; padding: 4px 8px 4px 6px; border-radius: var(--corner-radius-m); font-size: 15px; line-height: 24px; }
+.info-badge[data-size="big"] { display: flex; gap: 4px; width: 100%; height: auto; min-height: 62px; padding: 12px 12px 12px 4px; border-radius: var(--corner-radius-m); white-space: normal; }
+.info-badge[data-size="big"] .icon { --icon-size: 24px; --icon-stroke-width: 1.8px; width: 32px; height: 32px; padding: 4px; }
+.info-badge__text { display: flex; flex-direction: column; justify-content: center; gap: 2px; flex: 1 1 0; min-width: 0; }
+.info-badge__title { display: flex; gap: 2px; font-size: 15px; line-height: 18px; font-weight: 500; }
+.info-badge__value { flex: none; font-weight: 400; }
+.info-badge__subtitle { font-size: 12px; line-height: 18px; font-weight: 400; }
+.info-badge[data-shimmer] { width: 80px; padding: 0; background: var(--basic-grey-1); pointer-events: none; }
+.info-badge[data-shimmer][data-is-adaptive] { width: 200px; }
+.info-badge[data-shimmer][data-size="big"] { width: 100%; height: 62px; }
+.info-badge[data-shimmer] > * { display: none; }
+
+/* ---------- TimerBadge (✅ Badges): State normal | alarm · data-glow — свечение под иконкой · data-shimmer ----------
+   Обводка снаружи, поэтому тень без inset */
+.timer-badge { display: inline-flex; align-items: center; gap: 2px; flex: none; height: 24px; padding: 2px 8px 2px 2px; border-radius: var(--corner-radius-m); white-space: nowrap;
+  background: var(--basic-base); color: var(--basic-grey-3); box-shadow: 0 0 0 1px var(--basic-grey-1); font-size: 12px; line-height: 18px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.timer-badge[data-state="alarm"] { color: var(--system-error); }
+.timer-badge .icon { --icon-size: 16px; --icon-stroke-width: 1.2px; position: relative; width: 20px; height: 20px; padding: 2px; }
+.timer-badge[data-glow] .icon::before { content: ""; position: absolute; left: 3px; top: 4px; width: 14px; height: 14px; border-radius: var(--corner-radius-full); background: var(--basic-base); box-shadow: 0 0 8px var(--system-error); }
+.timer-badge[data-glow] .icon svg { position: relative; }
+.timer-badge[data-shimmer] { width: 64px; padding: 0; background: var(--basic-grey-1); box-shadow: none; pointer-events: none; }
+.timer-badge[data-shimmer] > * { display: none; }

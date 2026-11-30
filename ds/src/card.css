@@ -1,0 +1,53 @@
+/* ---------- Card (✅ Card · Card [beta]): Platform mobile | desktop · TextAligment down | up · ContentType stack | icon | illustration | badge · Size small | medium · Theme ongray | onwhite | color ----------
+   Плитка-ссылка: слот содержимого (.card__content) и текст со стрелкой (.card__text, в Figma .Elements/CardText).
+   Тянется на ширину ячейки. Theme — фон, на котором лежит карточка: ongray — белая, onwhite — серая, color — тёмная.
+   Size small есть только на Mobile. Title (ось CardText): h5 | h3 | caption — на Desktop заголовок всегда H3 */
+.card { --card-pad: 20px; --card-min: 176px; --card-gap: 12px; --card-title: var(--typography-h3-size)/var(--typography-h3-line-height); --card-title-spacing: var(--typography-letter-spacing); --card-subtitle: 15px/18px; --card-image: 64px; --card-image-up: 64px;
+  display: flex; flex-direction: column; justify-content: space-between; min-width: 0; min-height: var(--card-min); padding: var(--card-pad); border-radius: var(--corner-radius-l); background: var(--basic-base); color: var(--basic-content); }
+@media (max-width: 767px) {
+  .card { --card-pad: 12px; --card-min: 120px; --card-gap: 8px; --card-title: 15px/18px; --card-title-spacing: 0; --card-subtitle: 12px/14px; --card-image: 40px; --card-image-up: 56px; }
+  .card[data-title="caption"] { --card-title: 12px/14px; }
+}
+[data-platform="mobile"] .card, .card[data-platform="mobile"] { --card-pad: 12px; --card-min: 120px; --card-gap: 8px; --card-title: 15px/18px; --card-title-spacing: 0; --card-subtitle: 12px/14px; --card-image: 40px; --card-image-up: 56px; }
+[data-platform="mobile"] .card[data-title="caption"], .card[data-platform="mobile"][data-title="caption"] { --card-title: 12px/14px; }
+.card[data-title="h3"] { --card-title: var(--typography-h3-size)/var(--typography-h3-line-height); --card-title-spacing: var(--typography-letter-spacing); }
+.card[data-size="small"] { --card-pad: 8px; --card-min: 84px; --card-gap: 8px; }
+.card[data-theme="onwhite"] { background: var(--basic-grey-0); }
+.card[data-theme="color"] { background: var(--basic-content); color: var(--static-stc-white); }
+.card[data-text-aligment="up"] { flex-direction: column-reverse; }
+.card:focus-visible { outline: 2px solid var(--system-attention); outline-offset: 2px; }
+
+/* Слот содержимого: иконка на плашке, иллюстрация, бейдж или стек */
+.card__content { display: flex; align-items: flex-start; padding-bottom: var(--card-gap); }
+.card[data-text-aligment="up"] .card__content { padding: var(--card-gap) 0 0; }
+.card__icon { display: flex; align-items: center; flex: none; padding: 4px; border-radius: var(--corner-radius-s); background: var(--soft-brand-red-10); color: var(--basic-brand-red); }
+.card__icon .icon { --icon-size: 32px; --icon-stroke-width: 2.4px; }
+.card[data-size="small"] .card__icon .icon { --icon-size: 20px; --icon-stroke-width: 1.5px; }
+.card[data-theme="onwhite"] .card__icon { background: var(--basic-base); }
+.card[data-theme="color"] .card__icon { background: var(--static-opacity-stc-white-20); color: var(--static-stc-white); }
+.card__image { display: block; flex: none; width: var(--card-image); height: var(--card-image); object-fit: cover; }
+.card[data-text-aligment="up"] .card__image { width: var(--card-image-up); height: var(--card-image-up); }
+
+/* Текст карточки: заголовок, описание, стрелка */
+.card__text { display: flex; align-items: center; gap: 4px; }
+.card__titles { display: flex; flex-direction: column; gap: 4px; flex: 1 1 0; min-width: 0; }
+.card__title { font: 500 var(--card-title) "Inter", sans-serif; letter-spacing: var(--card-title-spacing); }
+.card__subtitle { font: 400 var(--card-subtitle) "Inter", sans-serif; color: var(--basic-grey-3); }
+.card__arrow { display: flex; align-items: center; justify-content: center; flex: none; width: 32px; height: 32px; color: var(--basic-grey-3); }
+.card__arrow .icon { --icon-size: 24px; --icon-stroke-width: 1.8px; }
+.card[data-theme="color"] .card__subtitle, .card[data-theme="color"] .card__arrow { color: inherit; }
+/* Theme color стоит на Basic/Content со статичным белым текстом: в тёмной теме фон светлеет — текст переводим на Base */
+[data-theme="dark"] .card[data-theme="color"] { color: var(--basic-base); }
+[data-theme="dark"] .card[data-theme="color"] .card__icon { background: var(--static-opacity-stc-black-10); color: inherit; }
+
+/* ---------- CardLayout (✅ Card): Type fill | slider | autowidth · Platform · Show Pagination ----------
+   fill — карточки делят ширину поровну; autowidth — фиксированные 176 (Mobile 156); slider — то же в прокручиваемом ряду и точки под ним */
+.card-layout { display: flex; flex-direction: column; align-items: center; gap: 16px; min-width: 0; }
+.card-layout__cards { display: flex; align-items: flex-start; gap: 12px; align-self: stretch; min-width: 0; }
+.card-layout__cards > .card { flex: 1 1 0; }
+.card-layout[data-type="slider"] .card-layout__cards > .card, .card-layout[data-type="autowidth"] .card-layout__cards > .card { flex: none; width: 176px; }
+.card-layout[data-type="slider"] .card-layout__cards { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.card-layout[data-type="slider"] .card-layout__cards > .card { scroll-snap-align: start; }
+@media (max-width: 767px) { .card-layout[data-type="slider"] .card-layout__cards > .card, .card-layout[data-type="autowidth"] .card-layout__cards > .card { width: 156px; } }
+[data-platform="mobile"] .card-layout[data-type="slider"] .card-layout__cards > .card, [data-platform="mobile"] .card-layout[data-type="autowidth"] .card-layout__cards > .card,
+.card-layout[data-platform="mobile"][data-type="slider"] .card-layout__cards > .card, .card-layout[data-platform="mobile"][data-type="autowidth"] .card-layout__cards > .card { width: 156px; }

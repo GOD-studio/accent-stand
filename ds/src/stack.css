@@ -1,0 +1,26 @@
+/* ---------- Stack (✅ Stack): Platform mobile | 768+ · Type avatar (pic) | avatar (placeholder) | serviceicon · Theme onwhite | ongray | oncolor · Size small | medium · MoreCounter ----------
+   Ряд кружков внахлёст и счётчик «+N». Кружок — .stack__item (.Elements / Stack Item): картинка, иконка человека,
+   иконка сервиса (data-type="serviceicon") или счётчик (data-type="morecount"). Обводка кружка — цвет фона под стеком.
+   Размер кружка: 768+ small 32 · medium 40; mobile small 24 · medium 32 */
+.stack { --stack-size: 32px; --stack-gap: -12px; --stack-stroke: 1px; --stack-more: 12px/14px; --stack-border: var(--basic-base); --icon-size: 20px; --icon-stroke-width: 1.5px;
+  display: inline-flex; align-items: center; flex: none; }
+.stack[data-size="medium"] { --stack-size: 40px; --stack-gap: -16px; --stack-stroke: 2px; --stack-more: 15px/24px; --icon-size: 24px; --icon-stroke-width: 1.8px; }
+@media (max-width: 767px) {
+  .stack { --stack-size: 24px; --stack-gap: -10px; --stack-stroke: 1px; --stack-more: 12px/14px; --icon-size: 16px; --icon-stroke-width: 1.2px; }
+  .stack[data-size="medium"] { --stack-size: 32px; --stack-gap: -12px; --stack-stroke: 1px; --stack-more: 12px/14px; --icon-size: 20px; --icon-stroke-width: 1.5px; }
+}
+[data-platform="mobile"] .stack, .stack[data-platform="mobile"] { --stack-size: 24px; --stack-gap: -10px; --stack-stroke: 1px; --stack-more: 12px/14px; --icon-size: 16px; --icon-stroke-width: 1.2px; }
+[data-platform="mobile"] .stack[data-size="medium"], .stack[data-platform="mobile"][data-size="medium"] { --stack-size: 32px; --stack-gap: -12px; --stack-stroke: 1px; --stack-more: 12px/14px; --icon-size: 20px; --icon-stroke-width: 1.5px; }
+.stack[data-theme="ongray"] { --stack-border: var(--basic-grey-0); }
+.stack[data-theme="oncolor"] { --stack-border: var(--static-stc-white); }
+
+.stack__item { position: relative; display: flex; align-items: center; justify-content: center; flex: none; width: var(--stack-size); height: var(--stack-size);
+  border: var(--stack-stroke) solid var(--stack-border); border-radius: var(--corner-radius-2xl); background: var(--basic-grey-1); color: var(--basic-grey-3); }
+.stack__item + .stack__item { margin-left: var(--stack-gap); }
+.stack__item img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+.stack__item[data-type="serviceicon"] { color: var(--basic-content); }
+.stack__item[data-type="morecount"] { border-width: 1px; background: var(--basic-grey-0); color: var(--basic-content); font: 500 var(--stack-more) "Inter", sans-serif; white-space: nowrap; }
+.stack[data-theme="ongray"] .stack__item[data-type="morecount"] { background: var(--basic-base); }
+.stack[data-theme="oncolor"] .stack__item[data-type="morecount"] { background: var(--static-stc-white); color: var(--static-stc-black); }
+/* Show NotificationBadge: бейдж в левом нижнем углу кружка */
+.stack__item > .notification-badge { position: absolute; left: calc(-1 * var(--stack-stroke)); bottom: calc(-1 * var(--stack-stroke)); }

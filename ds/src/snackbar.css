@@ -1,0 +1,69 @@
+/* ---------- Snackbar (✅ Snackbar): Platform 768+ | mobile · Type info | attention | success | error | timer · Button · Style dark | colored ----------
+   Короткое уведомление поверх интерфейса. Dark стоит на Basic/Content и переворачивается с темой, Colored — плотная заливка по типу.
+   Порядок частей: иконка или таймер, текст, действие, крестик (крестик только на 768+). */
+.snackbar { --snackbar-icon: var(--basic-base);
+  display: flex; align-items: center; flex: none; width: 480px; max-width: 100%; padding: 14px 10px 14px 16px; border-radius: var(--corner-radius-l);
+  background: var(--basic-content); color: var(--basic-base); box-shadow: inset 0 0 0 2px var(--static-opacity-stc-white-10); }
+.snackbar:has(.snackbar__action) { padding-top: 10px; padding-bottom: 10px; }
+.snackbar[hidden] { display: none; }
+.snackbar[data-type="success"] { --snackbar-icon: var(--system-success); }
+.snackbar[data-type="attention"] { --snackbar-icon: var(--soft-error-80); }
+.snackbar[data-type="error"] { --snackbar-icon: var(--system-error); }
+
+.snackbar__icon { flex: none; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; margin-right: 8px; color: var(--snackbar-icon); }
+.snackbar__icon .icon { --icon-size: 24px; --icon-stroke-width: 1.8px; }
+.snackbar__text { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 2px; font-size: 15px; line-height: 24px; font-weight: 500; }
+.snackbar__description { font-weight: 400; }
+.snackbar__action { flex: none; height: 40px; margin-left: 16px; padding: 8px 0; white-space: nowrap; font-size: 15px; line-height: 24px; font-weight: 500; transition: opacity .15s; }
+.snackbar__action:hover, .snackbar__action[data-state="hover"] { opacity: .7; }
+.snackbar__action:focus-visible, .snackbar__close:focus-visible { outline: 2px solid var(--system-attention); outline-offset: 2px; }
+
+/* Type timer: кольцо обратного отсчёта с числом секунд; --snackbar-progress — оставшаяся доля круга */
+.snackbar__timer { position: relative; flex: none; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; margin-right: 8px; color: var(--basic-grey-0); font-size: 15px; line-height: 18px; font-weight: 500; }
+.snackbar__timer::before { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1px solid currentColor;
+  -webkit-mask: conic-gradient(#000 var(--snackbar-progress, 97%), transparent 0); mask: conic-gradient(#000 var(--snackbar-progress, 97%), transparent 0); }
+.snackbar__timer .icon { display: none; --icon-size: 20px; --icon-stroke-width: 1.5px; }
+
+/* кнопка закрытия: ButtonClose Medium on black, зона нажатия 44, подложка 32 */
+.snackbar__close { position: relative; flex: none; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-left: 16px; color: var(--basic-grey-3); }
+.snackbar__text + .snackbar__close { margin-left: 12px; }
+.snackbar__close::before { content: ""; position: absolute; inset: 6px; border-radius: var(--corner-radius-m); background: color-mix(in srgb, var(--basic-base) 10%, transparent); transition: background .15s; }
+.snackbar__close:hover::before, .snackbar__close[data-state="hover"]::before { background: color-mix(in srgb, var(--basic-base) 20%, transparent); }
+.snackbar__close:active::before, .snackbar__close[data-state="down"]::before { background: color-mix(in srgb, var(--basic-base) 50%, transparent); }
+.snackbar__close .icon { position: relative; --icon-size: 24px; --icon-stroke-width: 1.8px; }
+
+/* Style colored: заливка по типу, всё содержимое — Static/STC White. Таймер цветным не бывает: остаётся на Basic/Content */
+.snackbar[data-style="colored"]:not([data-type="timer"]) { --snackbar-icon: var(--static-stc-white); background: var(--secondary-blue); color: var(--static-stc-white); }
+.snackbar[data-style="colored"][data-type="success"] { background: var(--system-success); }
+.snackbar[data-style="colored"][data-type="attention"] { background: var(--system-attention); }
+.snackbar[data-style="colored"][data-type="error"] { background: var(--system-error); }
+.snackbar[data-style="colored"]:not([data-type="timer"]) .snackbar__close { color: color-mix(in srgb, var(--static-stc-white) 80%, transparent); }
+.snackbar[data-style="colored"]:not([data-type="timer"]) .snackbar__close::before { background: var(--static-opacity-stc-white-20); }
+.snackbar[data-style="colored"]:not([data-type="timer"]) .snackbar__close:hover::before, .snackbar[data-style="colored"]:not([data-type="timer"]) .snackbar__close[data-state="hover"]::before { background: var(--static-opacity-stc-white-50); }
+.snackbar[data-style="colored"]:not([data-type="timer"]) .snackbar__close:active::before, .snackbar[data-style="colored"]:not([data-type="timer"]) .snackbar__close[data-state="down"]::before { background: color-mix(in srgb, var(--static-stc-white) 80%, transparent); }
+
+/* Platform mobile: на всю ширину, мелкий текст, без крестика, вместо кольца — иконка часов */
+@media (max-width: 767px) {
+  .snackbar { width: 100%; padding: 14px 16px 14px 12px; }
+  .snackbar:has(.snackbar__action) { padding-top: 12px; padding-bottom: 12px; }
+  .snackbar__icon { width: 20px; height: 20px; }
+  .snackbar__icon .icon { --icon-size: 16px; --icon-stroke-width: 1.2px; }
+  .snackbar__text { font-size: 12px; line-height: 18px; }
+  .snackbar__description { font-weight: 500; line-height: 14px; }
+  .snackbar__action { height: 24px; margin-left: 12px; padding: 5px 0; font-size: 12px; line-height: 14px; }
+  .snackbar__close { display: none; }
+  .snackbar__timer { width: 24px; height: 24px; color: var(--basic-base); font-size: 0; }
+  .snackbar__timer::before { display: none; }
+  .snackbar__timer .icon { display: inline-flex; }
+}
+[data-platform="mobile"] .snackbar, .snackbar[data-platform="mobile"] { width: 100%; padding: 14px 16px 14px 12px; }
+[data-platform="mobile"] .snackbar:has(.snackbar__action), .snackbar[data-platform="mobile"]:has(.snackbar__action) { padding-top: 12px; padding-bottom: 12px; }
+[data-platform="mobile"] .snackbar .snackbar__icon, .snackbar[data-platform="mobile"] .snackbar__icon { width: 20px; height: 20px; }
+[data-platform="mobile"] .snackbar .snackbar__icon .icon, .snackbar[data-platform="mobile"] .snackbar__icon .icon { --icon-size: 16px; --icon-stroke-width: 1.2px; }
+[data-platform="mobile"] .snackbar .snackbar__text, .snackbar[data-platform="mobile"] .snackbar__text { font-size: 12px; line-height: 18px; }
+[data-platform="mobile"] .snackbar .snackbar__description, .snackbar[data-platform="mobile"] .snackbar__description { font-weight: 500; line-height: 14px; }
+[data-platform="mobile"] .snackbar .snackbar__action, .snackbar[data-platform="mobile"] .snackbar__action { height: 24px; margin-left: 12px; padding: 5px 0; font-size: 12px; line-height: 14px; }
+[data-platform="mobile"] .snackbar .snackbar__close, .snackbar[data-platform="mobile"] .snackbar__close { display: none; }
+[data-platform="mobile"] .snackbar .snackbar__timer, .snackbar[data-platform="mobile"] .snackbar__timer { width: 24px; height: 24px; color: var(--basic-base); font-size: 0; }
+[data-platform="mobile"] .snackbar .snackbar__timer::before, .snackbar[data-platform="mobile"] .snackbar__timer::before { display: none; }
+[data-platform="mobile"] .snackbar .snackbar__timer .icon, .snackbar[data-platform="mobile"] .snackbar__timer .icon { display: inline-flex; }

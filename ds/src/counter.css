@@ -1,0 +1,15 @@
+/* ---------- Counter (✅ Counter): Size small 32 | medium 40 | large 52 · Disabled — data-disabled · Shimmer — data-shimmer
+   Части: .counter__button (Elements / Counter Button: Type minus | plus · State passive | hover | disabled) и .counter__body (Elements / Counter Body) ---------- */
+.counter { display: inline-flex; align-items: center; flex: none; height: 32px; color: var(--basic-content); }
+.counter[data-size="medium"] { height: 40px; }
+.counter[data-size="large"] { height: 52px; }
+.counter__button { display: flex; align-items: center; flex: none; width: 32px; height: 100%; padding: 0 5px 0 7px; border-radius: 16px 0 0 16px; background: var(--basic-grey-0); color: var(--basic-content); transition: background .15s; }
+.counter__button[data-type="plus"] { padding: 0 7px 0 5px; border-radius: 0 16px 16px 0; }
+.counter__button .icon { --icon-size: 16px; --icon-stroke-width: 1.2px; width: 20px; height: 20px; padding: 2px; }
+.counter__button:hover, .counter__button[data-state="hover"] { background: var(--basic-grey-1); }
+.counter__button:disabled, .counter__button[data-state="disabled"] { background: var(--basic-grey-0); color: var(--basic-grey-3); cursor: default; }
+.counter__button:focus-visible { position: relative; outline: 2px solid var(--system-attention); outline-offset: 2px; }
+.counter__body { display: flex; align-items: center; justify-content: center; flex: none; min-width: 56px; height: 100%; padding: 0 4px; background: var(--basic-grey-0); color: var(--basic-content); font-size: 15px; line-height: 24px; font-weight: 400; text-align: center; white-space: nowrap; }
+.counter[data-disabled] .counter__body { color: var(--basic-grey-3); }
+.counter[data-shimmer] { width: 120px; border-radius: 16px; background: var(--basic-grey-1); }
+.counter[data-shimmer] > * { visibility: hidden; }

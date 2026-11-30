@@ -36,7 +36,7 @@
   S.topbar = function (root) {
     var dark = document.documentElement.getAttribute('data-theme') === 'dark';
     return '<header class="stand-bar"><a class="stand-bar__brand t-caption-medium-wide" href="' + (root || '') + 'index.html">ACCENT | Design stand</a>' +
-      '<label class="switcher"><span>Тёмная тема</span><input type="checkbox" id="stand-theme"' + (dark ? ' checked' : '') + '><span class="switcher__body"></span></label></header>';
+      '<label class="switcher" data-theme="on-gray"><span>Тёмная тема</span><input type="checkbox" id="stand-theme"' + (dark ? ' checked' : '') + '><span class="switcher__body"></span></label></header>';
   };
   document.addEventListener('change', function (e) { if (e.target && e.target.id === 'stand-theme') S.setTheme(e.target.checked ? 'dark' : 'light'); });
 })();

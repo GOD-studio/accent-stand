@@ -1,0 +1,60 @@
+/* ---------- Sliders (✅ Sliders): три набора с общей анатомией — корень .slider | .slider-range | .slider-ratio, части .slider__*
+   Slider — одно значение · SliderRange — диапазон, два бегунка · SliderRatio — соотношение двух значений, два цвета
+   displayValueType line | input (значение полем ValueField) · scale base | interval — число подписей в .slider__range · Show Scale — .slider__scale
+   disabled — input:disabled · Shimmer — data-shimmer. Положение бегунков: --slider-from и --slider-to (доли 0…1) на корне ---------- */
+.slider, .slider-range, .slider-ratio { --slider-from: 0; --slider-to: .5; --slider-start-color: var(--basic-brand-red); --slider-fill-color: var(--basic-brand-red); --slider-end-color: var(--basic-grey-0);
+  --slider-knob-color: var(--static-stc-white); --slider-knob-shadow: 0 2px 6px rgba(0, 0, 0, .16);
+  display: flex; flex-direction: column; width: 100%; min-width: 0; color: var(--basic-content); }
+.slider-range, .slider-ratio { gap: 8px; }
+.slider-range { --slider-start-color: var(--basic-grey-0); }
+.slider-ratio { --slider-end-color: var(--basic-content); }
+
+/* заголовок и значения */
+.slider__head { display: flex; align-items: flex-end; gap: 8px; }
+.slider__label { flex: 1 1 0; min-width: 0; font-size: 15px; line-height: 24px; font-weight: 500; }
+.slider__values { display: flex; align-items: flex-end; justify-content: space-between; }
+.slider__value { display: flex; align-items: flex-end; gap: 4px; flex: none; white-space: nowrap; font-size: 15px; line-height: 24px; font-weight: 500; }
+.slider__prefix { font-weight: 400; color: var(--basic-grey-3); }
+.slider__head > .slider__label, .slider__head > .slider__value { padding-bottom: 8px; }
+
+/* полоса: фон и заливка — градиент до центров бегунков, поверх прозрачный input[type=range] */
+.slider__stripe { position: relative; flex: none; height: 24px; }
+.slider__stripe::before { content: ""; position: absolute; left: 0; right: 0; top: 6px; height: 12px; border-radius: 100px;
+  background: linear-gradient(to right, var(--slider-start-color) 0 calc(12px + (100% - 24px) * var(--slider-from)), var(--slider-fill-color) 0 calc(12px + (100% - 24px) * var(--slider-to)), var(--slider-end-color) 0 100%); }
+.slider__scale { position: absolute; left: 4px; right: 4px; top: 10px; display: flex; justify-content: space-between; pointer-events: none; }
+.slider__scale > * { width: 4px; height: 4px; border-radius: 50%; background: var(--basic-base); }
+.slider__input { -webkit-appearance: none; appearance: none; position: absolute; left: 0; top: 0; width: 100%; height: 24px; margin: 0; padding: 0; border: 0; background: none; cursor: pointer; }
+.slider__input::-webkit-slider-runnable-track { height: 24px; background: none; }
+.slider__input::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; border: 0; border-radius: 50%; background: var(--slider-knob-color); box-shadow: var(--slider-knob-shadow); }
+.slider__input::-moz-range-track { height: 24px; background: none; }
+.slider__input::-moz-range-thumb { width: 24px; height: 24px; border: 0; border-radius: 50%; background: var(--slider-knob-color); box-shadow: var(--slider-knob-shadow); }
+.slider__input:focus-visible { outline: none; }
+.slider__input:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--system-attention); outline-offset: 2px; }
+.slider__input:focus-visible::-moz-range-thumb { outline: 2px solid var(--system-attention); outline-offset: 2px; }
+/* SliderRange: два input друг на друге, мышь ловят только бегунки */
+.slider-range .slider__input { pointer-events: none; }
+.slider-range .slider__input::-webkit-slider-thumb { pointer-events: auto; cursor: pointer; }
+.slider-range .slider__input::-moz-range-thumb { pointer-events: auto; cursor: pointer; }
+/* SliderRatio: иконка Other/direction-horizontal 20 px на бегунке; бегунок статично белый, поэтому и иконка на статичном чёрном */
+.slider-ratio .slider__stripe .icon { --icon-size: 20px; --icon-stroke-width: 1.5px; position: absolute; top: 2px; left: calc(2px + (100% - 24px) * var(--slider-to)); color: var(--static-stc-black); pointer-events: none; }
+
+/* подписи диапазона */
+.slider__range { display: flex; align-items: flex-end; justify-content: space-between; font-size: 12px; line-height: 18px; font-weight: 400; }
+.slider > .slider__range { padding-top: 8px; }
+
+/* disabled */
+.slider:has(.slider__input:disabled), .slider-range:has(.slider__input:disabled), .slider-ratio:has(.slider__input:disabled) { --slider-start-color: var(--basic-grey-1); --slider-fill-color: var(--basic-grey-1); --slider-end-color: var(--basic-grey-0); --slider-knob-color: var(--basic-grey-2); --slider-knob-shadow: none; color: var(--basic-grey-3); }
+.slider-range:has(.slider__input:disabled) { --slider-start-color: var(--basic-grey-0); }
+.slider-ratio:has(.slider__input:disabled) { --slider-start-color: var(--basic-grey-0); --slider-fill-color: var(--basic-grey-0); --slider-end-color: var(--basic-grey-1); }
+.slider-ratio:has(.slider__input:disabled) .slider__stripe .icon { display: none; }
+.slider__input:disabled, .slider-range .slider__input:disabled::-webkit-slider-thumb, .slider-range .slider__input:disabled::-moz-range-thumb { cursor: default; }
+
+/* Shimmer: линии вместо текстов, полоса без бегунка */
+[data-shimmer]:is(.slider, .slider-range, .slider-ratio) { --slider-start-color: var(--basic-grey-1); --slider-fill-color: var(--basic-grey-1); --slider-end-color: var(--basic-grey-1); }
+[data-shimmer] > .slider__stripe > * { display: none; }
+[data-shimmer] :is(.slider__label, .slider__value, .slider__range > *) { flex: none; width: 40px; height: 16px; margin: 4px 0; padding: 0; border-radius: 32px; background: var(--basic-grey-1); }
+[data-shimmer] .slider__label { width: 80px; align-self: flex-start; }
+[data-shimmer] .slider__head { justify-content: space-between; }
+[data-shimmer] .slider__head > * { margin-bottom: 12px; }
+[data-shimmer][data-display-value-type="input"] .slider__value { width: 90px; height: 40px; margin: 0; border-radius: var(--corner-radius-m); }
+[data-shimmer][data-display-value-type="input"] .slider__head > .slider__value { margin-bottom: 8px; }

@@ -1,0 +1,38 @@
+/* ---------- Pagination (✅ Pagination): breakpoint 768+ | 360 · state default | middle page | last page · background white | gray | red · Many pages · shimmer · SelectPage ----------
+   Собирается из трёх элементов: PaginationArrow, PaginationNumber, PaginationMore. background — фон, на котором стоит пагинация:
+   сам блок его не красит, меняются только наведение, обводка выбранной страницы и цвет текста. */
+.pagination, .pagination-number, .pagination-arrow, .pagination-more { --pagination-hover: var(--basic-grey-0); --pagination-selected: var(--basic-brand-red); --pagination-disabled: var(--basic-grey-3); color: var(--basic-content); }
+:is(.pagination, .pagination-number, .pagination-arrow, .pagination-more)[data-background="gray"] { --pagination-hover: var(--basic-base); }
+:is(.pagination, .pagination-number, .pagination-arrow, .pagination-more)[data-background="red"] { --pagination-hover: var(--static-opacity-stc-white-20); --pagination-selected: var(--static-stc-white); --pagination-disabled: var(--static-opacity-stc-white-50); color: var(--static-stc-white); }
+.pagination :is(.pagination-number, .pagination-arrow, .pagination-more) { --pagination-hover: inherit; --pagination-selected: inherit; --pagination-disabled: inherit; color: inherit; }
+
+.pagination { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; }
+.pagination__pages { display: flex; align-items: center; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.pagination__select-page { display: flex; align-items: center; gap: 8px; font-size: 12px; line-height: 18px; font-weight: 400; }
+
+/* ---------- .Elements / PaginationNumber · PaginationArrow · PaginationMore: state default | hover | selected | disabled ---------- */
+.pagination-number, .pagination-arrow, .pagination-more { display: inline-flex; align-items: center; justify-content: center; flex: none; min-width: 32px; height: 32px; border-radius: var(--corner-radius-m); transition: background .15s; }
+.pagination-number { padding: 4px 8px; font-size: 15px; line-height: 24px; font-weight: 500; text-align: center; }
+:is(.pagination-number, .pagination-arrow, .pagination-more):is(:hover, [data-state^="hover"]) { background: var(--pagination-hover); }
+:is(.pagination-number, .pagination-arrow, .pagination-more):focus-visible { outline: 2px solid var(--system-attention); outline-offset: 2px; }
+.pagination-number:is([aria-current="page"], [data-state="selected"]) { background: none; color: var(--pagination-selected); box-shadow: inset 0 0 0 1px var(--pagination-selected); }
+.pagination-arrow .icon { --icon-size: 24px; --icon-stroke-width: 1.8px; }
+.pagination-arrow:is(:disabled, [aria-disabled="true"]) { background: none; color: var(--pagination-disabled); cursor: default; pointer-events: none; }
+/* многоточие: при наведении вместо точек — шеврон в сторону перехода */
+.pagination-more .icon { --icon-size: 16px; --icon-stroke-width: 1.2px; }
+.pagination-more .icon + .icon { display: none; }
+.pagination-more:is(:hover, [data-state^="hover"]) .icon:first-child:not(:only-child) { display: none; }
+.pagination-more:is(:hover, [data-state^="hover"]) .icon + .icon { display: inline-flex; }
+
+/* shimmer: заглушка на время загрузки — три пустых блока вместо содержимого */
+.pagination[data-shimmer] { flex-wrap: nowrap; gap: 4px; width: 280px; height: 24px; }
+.pagination[data-shimmer] > * { flex: none; width: 32px; height: 24px; border-radius: var(--corner-radius-s); background: var(--basic-grey-1); }
+.pagination[data-shimmer] > :nth-child(2) { width: 208px; height: 12px; }
+
+/* breakpoint 360: элементы вплотную, выбор страницы — второй строкой */
+@media (max-width: 767px) {
+  .pagination { flex-direction: column; gap: 16px; }
+  .pagination__pages { gap: 0; }
+}
+[data-platform="mobile"] .pagination, .pagination[data-platform="mobile"], .pagination[data-breakpoint="360"] { flex-direction: column; gap: 16px; }
+[data-platform="mobile"] .pagination .pagination__pages, .pagination[data-platform="mobile"] .pagination__pages, .pagination[data-breakpoint="360"] .pagination__pages { gap: 0; }

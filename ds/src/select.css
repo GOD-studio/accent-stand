@@ -1,0 +1,13 @@
+/* ---------- Select (✅ Select) ----------
+   Type: classic | combobox · Text configuration: Label | Placeholder | Input text · Focused (раскрыт) · Verification: no | error | valid ·
+   Disabled · Shimmer · Noticetext.
+   Собран на TextField: .select > .textfield + .select__list. Classic — контрол readonly и шеврон: только выбор из списка.
+   Combobox — в контрол можно печатать, шеврона нет. Раскрыт, пока у контрола aria-expanded="true".
+   Список общий, см. «Общее для полей с выпадающим списком». */
+.select .textfield__notice { padding-top: 8px; }
+.select .textfield__icon { color: var(--basic-content); }
+.select .textfield:has(.textfield__control:read-only), .select .textfield__control:read-only { cursor: pointer; }
+.select .textfield__control:read-only { caret-color: transparent; }
+.select .textfield:is([data-verification="error"], :has([aria-invalid="true"])) .textfield__icon { color: var(--system-error); }
+.select .textfield:has(.textfield__control:disabled), .select .textfield__control:disabled { cursor: default; }
+.select .textfield:has(input:disabled) .textfield__icon { color: var(--basic-grey-2); }

@@ -1,0 +1,23 @@
+/* ---------- Carousel (✅ Carousel): navTheme light | red · слот content ----------
+   Карусель карточек: ряд с прокруткой (.carousel__content — слот, в него кладут свои карточки), стрелки .nav-arrow
+   по центру краёв ряда с вылетом в поля блока и точки под рядом. Тянется на ширину ячейки.
+   В ряду 4 карточки; когда ряд уже 1120, карточек становится 3, 2 и 1 — карточка не сжимается меньше 265.
+   navTheme — тема стрелок (white или red) и точек: red — для тёмного и цветного фона, точки белые */
+.carousel { display: flex; flex-direction: column; align-items: center; gap: 40px; width: 100%; min-width: 0; padding: 0 20px; }
+.carousel__row { position: relative; align-self: stretch; min-width: 0; container-type: inline-size; }
+/* поля ряда отданы под тени карточек: отрицательный margin возвращает ряд на место */
+.carousel__content { display: flex; align-items: center; gap: 20px; margin: -16px -20px -40px; padding: 16px 20px 40px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 20px; scrollbar-width: none; }
+.carousel__content::-webkit-scrollbar { display: none; }
+.carousel__content > * { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; }
+@container (min-width: 550px) { .carousel__content > * { flex-basis: calc((100% - 20px) / 2); } }
+@container (min-width: 835px) { .carousel__content > * { flex-basis: calc((100% - 40px) / 3); } }
+@container (min-width: 1120px) { .carousel__content > * { flex-basis: calc((100% - 60px) / 4); } }
+.carousel__arrow { position: absolute; top: calc(50% - 20px); z-index: 1; }
+.carousel__arrow[data-direction="left"] { left: -20px; }
+.carousel__arrow[data-direction="right"] { right: -20px; }
+
+/* Pagination (✅ Carousel): точки, текущая — aria-current="true" */
+.carousel__pagination { display: flex; align-items: center; gap: 12px; flex: none; min-height: 8px; }
+.carousel__dot { flex: none; width: 8px; height: 8px; border-radius: 4px; background: var(--basic-grey-2); transition: width .15s, background .15s; }
+.carousel__dot[aria-current="true"] { width: 20px; background: var(--basic-brand-red); }
+.carousel[data-nav-theme="red"] .carousel__dot { background: var(--static-stc-white); }

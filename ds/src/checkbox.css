@@ -1,0 +1,46 @@
+/* ---------- Checkbox (✅ Checkbox): fontSize regular | small · Checked — input:checked · State passive | hover | down | disabled
+   Color dark (для светлого фона) | light (для тёмного, на статичных цветах) · Error — data-error · Shimmer — data-shimmer · Required — .checkbox__required
+   Разметка: label.checkbox > input[type=checkbox] + .checkbox__box + .checkbox__label ---------- */
+.checkbox { --checkbox-fill: transparent; --checkbox-stroke: var(--basic-grey-2); --checkbox-mark: var(--static-stc-white);
+  position: relative; display: inline-flex; align-items: flex-start; gap: 6px; flex: none; cursor: pointer; color: var(--basic-content); font-size: 15px; line-height: 24px; font-weight: 400; }
+.checkbox input { position: absolute; left: 6px; top: 6px; width: 20px; height: 20px; margin: 0; opacity: 0; pointer-events: none; }
+.checkbox__box { position: relative; flex: none; width: 32px; height: 32px; }
+.checkbox__box::before { content: ""; position: absolute; left: 6px; top: 6px; width: 20px; height: 20px; border-radius: var(--corner-radius-s); background: var(--checkbox-fill); box-shadow: inset 0 0 0 2px var(--checkbox-stroke); transition: background .15s, box-shadow .15s; }
+/* галочка — глиф System/check 16 px, штрих 1.2 */
+.checkbox__box::after { content: ""; position: absolute; left: 8px; top: 8px; width: 16px; height: 16px; background: var(--checkbox-mark); opacity: 0;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5l10 -10'/%3E%3C/svg%3E") center / 16px 16px no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5l10 -10'/%3E%3C/svg%3E") center / 16px 16px no-repeat; }
+.checkbox input:checked + .checkbox__box::after { opacity: 1; }
+.checkbox input:focus-visible + .checkbox__box::before { outline: 2px solid var(--system-attention); outline-offset: 2px; }
+.checkbox__label { padding: 4px 0; }
+.checkbox__required { color: var(--system-error); }
+.checkbox[data-font-size="small"] { font-size: 12px; line-height: 18px; }
+.checkbox[data-font-size="small"] .checkbox__label { padding: 7px 0; }
+
+/* Color dark: не выбран → hover → error → down; выбран → hover → down */
+.checkbox:hover, .checkbox[data-state="hover"] { --checkbox-stroke: var(--system-button-hover-red); }
+.checkbox[data-error] { --checkbox-stroke: var(--system-error); }
+.checkbox:has(input:checked) { --checkbox-fill: var(--basic-brand-red); --checkbox-stroke: var(--basic-brand-red); }
+.checkbox:has(input:checked):hover, .checkbox:has(input:checked)[data-state="hover"] { --checkbox-fill: var(--system-button-hover-red); --checkbox-stroke: var(--system-button-hover-red); }
+.checkbox:active, .checkbox[data-state="down"], .checkbox:has(input:checked):active, .checkbox:has(input:checked)[data-state="down"] { --checkbox-fill: var(--system-button-down-red); --checkbox-stroke: var(--system-button-down-red); }
+
+/* Color light: белая плашка, чёрная галочка */
+.checkbox[data-color="light"] { --checkbox-fill: var(--static-stc-white); --checkbox-stroke: var(--static-stc-white); --checkbox-mark: var(--static-stc-black); color: var(--static-stc-white); }
+.checkbox[data-color="light"]:has(input:checked) { --checkbox-fill: var(--static-stc-white); --checkbox-stroke: var(--static-stc-white); }
+.checkbox[data-color="light"]:hover, .checkbox[data-color="light"][data-state="hover"], .checkbox[data-color="light"]:has(input:checked):hover, .checkbox[data-color="light"]:has(input:checked)[data-state="hover"] { --checkbox-fill: var(--basic-grey-2); --checkbox-stroke: var(--basic-grey-2); }
+.checkbox[data-color="light"][data-error] { --checkbox-fill: var(--static-stc-white); --checkbox-stroke: var(--system-error); }
+.checkbox[data-color="light"]:active, .checkbox[data-color="light"][data-state="down"], .checkbox[data-color="light"]:has(input:checked):active, .checkbox[data-color="light"]:has(input:checked)[data-state="down"] { --checkbox-fill: var(--system-button-down-red); --checkbox-stroke: var(--system-button-down-red); --checkbox-mark: var(--static-stc-white); }
+
+/* Disabled: перекрывает hover и down в обоих цветах */
+.checkbox:has(input:disabled), .checkbox[data-color]:has(input:disabled) { --checkbox-fill: var(--basic-grey-1); --checkbox-stroke: var(--basic-grey-2); --checkbox-mark: var(--static-stc-white); cursor: default; pointer-events: none; color: var(--basic-grey-3); }
+.checkbox:has(input:checked:disabled), .checkbox[data-color]:has(input:checked:disabled) { --checkbox-fill: var(--basic-grey-2); }
+.checkbox[data-color="light"]:has(input:disabled) { color: var(--static-opacity-stc-white-50); }
+
+/* Shimmer: плашка и линия вместо подписи */
+.checkbox[data-shimmer], .checkbox[data-shimmer]:has(input) { --checkbox-fill: var(--basic-grey-1); --checkbox-stroke: var(--basic-grey-1); pointer-events: none; }
+.checkbox[data-shimmer] .checkbox__box::after { opacity: 0; }
+.checkbox[data-shimmer] .checkbox__label { width: 72px; height: 16px; margin: 8px 0; padding: 0; border-radius: 32px; background: var(--basic-grey-1); color: transparent; overflow: hidden; white-space: nowrap; }
+.checkbox[data-shimmer][data-font-size="small"] .checkbox__label { width: 56px; height: 12px; margin: 10px 0; }
+
+/* ---------- Checkbox Group: вертикальный список, зазор 8 ---------- */
+.checkbox-group { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin: 0; padding: 0; border: 0; min-width: 0; }

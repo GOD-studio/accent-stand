@@ -1,0 +1,13 @@
+/* ---------- Drop down (✅ Dropdown): выпадающий список ----------
+   Белая панель 384 с тенью и полями 16; внутри (слот content) — пункты .item из ядра: без иконки или с иконкой (With icon)
+   Scroll: no | yes — data-scroll: высота не больше 320, прокрутка, бегунок 4 × 48 в правом поле
+   Панель только рисует список; где она стоит и когда открыта — решает тот, кто её вызывает ([hidden] — закрыта) */
+.dropdown { display: block; width: 384px; max-width: 100%; padding: 16px; border-radius: var(--corner-radius-l); background: var(--basic-base); color: var(--basic-content);
+  box-shadow: var(--shadow-hover, 0 8px 28px rgba(0, 0, 0, .10)); overflow: hidden; }
+.dropdown[hidden] { display: none; }
+.dropdown[data-scroll] { max-height: 320px; padding-right: 0; overflow-y: auto; overscroll-behavior: contain; }
+/* бегунок: дорожка 16 = поле 4 + линия 4 + поле 8, сверху и снизу отступ 8 */
+.dropdown[data-scroll]::-webkit-scrollbar { width: 16px; }
+.dropdown[data-scroll]::-webkit-scrollbar-track { margin: 8px 0; background: transparent; }
+.dropdown[data-scroll]::-webkit-scrollbar-thumb { min-height: 48px; border: solid transparent; border-width: 0 8px 0 4px; border-radius: 6px 10px 10px 6px / 2px; background: var(--basic-grey-2); background-clip: padding-box; }
+@supports not selector(::-webkit-scrollbar) { .dropdown[data-scroll] { padding-right: 16px; scrollbar-width: thin; scrollbar-color: var(--basic-grey-2) transparent; } }

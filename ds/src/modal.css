@@ -1,0 +1,74 @@
+/* ---------- Modal (✅ Modal): Platform 768+ | mobile · mobileView · Background gray | white · Картинка в шапке · isOutSideHeaderButtons ----------
+   Модальное окно: шапка (Elements / Modal Header), содержимое-слот. Ширина и поля — переменные коллекции Components.
+   Статично .modal — просто блок окна; поверх страницы его показывает <dialog class="modal"> или подложка .modal-overlay. */
+.modal { position: relative; display: flex; flex-direction: column; flex: none; width: var(--modal-desktop-width-default); max-width: 100%; border-radius: var(--corner-radius-2xl); overflow: hidden;
+  background: var(--system-background-gray); color: var(--basic-content); }
+.modal[data-background="white"] { background: var(--system-background); }
+.modal[data-width="medium"] { width: var(--modal-desktop-width-medium); }
+.modal[data-width="small"] { width: var(--modal-desktop-width-small); }
+.modal__content { display: flex; flex-direction: column; gap: 24px; padding: var(--modal-content-padding-default); }
+.modal[data-content-padding="large"] .modal__content { padding: var(--modal-content-padding-large); }
+.modal[data-content-padding="small"] .modal__content { padding: var(--modal-content-padding-small); }
+.modal__content :where(p) { margin: 0; }
+.modal__card { display: flex; flex-direction: column; gap: 24px; padding: 16px; border-radius: var(--corner-radius-xl); background: var(--basic-base); }
+.modal__image { display: block; flex: none; width: 100%; height: 174px; object-fit: cover; }
+.modal__actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* ---------- Elements / Modal Header: Platform · buttonsTheme default | white · isOutSideHeaderButtons ---------- */
+.modal-header { position: relative; flex: none; display: flex; align-items: center; justify-content: center; min-height: 64px; padding: 12px 64px; background: var(--system-background); }
+.modal-header__title { margin: 0; font-size: 20px; line-height: 28px; font-weight: 500; letter-spacing: .5px; text-align: center; color: var(--basic-content); }
+/* кнопки снаружи потока и картинка в шапке: шапка лежит поверх содержимого, без подложки */
+.modal[data-outside-header-buttons] .modal-header, .modal:has(.modal__image) .modal-header { position: absolute; z-index: 1; top: 0; left: 0; right: 0; background: none; }
+
+/* ---------- .Elements/ButtonsModal: view close | back · theme on white | on color · state default | hover | down ---------- */
+.buttons-modal { position: absolute; top: 16px; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: var(--corner-radius-m); background: var(--basic-grey-0); color: var(--basic-grey-4); transition: background .15s; }
+.buttons-modal::after { content: ""; position: absolute; inset: -6px; } /* зона нажатия 44 × 44 */
+.buttons-modal .icon { --icon-size: 20px; --icon-stroke-width: 1.5px; }
+.buttons-modal[data-view="back"] { left: 24px; }
+.buttons-modal[data-view="close"] { right: 24px; }
+.buttons-modal:hover, .buttons-modal[data-state="hover"] { background: var(--basic-grey-1); }
+.buttons-modal:active, .buttons-modal[data-state="down"] { background: var(--basic-grey-2); }
+.buttons-modal:focus-visible { outline: 2px solid var(--system-attention); outline-offset: 2px; }
+.buttons-modal[data-theme="on-color"], .modal-header[data-buttons-theme="white"] .buttons-modal { background: var(--static-stc-white); color: var(--static-opacity-stc-black-70); }
+.buttons-modal[data-theme="on-color"]:hover, .buttons-modal[data-theme="on-color"][data-state="hover"], .modal-header[data-buttons-theme="white"] .buttons-modal:hover { background: linear-gradient(var(--static-opacity-stc-black-10), var(--static-opacity-stc-black-10)), var(--static-stc-white); }
+.buttons-modal[data-theme="on-color"]:active, .buttons-modal[data-theme="on-color"][data-state="down"], .modal-header[data-buttons-theme="white"] .buttons-modal:active { background: linear-gradient(var(--static-opacity-stc-black-20), var(--static-opacity-stc-black-20)), var(--static-stc-white); }
+/* сама по себе, вне шапки — в потоке (для показа состояний) */
+.buttons-modal[data-static] { position: relative; top: auto; left: auto; right: auto; flex: none; }
+
+/* ---------- Окно поверх страницы: <dialog class="modal"> и подложка .modal-overlay (слой Overlay) ---------- */
+dialog.modal { margin: auto; padding: 0; border: 0; max-height: calc(100% - 48px); }
+dialog.modal:not([open]) { display: none; }
+dialog.modal::backdrop { background: var(--static-opacity-stc-black-50); }
+.modal-overlay { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; background: var(--static-opacity-stc-black-50); }
+
+/* ---------- Platform mobile: окно — лист от нижнего края. По умолчанию во весь экран, mobileView — по содержимому ---------- */
+@media (max-width: 767px) {
+  .modal { width: 100%; border-radius: var(--corner-radius-2xl) var(--corner-radius-2xl) 0 0; }
+  .modal__content { gap: 16px; padding: 24px 16px; }
+  .modal__image { height: 272px; }
+  .modal__actions { flex-direction: column; }
+  .modal__actions .btn { width: 100%; }
+  .modal-header { padding: 12px 60px; }
+  .modal-header__title { font-size: 18px; line-height: 24px; letter-spacing: 0; }
+  .buttons-modal[data-view="back"] { left: 16px; }
+  .buttons-modal[data-view="close"] { right: 16px; }
+  .modal-overlay { justify-content: flex-end; gap: 8px; padding: 32px 0 0; }
+  .modal-overlay::before { content: ""; flex: none; width: 40px; height: 6px; border-radius: var(--corner-radius-full); background: var(--basic-content); }
+  .modal-overlay > .modal { flex: 1 1 auto; }
+  .modal-overlay > .modal[data-mobile-view] { flex: none; }
+  dialog.modal { margin: auto 0 0; max-width: 100%; height: calc(100% - 46px); max-height: none; }
+  dialog.modal[data-mobile-view] { height: auto; max-height: calc(100% - 46px); }
+}
+[data-platform="mobile"] .modal, .modal[data-platform="mobile"] { width: 100%; border-radius: var(--corner-radius-2xl) var(--corner-radius-2xl) 0 0; }
+[data-platform="mobile"] .modal__content { gap: 16px; padding: 24px 16px; }
+[data-platform="mobile"] .modal__image { height: 272px; }
+[data-platform="mobile"] .modal__actions { flex-direction: column; }
+[data-platform="mobile"] .modal__actions .btn { width: 100%; }
+[data-platform="mobile"] .modal-header, .modal-header[data-platform="mobile"] { padding: 12px 60px; }
+[data-platform="mobile"] .modal-header__title { font-size: 18px; line-height: 24px; letter-spacing: 0; }
+[data-platform="mobile"] .buttons-modal[data-view="back"] { left: 16px; }
+[data-platform="mobile"] .buttons-modal[data-view="close"] { right: 16px; }
+.modal-overlay[data-platform="mobile"] { justify-content: flex-end; gap: 8px; padding: 32px 0 0; }
+.modal-overlay[data-platform="mobile"]::before { content: ""; flex: none; width: 40px; height: 6px; border-radius: var(--corner-radius-full); background: var(--basic-content); }
+.modal-overlay[data-platform="mobile"] > .modal { flex: 1 1 auto; }
+.modal-overlay[data-platform="mobile"] > .modal[data-mobile-view] { flex: none; }
