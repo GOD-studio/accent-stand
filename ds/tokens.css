@@ -1,0 +1,375 @@
+/* ACCENT DS · токены. Файл собран скриптом tools/build_tokens.py из tokens/figma-tokens.json,
+   снимок Figma от 2026-11-30. Руками не править: правка идёт в Figma, затем снимок и сборка.
+   Имена — поле Code Syntax (WEB) переменных Figma. */
+
+/* Theme: светлая тема по умолчанию, тёмная — data-theme="dark" на любом предке */
+:root, [data-theme="light"] {
+  --basic-brand-red: #E8171F;
+  --basic-base: #FFFFFF;
+  --basic-content: #333333;
+  --basic-grey-0: #F2F4F7;
+  --basic-grey-1: #E8EAEE;
+  --basic-grey-2: #D2D5DA;
+  --basic-grey-3: #8F96A4;
+  --basic-grey-4: #616C82;
+  --secondary-green: #DEF298;
+  --system-error: #F62434;
+  --system-attention: #FF811A;
+  --system-success: #00A043;
+  --system-background: #FFFFFF;
+  --system-background-gray: #F2F4F7;
+  --system-button-hover-red: #CC141B;
+  --system-button-hover-gray: #E8EAEE;
+  --system-button-soft-hover-red: #FFC8C0;
+  --system-button-down-red: #B01118;
+  --system-overlay: rgba(0, 0, 0, 0.8);
+  --static-stc-white: #FFFFFF;
+  --static-stc-black: #333333;
+  --static-opacity-stc-white-5: rgba(255, 255, 255, 0.05);
+  --static-opacity-stc-white-10: rgba(255, 255, 255, 0.1);
+  --static-opacity-stc-white-20: rgba(255, 255, 255, 0.2);
+  --static-opacity-stc-white-50: rgba(255, 255, 255, 0.5);
+  --static-opacity-stc-white-70: rgba(255, 255, 255, 0.7);
+  --static-opacity-stc-black-5: rgba(51, 51, 51, 0.05);
+  --static-opacity-stc-black-10: rgba(51, 51, 51, 0.1);
+  --static-opacity-stc-black-20: rgba(51, 51, 51, 0.2);
+  --static-opacity-stc-black-50: rgba(51, 51, 51, 0.5);
+  --static-opacity-stc-black-70: rgba(51, 51, 51, 0.7);
+  --technical-scrim-color: rgba(255, 255, 255, 0);
+  --technical-shading-color: #F2F4F7;
+  --secondary-blue: #357AF6;
+  --system-button-down-gray: #D2D5DA;
+  --system-button-hover-black: #4D4D4D;
+  --system-button-down-black: #666666;
+  --soft-brand-red-80: #ED454C;
+  --soft-brand-red-60: #F17479;
+  --soft-brand-red-40: #F6A2A5;
+  --soft-brand-red-20: #FAD1D2;
+  --soft-brand-red-10: #FDE8E9;
+  --soft-green-80: #E5F5AD;
+  --soft-green-60: #EBF7C1;
+  --soft-green-40: #F2FAD6;
+  --soft-green-20: #F8FCEA;
+  --soft-green-10: #FCFEF5;
+  --soft-blue-80: #5D95F8;
+  --soft-blue-60: #86AFFA;
+  --soft-blue-40: #AECAFB;
+  --soft-blue-20: #D7E4FD;
+  --soft-blue-10: #EBF2FE;
+  --soft-purple-80: #BB7BFF;
+  --soft-purple-60: #CC9CFF;
+  --soft-purple-40: #DDBDFF;
+  --soft-purple-20: #EEDEFF;
+  --soft-purple-10: #F7EEFF;
+  --soft-attention-80: #FFA268;
+  --soft-attention-20: #FFF4EE;
+  --soft-error-80: #F8505D;
+  --soft-error-20: #FFC5C9;
+  --secondary-purple: #AA5AFF;
+  --soft-attention-60: #FFB376;
+  --soft-attention-40: #FFCDA3;
+  --soft-attention-10: #FFF2E8;
+  --soft-error-60: #FA7C85;
+  --soft-error-40: #FBA7AE;
+  --soft-error-10: #FEE9EB;
+  --soft-success-80: #33B369;
+  --soft-success-60: #66C68E;
+  --soft-success-40: #99D9B4;
+  --soft-success-20: #CCECD9;
+  --soft-success-10: #E5F5EC;
+}
+
+[data-theme="dark"] {
+  --basic-brand-red: #E8171F;
+  --basic-base: #2E3138;
+  --basic-content: #FFFFFF;
+  --basic-grey-0: #373B42;
+  --basic-grey-1: #3F434C;
+  --basic-grey-2: #505560;
+  --basic-grey-3: #8A909B;
+  --basic-grey-4: #ADB4C2;
+  --secondary-green: #DEF298;
+  --system-error: #F62434;
+  --system-attention: #FF811A;
+  --system-success: #00A043;
+  --system-background: #1C1E22;
+  --system-background-gray: #1C1E22;
+  --system-button-hover-red: #CC141B;
+  --system-button-hover-gray: #3F434C;
+  --system-button-soft-hover-red: #780006;
+  --system-button-down-red: #B01118;
+  --system-overlay: rgba(0, 0, 0, 0.8);
+  --static-stc-white: #FFFFFF;
+  --static-stc-black: #333333;
+  --static-opacity-stc-white-5: rgba(220, 230, 251, 0.05);
+  --static-opacity-stc-white-10: rgba(220, 230, 251, 0.1);
+  --static-opacity-stc-white-20: rgba(216, 228, 253, 0.2);
+  --static-opacity-stc-white-50: rgba(229, 238, 255, 0.5);
+  --static-opacity-stc-white-70: rgba(229, 238, 255, 0.7);
+  --static-opacity-stc-black-5: rgba(51, 51, 51, 0.05);
+  --static-opacity-stc-black-10: rgba(51, 51, 51, 0.1);
+  --static-opacity-stc-black-20: rgba(51, 51, 51, 0.2);
+  --static-opacity-stc-black-50: rgba(51, 51, 51, 0.5);
+  --static-opacity-stc-black-70: rgba(51, 51, 51, 0.7);
+  --technical-scrim-color: rgba(28, 30, 34, 0);
+  --technical-shading-color: #1C1E22;
+  --secondary-blue: #357AF6;
+  --system-button-down-gray: #505560;
+  --system-button-hover-black: #E0E0E0;
+  --system-button-down-black: #C7C7C7;
+  --soft-brand-red-80: #BF1820;
+  --soft-brand-red-60: #961A20;
+  --soft-brand-red-40: #6E1B21;
+  --soft-brand-red-20: #451D21;
+  --soft-brand-red-10: #301D22;
+  --soft-green-80: #B7C880;
+  --soft-green-60: #909D69;
+  --soft-green-40: #6A7351;
+  --soft-green-20: #43483A;
+  --soft-green-10: #2F332E;
+  --soft-blue-80: #3068CC;
+  --soft-blue-60: #2B55A1;
+  --soft-blue-40: #264377;
+  --soft-blue-20: #21304C;
+  --soft-blue-10: #1F2737;
+  --soft-purple-80: #8E4ED3;
+  --soft-purple-60: #7142A7;
+  --soft-purple-40: #55367A;
+  --soft-purple-20: #382A4E;
+  --soft-purple-10: #2A2438;
+  --soft-attention-80: #A44E00;
+  --soft-attention-20: #4F2200;
+  --soft-error-80: #CA3A43;
+  --soft-error-20: #442B2D;
+  --secondary-purple: #AA5AFF;
+  --soft-attention-60: #87440E;
+  --soft-attention-40: #6B360B;
+  --soft-attention-10: #422207;
+  --soft-error-60: #9D1721;
+  --soft-error-40: #711118;
+  --soft-error-10: #39080C;
+  --soft-success-80: #008337;
+  --soft-success-60: #00662B;
+  --soft-success-40: #004A1F;
+  --soft-success-20: #002D13;
+  --soft-success-10: #00250F;
+}
+
+/* Style и Components: один режим */
+:root {
+  --corner-radius-s: 8px;
+  --corner-radius-m: 12px;
+  --corner-radius-l: 16px;
+  --corner-radius-xl: 24px;
+  --corner-radius-2xl: 32px;
+  --corner-radius-full: 999px;
+}
+
+:root {
+  --modal-desktop-width-default: 740px;
+  --modal-desktop-width-medium: 540px;
+  --modal-desktop-width-small: 400px;
+  --modal-content-padding-large: 32px;
+  --modal-content-padding-default: 24px;
+  --modal-content-padding-small: 16px;
+  --list-data-gap-background-default-none: 0px;
+  --list-data-gap-background-white-gray-small: 2px;
+  --list-data-gap-background-white-gray-medium: 4px;
+  --list-data-gap-background-white-gray-large: 6px;
+  --list-data-gap-background-default-small: 2px;
+  --list-data-gap-background-default-medium: 4px;
+  --list-data-gap-background-default-large: 6px;
+}
+
+/* Platform: по умолчанию Desktop, дальше по ширине экрана; data-platform задаёт режим явно */
+:root {
+  --grid-columns: 12;
+  --grid-margin: 80px;
+  --grid-gutter: 20px;
+  --grid-width: 1280px;
+  --typography-h1-size: 52px;
+  --typography-letter-spacing: 0.5px;
+  --typography-h1-line-height: 56px;
+  --typography-h2-size: 32px;
+  --typography-h3-size: 20px;
+  --typography-h3-line-height: 28px;
+  --typography-h2-line-height: 40px;
+  --component-mode: "Desktop";
+  --accordion-padding-horizontal: 24px;
+  --accordion-padding-vertical: 20px;
+  --accordion-button-size: 32px;
+  --accordion-title-gap: 16px;
+  --accordion-width: 740px;
+}
+
+@media (max-width: 1279px) {
+:root {
+  --grid-columns: 12;
+  --grid-margin: 64px;
+  --grid-gutter: 20px;
+  --grid-width: 1024px;
+  --typography-h1-size: 44px;
+  --typography-letter-spacing: 0.5px;
+  --typography-h1-line-height: 48px;
+  --typography-h2-size: 28px;
+  --typography-h3-size: 18px;
+  --typography-h3-line-height: 24px;
+  --typography-h2-line-height: 36px;
+  --component-mode: "1024+";
+  --accordion-padding-horizontal: 24px;
+  --accordion-padding-vertical: 20px;
+  --accordion-button-size: 32px;
+  --accordion-title-gap: 16px;
+  --accordion-width: 740px;
+}
+}
+
+@media (max-width: 1023px) {
+:root {
+  --grid-columns: 8;
+  --grid-margin: 48px;
+  --grid-gutter: 20px;
+  --grid-width: 768px;
+  --typography-h1-size: 36px;
+  --typography-letter-spacing: 0px;
+  --typography-h1-line-height: 40px;
+  --typography-h2-size: 26px;
+  --typography-h3-size: 18px;
+  --typography-h3-line-height: 24px;
+  --typography-h2-line-height: 32px;
+  --component-mode: "768+";
+  --accordion-padding-horizontal: 24px;
+  --accordion-padding-vertical: 20px;
+  --accordion-button-size: 32px;
+  --accordion-title-gap: 16px;
+  --accordion-width: 740px;
+}
+}
+
+@media (max-width: 767px) {
+:root {
+  --grid-columns: 4;
+  --grid-margin: 16px;
+  --grid-gutter: 16px;
+  --grid-width: 360px;
+  --typography-h1-size: 30px;
+  --typography-letter-spacing: 0px;
+  --typography-h1-line-height: 36px;
+  --typography-h2-size: 22px;
+  --typography-h3-size: 18px;
+  --typography-h3-line-height: 24px;
+  --typography-h2-line-height: 28px;
+  --component-mode: "Mobile";
+  --accordion-padding-horizontal: 16px;
+  --accordion-padding-vertical: 16px;
+  --accordion-button-size: 24px;
+  --accordion-title-gap: 4px;
+  --accordion-width: 288px;
+}
+}
+
+[data-platform="desktop"] {
+  --grid-columns: 12;
+  --grid-margin: 80px;
+  --grid-gutter: 20px;
+  --grid-width: 1280px;
+  --typography-h1-size: 52px;
+  --typography-letter-spacing: 0.5px;
+  --typography-h1-line-height: 56px;
+  --typography-h2-size: 32px;
+  --typography-h3-size: 20px;
+  --typography-h3-line-height: 28px;
+  --typography-h2-line-height: 40px;
+  --component-mode: "Desktop";
+  --accordion-padding-horizontal: 24px;
+  --accordion-padding-vertical: 20px;
+  --accordion-button-size: 32px;
+  --accordion-title-gap: 16px;
+  --accordion-width: 740px;
+}
+
+[data-platform="tablet-1024"] {
+  --grid-columns: 12;
+  --grid-margin: 64px;
+  --grid-gutter: 20px;
+  --grid-width: 1024px;
+  --typography-h1-size: 44px;
+  --typography-letter-spacing: 0.5px;
+  --typography-h1-line-height: 48px;
+  --typography-h2-size: 28px;
+  --typography-h3-size: 18px;
+  --typography-h3-line-height: 24px;
+  --typography-h2-line-height: 36px;
+  --component-mode: "1024+";
+  --accordion-padding-horizontal: 24px;
+  --accordion-padding-vertical: 20px;
+  --accordion-button-size: 32px;
+  --accordion-title-gap: 16px;
+  --accordion-width: 740px;
+}
+
+[data-platform="tablet-768"] {
+  --grid-columns: 8;
+  --grid-margin: 48px;
+  --grid-gutter: 20px;
+  --grid-width: 768px;
+  --typography-h1-size: 36px;
+  --typography-letter-spacing: 0px;
+  --typography-h1-line-height: 40px;
+  --typography-h2-size: 26px;
+  --typography-h3-size: 18px;
+  --typography-h3-line-height: 24px;
+  --typography-h2-line-height: 32px;
+  --component-mode: "768+";
+  --accordion-padding-horizontal: 24px;
+  --accordion-padding-vertical: 20px;
+  --accordion-button-size: 32px;
+  --accordion-title-gap: 16px;
+  --accordion-width: 740px;
+}
+
+[data-platform="mobile"] {
+  --grid-columns: 4;
+  --grid-margin: 16px;
+  --grid-gutter: 16px;
+  --grid-width: 360px;
+  --typography-h1-size: 30px;
+  --typography-letter-spacing: 0px;
+  --typography-h1-line-height: 36px;
+  --typography-h2-size: 22px;
+  --typography-h3-size: 18px;
+  --typography-h3-line-height: 24px;
+  --typography-h2-line-height: 28px;
+  --component-mode: "Mobile";
+  --accordion-padding-horizontal: 16px;
+  --accordion-padding-vertical: 16px;
+  --accordion-button-size: 24px;
+  --accordion-title-gap: 4px;
+  --accordion-width: 288px;
+}
+
+/* Size Icon: по умолчанию 24, data-size-icon задаёт размер иконки и толщину линии */
+:root {
+  --icon-size: 24px;
+  --icon-stroke-width: 1.8px;
+}
+
+[data-size-icon="16"] {
+  --icon-size: 16px;
+  --icon-stroke-width: 1.2px;
+}
+
+[data-size-icon="20"] {
+  --icon-size: 20px;
+  --icon-stroke-width: 1.5px;
+}
+
+[data-size-icon="24"] {
+  --icon-size: 24px;
+  --icon-stroke-width: 1.8px;
+}
+
+[data-size-icon="32"] {
+  --icon-size: 32px;
+  --icon-stroke-width: 2.4px;
+}

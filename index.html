@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ACCENT · Design stand</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="ds/tokens.css?v=20261130a">
+<link rel="stylesheet" href="ds/components.css?v=20261130a">
+<link rel="stylesheet" href="ds/stand.css?v=20261130a">
+<script src="ds/stand.js?v=20261130a"></script>
+</head>
+<body class="stand ds">
+<div class="home">
+  <div id="bar"></div>
+  <!-- Имидж главной: положить файл assets/hero.png (или .jpg и поправить путь). Пока его нет, показывается заглушка -->
+  <div class="home__hero"><img src="assets/hero.png" alt="" onerror="this.parentNode.classList.add('is-empty')"><div class="home__hero-note"><span class="t-h5-tight">Здесь будет имидж главной</span><span class="t-caption-wide">Файл assets/hero.png</span></div></div>
+  <div class="home__sheet">
+    <div class="home__tiles" id="tiles"></div>
+  </div>
+</div>
+<script>
+(function () {
+  var S = window.STAND;
+  document.getElementById('bar').innerHTML = S.topbar('');
+  /* Плитки — компонент ListData: Flow недоступна (State=disabled, бейдж «Скоро»), ACCENT DS ведёт в витрину */
+  document.getElementById('tiles').innerHTML =
+    '<div class="list-data" data-background="gray" data-state="disabled"><span class="list-data__icon">' + S.icon('layout-dashboard') + '</span><span class="list-data__text"><span class="list-data__title">Flow</span><span class="list-data__subtitle">Сценарии и прототипы</span></span><span class="list-data__value"><span class="promo-badge" data-color="white">Скоро</span></span></div>' +
+    '<a class="list-data" data-background="gray" data-link href="ds/index.html"><span class="list-data__icon">' + S.icon('components') + '</span><span class="list-data__text"><span class="list-data__title">ACCENT DS</span><span class="list-data__subtitle">Компоненты, конструктор и токены</span></span></a>';
+})();
+</script>
+</body>
+</html>

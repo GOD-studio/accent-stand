@@ -1,0 +1,1269 @@
+{
+  "_meta": {
+    "source": "Figma Accent 3.0",
+    "exported": "2026-11-30",
+    "note": "Снимок текущего состояния. Правка идёт в Figma, этот файл обновляется выгрузкой. 2026-11-30: продуктовые коллекции (Theme, Platform, Style, Components, Size Icon) выгружены заново, добавлен codeSyntax (WEB / ANDROID / iOS) — 111 переменных; ❖ DS и textStyles — прежняя выгрузка."
+  },
+  "collections": {
+    "Theme": {
+      "modes": [
+        "Light",
+        "Dark"
+      ],
+      "variables": {
+        "Basic/Brand Red": {
+          "Light": "#E8171F",
+          "Dark": "#E8171F"
+        },
+        "Basic/Base": {
+          "Light": "#FFFFFF",
+          "Dark": "#2E3138"
+        },
+        "Basic/Content": {
+          "Light": "#333333",
+          "Dark": "#FFFFFF"
+        },
+        "Basic/Grey 0": {
+          "Light": "#F2F4F7",
+          "Dark": "#373B42"
+        },
+        "Basic/Grey 1": {
+          "Light": "#E8EAEE",
+          "Dark": "#3F434C"
+        },
+        "Basic/Grey 2": {
+          "Light": "#D2D5DA",
+          "Dark": "#505560"
+        },
+        "Basic/Grey 3": {
+          "Light": "#8F96A4",
+          "Dark": "#8A909B"
+        },
+        "Basic/Grey 4": {
+          "Light": "#616C82",
+          "Dark": "#ADB4C2"
+        },
+        "Secondary/Green": {
+          "Light": "#DEF298",
+          "Dark": "#DEF298"
+        },
+        "System/Error": {
+          "Light": "#F62434",
+          "Dark": "#F62434"
+        },
+        "System/Attention": {
+          "Light": "#FF811A",
+          "Dark": "#FF811A"
+        },
+        "System/Success": {
+          "Light": "#00A043",
+          "Dark": "#00A043"
+        },
+        "System/Background": {
+          "Light": "#FFFFFF",
+          "Dark": "#1C1E22"
+        },
+        "System/Background Gray": {
+          "Light": "#F2F4F7",
+          "Dark": "#1C1E22"
+        },
+        "System/Button Hover Red": {
+          "Light": "#CC141B",
+          "Dark": "#CC141B"
+        },
+        "System/Button Hover Gray": {
+          "Light": "#E8EAEE",
+          "Dark": "#3F434C"
+        },
+        "System/Button Soft Hover Red": {
+          "Light": "#FFC8C0",
+          "Dark": "#780006"
+        },
+        "System/Button Down Red": {
+          "Light": "#B01118",
+          "Dark": "#B01118"
+        },
+        "System/Overlay": {
+          "Light": "#000000/0.80",
+          "Dark": "#000000/0.80"
+        },
+        "Static/STC White": {
+          "Light": "#FFFFFF",
+          "Dark": "#FFFFFF"
+        },
+        "Static/STC Black": {
+          "Light": "#333333",
+          "Dark": "#333333"
+        },
+        "Static Opacity/STC White 5%": {
+          "Light": "#FFFFFF/0.05",
+          "Dark": "#DCE6FB/0.05"
+        },
+        "Static Opacity/STC White 10%": {
+          "Light": "#FFFFFF/0.10",
+          "Dark": "#DCE6FB/0.10"
+        },
+        "Static Opacity/STC White 20%": {
+          "Light": "#FFFFFF/0.20",
+          "Dark": "#D8E4FD/0.20"
+        },
+        "Static Opacity/STC White 50%": {
+          "Light": "#FFFFFF/0.50",
+          "Dark": "#E5EEFF/0.50"
+        },
+        "Static Opacity/STC White 70%": {
+          "Light": "#FFFFFF/0.70",
+          "Dark": "#E5EEFF/0.70"
+        },
+        "Static Opacity/STC Black 5%": {
+          "Light": "#333333/0.05",
+          "Dark": "#333333/0.05"
+        },
+        "Static Opacity/STC Black 10%": {
+          "Light": "#333333/0.10",
+          "Dark": "#333333/0.10"
+        },
+        "Static Opacity/STC Black 20%": {
+          "Light": "#333333/0.20",
+          "Dark": "#333333/0.20"
+        },
+        "Static Opacity/STC Black 50%": {
+          "Light": "#333333/0.50",
+          "Dark": "#333333/0.50"
+        },
+        "Static Opacity/STC Black 70%": {
+          "Light": "#333333/0.70",
+          "Dark": "#333333/0.70"
+        },
+        "Technical/Scrim Color": {
+          "Light": "#FFFFFF/0.00",
+          "Dark": "#1C1E22/0.00"
+        },
+        "Technical/Shading Color": {
+          "Light": "#F2F4F7",
+          "Dark": "#1C1E22"
+        },
+        "Secondary/Blue": {
+          "Light": "#357AF6",
+          "Dark": "#357AF6"
+        },
+        "System/Button Down Gray": {
+          "Light": "#D2D5DA",
+          "Dark": "#505560"
+        },
+        "System/Button Hover Black": {
+          "Light": "#4D4D4D",
+          "Dark": "#E0E0E0"
+        },
+        "System/Button Down Black": {
+          "Light": "#666666",
+          "Dark": "#C7C7C7"
+        },
+        "Soft/Brand Red 80": {
+          "Light": "#ED454C",
+          "Dark": "#BF1820"
+        },
+        "Soft/Brand Red 60": {
+          "Light": "#F17479",
+          "Dark": "#961A20"
+        },
+        "Soft/Brand Red 40": {
+          "Light": "#F6A2A5",
+          "Dark": "#6E1B21"
+        },
+        "Soft/Brand Red 20": {
+          "Light": "#FAD1D2",
+          "Dark": "#451D21"
+        },
+        "Soft/Brand Red 10": {
+          "Light": "#FDE8E9",
+          "Dark": "#301D22"
+        },
+        "Soft/Green 80": {
+          "Light": "#E5F5AD",
+          "Dark": "#B7C880"
+        },
+        "Soft/Green 60": {
+          "Light": "#EBF7C1",
+          "Dark": "#909D69"
+        },
+        "Soft/Green 40": {
+          "Light": "#F2FAD6",
+          "Dark": "#6A7351"
+        },
+        "Soft/Green 20": {
+          "Light": "#F8FCEA",
+          "Dark": "#43483A"
+        },
+        "Soft/Green 10": {
+          "Light": "#FCFEF5",
+          "Dark": "#2F332E"
+        },
+        "Soft/Blue 80": {
+          "Light": "#5D95F8",
+          "Dark": "#3068CC"
+        },
+        "Soft/Blue 60": {
+          "Light": "#86AFFA",
+          "Dark": "#2B55A1"
+        },
+        "Soft/Blue 40": {
+          "Light": "#AECAFB",
+          "Dark": "#264377"
+        },
+        "Soft/Blue 20": {
+          "Light": "#D7E4FD",
+          "Dark": "#21304C"
+        },
+        "Soft/Blue 10": {
+          "Light": "#EBF2FE",
+          "Dark": "#1F2737"
+        },
+        "Soft/Purple 80": {
+          "Light": "#BB7BFF",
+          "Dark": "#8E4ED3"
+        },
+        "Soft/Purple 60": {
+          "Light": "#CC9CFF",
+          "Dark": "#7142A7"
+        },
+        "Soft/Purple 40": {
+          "Light": "#DDBDFF",
+          "Dark": "#55367A"
+        },
+        "Soft/Purple 20": {
+          "Light": "#EEDEFF",
+          "Dark": "#382A4E"
+        },
+        "Soft/Purple 10": {
+          "Light": "#F7EEFF",
+          "Dark": "#2A2438"
+        },
+        "Soft/Attention 80": {
+          "Light": "#FFA268",
+          "Dark": "#A44E00"
+        },
+        "Soft/Attention 20": {
+          "Light": "#FFF4EE",
+          "Dark": "#4F2200"
+        },
+        "Soft/Error 80": {
+          "Light": "#F8505D",
+          "Dark": "#CA3A43"
+        },
+        "Soft/Error 20": {
+          "Light": "#FFC5C9",
+          "Dark": "#442B2D"
+        },
+        "Secondary/Purple": {
+          "Light": "#AA5AFF",
+          "Dark": "#AA5AFF"
+        },
+        "Soft/Attention 60": {
+          "Light": "#FFB376",
+          "Dark": "#87440E"
+        },
+        "Soft/Attention 40": {
+          "Light": "#FFCDA3",
+          "Dark": "#6B360B"
+        },
+        "Soft/Attention 10": {
+          "Light": "#FFF2E8",
+          "Dark": "#422207"
+        },
+        "Soft/Error 60": {
+          "Light": "#FA7C85",
+          "Dark": "#9D1721"
+        },
+        "Soft/Error 40": {
+          "Light": "#FBA7AE",
+          "Dark": "#711118"
+        },
+        "Soft/Error 10": {
+          "Light": "#FEE9EB",
+          "Dark": "#39080C"
+        },
+        "Soft/Success 80": {
+          "Light": "#33B369",
+          "Dark": "#008337"
+        },
+        "Soft/Success 60": {
+          "Light": "#66C68E",
+          "Dark": "#00662B"
+        },
+        "Soft/Success 40": {
+          "Light": "#99D9B4",
+          "Dark": "#004A1F"
+        },
+        "Soft/Success 20": {
+          "Light": "#CCECD9",
+          "Dark": "#002D13"
+        },
+        "Soft/Success 10": {
+          "Light": "#E5F5EC",
+          "Dark": "#00250F"
+        }
+      },
+      "codeSyntax": {
+        "Basic/Brand Red": {
+          "WEB": "--basic-brand-red",
+          "ANDROID": "basic_brand_red",
+          "iOS": "basicBrandRed"
+        },
+        "Basic/Base": {
+          "WEB": "--basic-base",
+          "ANDROID": "basic_base",
+          "iOS": "basicBase"
+        },
+        "Basic/Content": {
+          "WEB": "--basic-content",
+          "ANDROID": "basic_content",
+          "iOS": "basicContent"
+        },
+        "Basic/Grey 0": {
+          "WEB": "--basic-grey-0",
+          "ANDROID": "basic_grey_0",
+          "iOS": "basicGrey0"
+        },
+        "Basic/Grey 1": {
+          "WEB": "--basic-grey-1",
+          "ANDROID": "basic_grey_1",
+          "iOS": "basicGrey1"
+        },
+        "Basic/Grey 2": {
+          "WEB": "--basic-grey-2",
+          "ANDROID": "basic_grey_2",
+          "iOS": "basicGrey2"
+        },
+        "Basic/Grey 3": {
+          "WEB": "--basic-grey-3",
+          "ANDROID": "basic_grey_3",
+          "iOS": "basicGrey3"
+        },
+        "Basic/Grey 4": {
+          "WEB": "--basic-grey-4",
+          "ANDROID": "basic_grey_4",
+          "iOS": "basicGrey4"
+        },
+        "Secondary/Green": {
+          "WEB": "--secondary-green",
+          "ANDROID": "secondary_green",
+          "iOS": "secondaryGreen"
+        },
+        "System/Error": {
+          "WEB": "--system-error",
+          "ANDROID": "system_error",
+          "iOS": "systemError"
+        },
+        "System/Attention": {
+          "WEB": "--system-attention",
+          "ANDROID": "system_attention",
+          "iOS": "systemAttention"
+        },
+        "System/Success": {
+          "WEB": "--system-success",
+          "ANDROID": "system_success",
+          "iOS": "systemSuccess"
+        },
+        "System/Background": {
+          "WEB": "--system-background",
+          "ANDROID": "system_background",
+          "iOS": "systemBackground"
+        },
+        "System/Background Gray": {
+          "WEB": "--system-background-gray",
+          "ANDROID": "system_background_gray",
+          "iOS": "systemBackgroundGray"
+        },
+        "System/Button Hover Red": {
+          "WEB": "--system-button-hover-red",
+          "ANDROID": "system_button_hover_red",
+          "iOS": "systemButtonHoverRed"
+        },
+        "System/Button Hover Gray": {
+          "WEB": "--system-button-hover-gray",
+          "ANDROID": "system_button_hover_gray",
+          "iOS": "systemButtonHoverGray"
+        },
+        "System/Button Soft Hover Red": {
+          "WEB": "--system-button-soft-hover-red",
+          "ANDROID": "system_button_soft_hover_red",
+          "iOS": "systemButtonSoftHoverRed"
+        },
+        "System/Button Down Red": {
+          "WEB": "--system-button-down-red",
+          "ANDROID": "system_button_down_red",
+          "iOS": "systemButtonDownRed"
+        },
+        "System/Overlay": {
+          "WEB": "--system-overlay",
+          "ANDROID": "system_overlay",
+          "iOS": "systemOverlay"
+        },
+        "Static/STC White": {
+          "WEB": "--static-stc-white",
+          "ANDROID": "static_stc_white",
+          "iOS": "staticStcWhite"
+        },
+        "Static/STC Black": {
+          "WEB": "--static-stc-black",
+          "ANDROID": "static_stc_black",
+          "iOS": "staticStcBlack"
+        },
+        "Static Opacity/STC White 5%": {
+          "WEB": "--static-opacity-stc-white-5",
+          "ANDROID": "static_opacity_stc_white_5",
+          "iOS": "staticOpacityStcWhite5"
+        },
+        "Static Opacity/STC White 10%": {
+          "WEB": "--static-opacity-stc-white-10",
+          "ANDROID": "static_opacity_stc_white_10",
+          "iOS": "staticOpacityStcWhite10"
+        },
+        "Static Opacity/STC White 20%": {
+          "WEB": "--static-opacity-stc-white-20",
+          "ANDROID": "static_opacity_stc_white_20",
+          "iOS": "staticOpacityStcWhite20"
+        },
+        "Static Opacity/STC White 50%": {
+          "WEB": "--static-opacity-stc-white-50",
+          "ANDROID": "static_opacity_stc_white_50",
+          "iOS": "staticOpacityStcWhite50"
+        },
+        "Static Opacity/STC White 70%": {
+          "WEB": "--static-opacity-stc-white-70",
+          "ANDROID": "static_opacity_stc_white_70",
+          "iOS": "staticOpacityStcWhite70"
+        },
+        "Static Opacity/STC Black 5%": {
+          "WEB": "--static-opacity-stc-black-5",
+          "ANDROID": "static_opacity_stc_black_5",
+          "iOS": "staticOpacityStcBlack5"
+        },
+        "Static Opacity/STC Black 10%": {
+          "WEB": "--static-opacity-stc-black-10",
+          "ANDROID": "static_opacity_stc_black_10",
+          "iOS": "staticOpacityStcBlack10"
+        },
+        "Static Opacity/STC Black 20%": {
+          "WEB": "--static-opacity-stc-black-20",
+          "ANDROID": "static_opacity_stc_black_20",
+          "iOS": "staticOpacityStcBlack20"
+        },
+        "Static Opacity/STC Black 50%": {
+          "WEB": "--static-opacity-stc-black-50",
+          "ANDROID": "static_opacity_stc_black_50",
+          "iOS": "staticOpacityStcBlack50"
+        },
+        "Static Opacity/STC Black 70%": {
+          "WEB": "--static-opacity-stc-black-70",
+          "ANDROID": "static_opacity_stc_black_70",
+          "iOS": "staticOpacityStcBlack70"
+        },
+        "Technical/Scrim Color": {
+          "WEB": "--technical-scrim-color",
+          "ANDROID": "technical_scrim_color",
+          "iOS": "technicalScrimColor"
+        },
+        "Technical/Shading Color": {
+          "WEB": "--technical-shading-color",
+          "ANDROID": "technical_shading_color",
+          "iOS": "technicalShadingColor"
+        },
+        "Secondary/Blue": {
+          "WEB": "--secondary-blue",
+          "ANDROID": "secondary_blue",
+          "iOS": "secondaryBlue"
+        },
+        "System/Button Down Gray": {
+          "WEB": "--system-button-down-gray",
+          "ANDROID": "system_button_down_gray",
+          "iOS": "systemButtonDownGray"
+        },
+        "System/Button Hover Black": {
+          "WEB": "--system-button-hover-black",
+          "ANDROID": "system_button_hover_black",
+          "iOS": "systemButtonHoverBlack"
+        },
+        "System/Button Down Black": {
+          "WEB": "--system-button-down-black",
+          "ANDROID": "system_button_down_black",
+          "iOS": "systemButtonDownBlack"
+        },
+        "Soft/Brand Red 80": {
+          "WEB": "--soft-brand-red-80",
+          "ANDROID": "soft_brand_red_80",
+          "iOS": "softBrandRed80"
+        },
+        "Soft/Brand Red 60": {
+          "WEB": "--soft-brand-red-60",
+          "ANDROID": "soft_brand_red_60",
+          "iOS": "softBrandRed60"
+        },
+        "Soft/Brand Red 40": {
+          "WEB": "--soft-brand-red-40",
+          "ANDROID": "soft_brand_red_40",
+          "iOS": "softBrandRed40"
+        },
+        "Soft/Brand Red 20": {
+          "WEB": "--soft-brand-red-20",
+          "ANDROID": "soft_brand_red_20",
+          "iOS": "softBrandRed20"
+        },
+        "Soft/Brand Red 10": {
+          "WEB": "--soft-brand-red-10",
+          "ANDROID": "soft_brand_red_10",
+          "iOS": "softBrandRed10"
+        },
+        "Soft/Green 80": {
+          "WEB": "--soft-green-80",
+          "ANDROID": "soft_green_80",
+          "iOS": "softGreen80"
+        },
+        "Soft/Green 60": {
+          "WEB": "--soft-green-60",
+          "ANDROID": "soft_green_60",
+          "iOS": "softGreen60"
+        },
+        "Soft/Green 40": {
+          "WEB": "--soft-green-40",
+          "ANDROID": "soft_green_40",
+          "iOS": "softGreen40"
+        },
+        "Soft/Green 20": {
+          "WEB": "--soft-green-20",
+          "ANDROID": "soft_green_20",
+          "iOS": "softGreen20"
+        },
+        "Soft/Green 10": {
+          "WEB": "--soft-green-10",
+          "ANDROID": "soft_green_10",
+          "iOS": "softGreen10"
+        },
+        "Soft/Blue 80": {
+          "WEB": "--soft-blue-80",
+          "ANDROID": "soft_blue_80",
+          "iOS": "softBlue80"
+        },
+        "Soft/Blue 60": {
+          "WEB": "--soft-blue-60",
+          "ANDROID": "soft_blue_60",
+          "iOS": "softBlue60"
+        },
+        "Soft/Blue 40": {
+          "WEB": "--soft-blue-40",
+          "ANDROID": "soft_blue_40",
+          "iOS": "softBlue40"
+        },
+        "Soft/Blue 20": {
+          "WEB": "--soft-blue-20",
+          "ANDROID": "soft_blue_20",
+          "iOS": "softBlue20"
+        },
+        "Soft/Blue 10": {
+          "WEB": "--soft-blue-10",
+          "ANDROID": "soft_blue_10",
+          "iOS": "softBlue10"
+        },
+        "Soft/Purple 80": {
+          "WEB": "--soft-purple-80",
+          "ANDROID": "soft_purple_80",
+          "iOS": "softPurple80"
+        },
+        "Soft/Purple 60": {
+          "WEB": "--soft-purple-60",
+          "ANDROID": "soft_purple_60",
+          "iOS": "softPurple60"
+        },
+        "Soft/Purple 40": {
+          "WEB": "--soft-purple-40",
+          "ANDROID": "soft_purple_40",
+          "iOS": "softPurple40"
+        },
+        "Soft/Purple 20": {
+          "WEB": "--soft-purple-20",
+          "ANDROID": "soft_purple_20",
+          "iOS": "softPurple20"
+        },
+        "Soft/Purple 10": {
+          "WEB": "--soft-purple-10",
+          "ANDROID": "soft_purple_10",
+          "iOS": "softPurple10"
+        },
+        "Soft/Attention 80": {
+          "WEB": "--soft-attention-80",
+          "ANDROID": "soft_attention_80",
+          "iOS": "softAttention80"
+        },
+        "Soft/Attention 20": {
+          "WEB": "--soft-attention-20",
+          "ANDROID": "soft_attention_20",
+          "iOS": "softAttention20"
+        },
+        "Soft/Error 80": {
+          "WEB": "--soft-error-80",
+          "ANDROID": "soft_error_80",
+          "iOS": "softError80"
+        },
+        "Soft/Error 20": {
+          "WEB": "--soft-error-20",
+          "ANDROID": "soft_error_20",
+          "iOS": "softError20"
+        },
+        "Secondary/Purple": {
+          "WEB": "--secondary-purple",
+          "ANDROID": "secondary_purple",
+          "iOS": "secondaryPurple"
+        },
+        "Soft/Attention 60": {
+          "WEB": "--soft-attention-60",
+          "ANDROID": "soft_attention_60",
+          "iOS": "softAttention60"
+        },
+        "Soft/Attention 40": {
+          "WEB": "--soft-attention-40",
+          "ANDROID": "soft_attention_40",
+          "iOS": "softAttention40"
+        },
+        "Soft/Attention 10": {
+          "WEB": "--soft-attention-10",
+          "ANDROID": "soft_attention_10",
+          "iOS": "softAttention10"
+        },
+        "Soft/Error 60": {
+          "WEB": "--soft-error-60",
+          "ANDROID": "soft_error_60",
+          "iOS": "softError60"
+        },
+        "Soft/Error 40": {
+          "WEB": "--soft-error-40",
+          "ANDROID": "soft_error_40",
+          "iOS": "softError40"
+        },
+        "Soft/Error 10": {
+          "WEB": "--soft-error-10",
+          "ANDROID": "soft_error_10",
+          "iOS": "softError10"
+        },
+        "Soft/Success 80": {
+          "WEB": "--soft-success-80",
+          "ANDROID": "soft_success_80",
+          "iOS": "softSuccess80"
+        },
+        "Soft/Success 60": {
+          "WEB": "--soft-success-60",
+          "ANDROID": "soft_success_60",
+          "iOS": "softSuccess60"
+        },
+        "Soft/Success 40": {
+          "WEB": "--soft-success-40",
+          "ANDROID": "soft_success_40",
+          "iOS": "softSuccess40"
+        },
+        "Soft/Success 20": {
+          "WEB": "--soft-success-20",
+          "ANDROID": "soft_success_20",
+          "iOS": "softSuccess20"
+        },
+        "Soft/Success 10": {
+          "WEB": "--soft-success-10",
+          "ANDROID": "soft_success_10",
+          "iOS": "softSuccess10"
+        }
+      }
+    },
+    "Platform": {
+      "modes": [
+        "Mobile",
+        "Desktop",
+        "Tablet 1024",
+        "Tablet 768"
+      ],
+      "variables": {
+        "Grid/Columns": {
+          "Mobile": 4,
+          "Desktop": 12,
+          "Tablet 1024": 12,
+          "Tablet 768": 8
+        },
+        "Grid/Margin": {
+          "Mobile": 16,
+          "Desktop": 80,
+          "Tablet 1024": 64,
+          "Tablet 768": 48
+        },
+        "Grid/Gutter": {
+          "Mobile": 16,
+          "Desktop": 20,
+          "Tablet 1024": 20,
+          "Tablet 768": 20
+        },
+        "Grid/Width": {
+          "Mobile": 360,
+          "Desktop": 1280,
+          "Tablet 1024": 1024,
+          "Tablet 768": 768
+        },
+        "Typography / H1 / Size": {
+          "Mobile": 30,
+          "Desktop": 52,
+          "Tablet 1024": 44,
+          "Tablet 768": 36
+        },
+        "Typography/Letter Spacing": {
+          "Mobile": 0,
+          "Desktop": 0.5,
+          "Tablet 1024": 0.5,
+          "Tablet 768": 0
+        },
+        "Typography / H1 / Line height": {
+          "Mobile": 36,
+          "Desktop": 56,
+          "Tablet 1024": 48,
+          "Tablet 768": 40
+        },
+        "Typography /H2/Size": {
+          "Mobile": 22,
+          "Desktop": 32,
+          "Tablet 1024": 28,
+          "Tablet 768": 26
+        },
+        "Typography /H3/Size": {
+          "Mobile": 18,
+          "Desktop": 20,
+          "Tablet 1024": 18,
+          "Tablet 768": 18
+        },
+        "Typography /H3/Line height": {
+          "Mobile": 24,
+          "Desktop": 28,
+          "Tablet 1024": 24,
+          "Tablet 768": 24
+        },
+        "Typography /H2/Line height": {
+          "Mobile": 28,
+          "Desktop": 40,
+          "Tablet 1024": 36,
+          "Tablet 768": 32
+        },
+        "Component mode": {
+          "Mobile": "Mobile",
+          "Desktop": "Desktop",
+          "Tablet 1024": "1024+",
+          "Tablet 768": "768+"
+        },
+        "Accordion/Padding/Horizontal": {
+          "Mobile": 16,
+          "Desktop": 24,
+          "Tablet 1024": 24,
+          "Tablet 768": 24
+        },
+        "Accordion/Padding/Vertical": {
+          "Mobile": 16,
+          "Desktop": 20,
+          "Tablet 1024": 20,
+          "Tablet 768": 20
+        },
+        "Accordion/Button/Size": {
+          "Mobile": 24,
+          "Desktop": 32,
+          "Tablet 1024": 32,
+          "Tablet 768": 32
+        },
+        "Accordion/Title/Gap": {
+          "Mobile": 4,
+          "Desktop": 16,
+          "Tablet 1024": 16,
+          "Tablet 768": 16
+        },
+        "Accordion/Width": {
+          "Mobile": 288,
+          "Desktop": 740,
+          "Tablet 1024": 740,
+          "Tablet 768": 740
+        }
+      },
+      "codeSyntax": {
+        "Grid/Columns": {
+          "WEB": "--grid-columns",
+          "ANDROID": "grid_columns",
+          "iOS": "gridColumns"
+        },
+        "Grid/Margin": {
+          "WEB": "--grid-margin",
+          "ANDROID": "grid_margin",
+          "iOS": "gridMargin"
+        },
+        "Grid/Gutter": {
+          "WEB": "--grid-gutter",
+          "ANDROID": "grid_gutter",
+          "iOS": "gridGutter"
+        },
+        "Grid/Width": {
+          "WEB": "--grid-width",
+          "ANDROID": "grid_width",
+          "iOS": "gridWidth"
+        },
+        "Typography / H1 / Size": {
+          "WEB": "--typography-h1-size",
+          "ANDROID": "typography_h1_size",
+          "iOS": "typographyH1Size"
+        },
+        "Typography/Letter Spacing": {
+          "WEB": "--typography-letter-spacing",
+          "ANDROID": "typography_letter_spacing",
+          "iOS": "typographyLetterSpacing"
+        },
+        "Typography / H1 / Line height": {
+          "WEB": "--typography-h1-line-height",
+          "ANDROID": "typography_h1_line_height",
+          "iOS": "typographyH1LineHeight"
+        },
+        "Typography /H2/Size": {
+          "WEB": "--typography-h2-size",
+          "ANDROID": "typography_h2_size",
+          "iOS": "typographyH2Size"
+        },
+        "Typography /H3/Size": {
+          "WEB": "--typography-h3-size",
+          "ANDROID": "typography_h3_size",
+          "iOS": "typographyH3Size"
+        },
+        "Typography /H3/Line height": {
+          "WEB": "--typography-h3-line-height",
+          "ANDROID": "typography_h3_line_height",
+          "iOS": "typographyH3LineHeight"
+        },
+        "Typography /H2/Line height": {
+          "WEB": "--typography-h2-line-height",
+          "ANDROID": "typography_h2_line_height",
+          "iOS": "typographyH2LineHeight"
+        },
+        "Component mode": {
+          "WEB": "--component-mode",
+          "ANDROID": "component_mode",
+          "iOS": "componentMode"
+        },
+        "Accordion/Padding/Horizontal": {
+          "WEB": "--accordion-padding-horizontal",
+          "ANDROID": "accordion_padding_horizontal",
+          "iOS": "accordionPaddingHorizontal"
+        },
+        "Accordion/Padding/Vertical": {
+          "WEB": "--accordion-padding-vertical",
+          "ANDROID": "accordion_padding_vertical",
+          "iOS": "accordionPaddingVertical"
+        },
+        "Accordion/Button/Size": {
+          "WEB": "--accordion-button-size",
+          "ANDROID": "accordion_button_size",
+          "iOS": "accordionButtonSize"
+        },
+        "Accordion/Title/Gap": {
+          "WEB": "--accordion-title-gap",
+          "ANDROID": "accordion_title_gap",
+          "iOS": "accordionTitleGap"
+        },
+        "Accordion/Width": {
+          "WEB": "--accordion-width",
+          "ANDROID": "accordion_width",
+          "iOS": "accordionWidth"
+        }
+      }
+    },
+    "Style": {
+      "modes": [
+        "Mode 1"
+      ],
+      "variables": {
+        "Corner Radius/S": 8,
+        "Corner Radius/M": 12,
+        "Corner Radius/L": 16,
+        "Corner Radius/XL": 24,
+        "Corner Radius/2XL": 32,
+        "Corner Radius/Full": 999
+      },
+      "codeSyntax": {
+        "Corner Radius/S": {
+          "WEB": "--corner-radius-s",
+          "ANDROID": "corner_radius_s",
+          "iOS": "cornerRadiusS"
+        },
+        "Corner Radius/M": {
+          "WEB": "--corner-radius-m",
+          "ANDROID": "corner_radius_m",
+          "iOS": "cornerRadiusM"
+        },
+        "Corner Radius/L": {
+          "WEB": "--corner-radius-l",
+          "ANDROID": "corner_radius_l",
+          "iOS": "cornerRadiusL"
+        },
+        "Corner Radius/XL": {
+          "WEB": "--corner-radius-xl",
+          "ANDROID": "corner_radius_xl",
+          "iOS": "cornerRadiusXl"
+        },
+        "Corner Radius/2XL": {
+          "WEB": "--corner-radius-2xl",
+          "ANDROID": "corner_radius_2xl",
+          "iOS": "cornerRadius2xl"
+        },
+        "Corner Radius/Full": {
+          "WEB": "--corner-radius-full",
+          "ANDROID": "corner_radius_full",
+          "iOS": "cornerRadiusFull"
+        }
+      }
+    },
+    "Components": {
+      "modes": [
+        "Mode 1"
+      ],
+      "variables": {
+        "Modal/desktopWidth/default": 740,
+        "Modal/desktopWidth/medium": 540,
+        "Modal/desktopWidth/small": 400,
+        "Modal/contentPadding/large": 32,
+        "Modal/contentPadding/default": 24,
+        "Modal/contentPadding/small": 16,
+        "ListData/Gap/backgroundDefault/none": 0,
+        "ListData/Gap/backgroundWhiteGray/small": 2,
+        "ListData/Gap/backgroundWhiteGray/medium": 4,
+        "ListData/Gap/backgroundWhiteGray/large": 6,
+        "ListData/Gap/backgroundDefault/small": 2,
+        "ListData/Gap/backgroundDefault/medium": 4,
+        "ListData/Gap/backgroundDefault/large": 6
+      },
+      "codeSyntax": {
+        "Modal/desktopWidth/default": {
+          "WEB": "--modal-desktop-width-default",
+          "ANDROID": "modal_desktop_width_default",
+          "iOS": "modalDesktopWidthDefault"
+        },
+        "Modal/desktopWidth/medium": {
+          "WEB": "--modal-desktop-width-medium",
+          "ANDROID": "modal_desktop_width_medium",
+          "iOS": "modalDesktopWidthMedium"
+        },
+        "Modal/desktopWidth/small": {
+          "WEB": "--modal-desktop-width-small",
+          "ANDROID": "modal_desktop_width_small",
+          "iOS": "modalDesktopWidthSmall"
+        },
+        "Modal/contentPadding/large": {
+          "WEB": "--modal-content-padding-large",
+          "ANDROID": "modal_content_padding_large",
+          "iOS": "modalContentPaddingLarge"
+        },
+        "Modal/contentPadding/default": {
+          "WEB": "--modal-content-padding-default",
+          "ANDROID": "modal_content_padding_default",
+          "iOS": "modalContentPaddingDefault"
+        },
+        "Modal/contentPadding/small": {
+          "WEB": "--modal-content-padding-small",
+          "ANDROID": "modal_content_padding_small",
+          "iOS": "modalContentPaddingSmall"
+        },
+        "ListData/Gap/backgroundDefault/none": {
+          "WEB": "--list-data-gap-background-default-none",
+          "ANDROID": "list_data_gap_background_default_none",
+          "iOS": "listDataGapBackgroundDefaultNone"
+        },
+        "ListData/Gap/backgroundWhiteGray/small": {
+          "WEB": "--list-data-gap-background-white-gray-small",
+          "ANDROID": "list_data_gap_background_white_gray_small",
+          "iOS": "listDataGapBackgroundWhiteGraySmall"
+        },
+        "ListData/Gap/backgroundWhiteGray/medium": {
+          "WEB": "--list-data-gap-background-white-gray-medium",
+          "ANDROID": "list_data_gap_background_white_gray_medium",
+          "iOS": "listDataGapBackgroundWhiteGrayMedium"
+        },
+        "ListData/Gap/backgroundWhiteGray/large": {
+          "WEB": "--list-data-gap-background-white-gray-large",
+          "ANDROID": "list_data_gap_background_white_gray_large",
+          "iOS": "listDataGapBackgroundWhiteGrayLarge"
+        },
+        "ListData/Gap/backgroundDefault/small": {
+          "WEB": "--list-data-gap-background-default-small",
+          "ANDROID": "list_data_gap_background_default_small",
+          "iOS": "listDataGapBackgroundDefaultSmall"
+        },
+        "ListData/Gap/backgroundDefault/medium": {
+          "WEB": "--list-data-gap-background-default-medium",
+          "ANDROID": "list_data_gap_background_default_medium",
+          "iOS": "listDataGapBackgroundDefaultMedium"
+        },
+        "ListData/Gap/backgroundDefault/large": {
+          "WEB": "--list-data-gap-background-default-large",
+          "ANDROID": "list_data_gap_background_default_large",
+          "iOS": "listDataGapBackgroundDefaultLarge"
+        }
+      }
+    },
+    "Size Icon": {
+      "modes": [
+        "16",
+        "20",
+        "24",
+        "32"
+      ],
+      "variables": {
+        "Icon/WH": {
+          "16": 16,
+          "20": 20,
+          "24": 24,
+          "32": 32
+        },
+        "Icon/Stroke": {
+          "16": 1.2,
+          "20": 1.5,
+          "24": 1.8,
+          "32": 2.4
+        }
+      },
+      "codeSyntax": {
+        "Icon/WH": {
+          "WEB": "--icon-size",
+          "ANDROID": "icon_size",
+          "iOS": "iconSize"
+        },
+        "Icon/Stroke": {
+          "WEB": "--icon-stroke-width",
+          "ANDROID": "icon_stroke_width",
+          "iOS": "iconStrokeWidth"
+        }
+      }
+    },
+    "❖ DS": {
+      "modes": [
+        "Default"
+      ],
+      "note": "Служебная коллекция для оформления документации, не часть продуктовой системы.",
+      "variables": {
+        "❖ Color/❖ DS Static": "#9747FF",
+        "❖ Color/❖ DS 80": "#9747FF/0.80",
+        "❖ Color/❖ DS 40": "#9747FF/0.40",
+        "❖ Color/❖ DS 20": "#9747FF/0.20",
+        "❖ Color/❖ DS 10": "#9747FF/0.10",
+        "❖ Typography/Roboto Mono": "Roboto Mono",
+        "❖ Typography/16": 16,
+        "❖ Typography/12": 12,
+        "❖ Typography/52": 52,
+        "❖ Typography/Regular": "Regular",
+        "❖ Typography/Bold": "Bold",
+        "❖ Typography/Line Height/16": 16,
+        "❖ Typography/Line Height/24": 24,
+        "❖ Typography/Line Height/57": 57,
+        "❖ Typography/Letter Spacing/0": 0
+      }
+    }
+  },
+  "textStyles": [
+    {
+      "name": "Title/H1",
+      "font": "Inter Bold",
+      "size": 30,
+      "lineHeight": "36px",
+      "letterSpacing": "0px"
+    },
+    {
+      "name": "Title/H2",
+      "font": "Inter Semi Bold",
+      "size": 22,
+      "lineHeight": "28px",
+      "letterSpacing": "0px"
+    },
+    {
+      "name": "Title/H3",
+      "font": "Inter Medium",
+      "size": 18,
+      "lineHeight": "24px",
+      "letterSpacing": "0px"
+    },
+    {
+      "name": "Title/H5 [wide]",
+      "font": "Inter Medium",
+      "size": 15,
+      "lineHeight": "24px",
+      "letterSpacing": "0%"
+    },
+    {
+      "name": "Title/H5 [tight]",
+      "font": "Inter Medium",
+      "size": 15,
+      "lineHeight": "18px",
+      "letterSpacing": "0%"
+    },
+    {
+      "name": "Text/Paragraph [wide]",
+      "font": "Inter Regular",
+      "size": 15,
+      "lineHeight": "24px",
+      "letterSpacing": "0%"
+    },
+    {
+      "name": "Text/Paragraph [tight]",
+      "font": "Inter Regular",
+      "size": 15,
+      "lineHeight": "18px",
+      "letterSpacing": "0%"
+    },
+    {
+      "name": "Caption/Small Regular [wide]",
+      "font": "Inter Regular",
+      "size": 12,
+      "lineHeight": "18px",
+      "letterSpacing": "0%"
+    },
+    {
+      "name": "Caption/Small Regular [tight]",
+      "font": "Inter Regular",
+      "size": 12,
+      "lineHeight": "14px",
+      "letterSpacing": "0%"
+    },
+    {
+      "name": "Caption/Small Medium [wide]",
+      "font": "Inter Medium",
+      "size": 12,
+      "lineHeight": "18px",
+      "letterSpacing": "0%"
+    },
+    {
+      "name": "Caption/Small Medium [tight]",
+      "font": "Inter Medium",
+      "size": 12,
+      "lineHeight": "14px",
+      "letterSpacing": "0%"
+    },
+    {
+      "name": "UI/Button",
+      "font": "Inter Medium",
+      "size": 15,
+      "lineHeight": "24px",
+      "letterSpacing": "0%"
+    },
+    {
+      "name": "UI/TapBar",
+      "font": "Inter Medium",
+      "size": 10,
+      "lineHeight": "12px",
+      "letterSpacing": "0%"
+    },
+    {
+      "name": "[static for components]/Mobile/h1",
+      "font": "Inter Bold",
+      "size": 30,
+      "lineHeight": "36px",
+      "letterSpacing": "0px"
+    },
+    {
+      "name": "[static for components]/Mobile/h2",
+      "font": "Inter Semi Bold",
+      "size": 22,
+      "lineHeight": "28px",
+      "letterSpacing": "0px"
+    },
+    {
+      "name": "[static for components]/Mobile/h3",
+      "font": "Inter Medium",
+      "size": 18,
+      "lineHeight": "24px",
+      "letterSpacing": "0px"
+    },
+    {
+      "name": "[static for components]/768/h1",
+      "font": "Inter Bold",
+      "size": 36,
+      "lineHeight": "40px",
+      "letterSpacing": "0px"
+    },
+    {
+      "name": "[static for components]/768/h2",
+      "font": "Inter Semi Bold",
+      "size": 26,
+      "lineHeight": "32px",
+      "letterSpacing": "0px"
+    },
+    {
+      "name": "[static for components]/768/h3",
+      "font": "Inter Medium",
+      "size": 18,
+      "lineHeight": "24px",
+      "letterSpacing": "0px"
+    },
+    {
+      "name": "[static for components]/1024/h1",
+      "font": "Inter Bold",
+      "size": 44,
+      "lineHeight": "48px",
+      "letterSpacing": "0.5px"
+    },
+    {
+      "name": "[static for components]/1024/h2",
+      "font": "Inter Semi Bold",
+      "size": 28,
+      "lineHeight": "36px",
+      "letterSpacing": "0.5px"
+    },
+    {
+      "name": "[static for components]/1024/h3",
+      "font": "Inter Medium",
+      "size": 18,
+      "lineHeight": "24px",
+      "letterSpacing": "0.5px"
+    },
+    {
+      "name": "[static for components]/1280/h1",
+      "font": "Inter Bold",
+      "size": 52,
+      "lineHeight": "56px",
+      "letterSpacing": "0.5px"
+    },
+    {
+      "name": "[static for components]/1280/h2",
+      "font": "Inter Semi Bold",
+      "size": 32,
+      "lineHeight": "40px",
+      "letterSpacing": "0.5px"
+    },
+    {
+      "name": "[static for components]/1280/h3",
+      "font": "Inter Medium",
+      "size": 20,
+      "lineHeight": "28px",
+      "letterSpacing": "0.5px"
+    },
+    {
+      "name": "❖ DS/Title",
+      "font": "Roboto Mono Bold",
+      "size": 52,
+      "lineHeight": "57px",
+      "letterSpacing": "0px"
+    },
+    {
+      "name": "❖ DS/Bold",
+      "font": "Roboto Mono Bold",
+      "size": 16,
+      "lineHeight": "24px",
+      "letterSpacing": "0px"
+    },
+    {
+      "name": "❖ DS/Regular",
+      "font": "Roboto Mono Regular",
+      "size": 16,
+      "lineHeight": "24px",
+      "letterSpacing": "0px"
+    },
+    {
+      "name": "❖ DS/Measure",
+      "font": "Roboto Mono Regular",
+      "size": 12,
+      "lineHeight": "16px",
+      "letterSpacing": "0px"
+    }
+  ]
+}
