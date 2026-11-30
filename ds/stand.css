@@ -99,6 +99,11 @@ a.list-data:hover { background: var(--system-button-hover-gray); }
 
 @media (max-width: 1023px) {
   .ds-layout { grid-template-columns: minmax(0, 1fr); }
+  /* На узком экране широкие примеры и таблицы листаются внутри своей карточки, страница вбок не едет */
+  .ds-example { overflow-x: auto; overscroll-behavior-x: contain; }
+  .ds-example[data-layout="column"] > *, .ds-example[data-layout="start"] > * { flex: none; }
+  .ds-table { display: block; overflow-x: auto; }
+  .ds-link { min-width: 0; } .ds-link code { min-width: 0; overflow-x: auto; white-space: nowrap; }
   .ds-side { position: static; max-height: none; }
   .ds-rule { display: none; }
   .ds-head { padding: 24px; }
