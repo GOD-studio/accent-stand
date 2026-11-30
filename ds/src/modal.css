@@ -11,7 +11,8 @@
 .modal[data-content-padding="small"] .modal__content { padding: var(--modal-content-padding-small); }
 .modal__content :where(p) { margin: 0; }
 .modal__card { display: flex; flex-direction: column; gap: 24px; padding: 16px; border-radius: var(--corner-radius-xl); background: var(--basic-base); }
-.modal__image { display: block; flex: none; width: 100%; height: 174px; object-fit: cover; }
+/* Под картинкой — мягкий красный фон (Soft/Brand Red 10): область изображения видна и у PNG с прозрачным фоном */
+.modal__image { display: block; flex: none; width: 100%; height: 174px; object-fit: cover; background: var(--soft-brand-red-10); }
 .modal__actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
 /* ---------- Elements / Modal Header: Platform · buttonsTheme default | white · isOutSideHeaderButtons ---------- */

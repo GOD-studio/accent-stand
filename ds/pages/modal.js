@@ -68,7 +68,7 @@
       ['.modal-header', 'header', '—', 'Шапка: заголовок .modal-header__title и кнопки; data-buttons-theme="white" — белые кнопки поверх картинки'],
       ['.buttons-modal', 'button', '—', 'Кнопка шапки: data-view="close | back", data-theme="on-color"; нужен aria-label'],
       ['.modal__content', 'div', '—', 'Слот содержимого; .modal__card — карточка на сером фоне, .modal__actions — ряд кнопок (базовая .btn)'],
-      ['.modal__image', 'img', '—', 'Картинка в шапке: 174 на 768+, 272 на мобильном'],
+      ['.modal__image', 'img', '—', 'Картинка в шапке: 174 на 768+, 272 на мобильном. Под ней фон Soft/Brand Red 10 — виден у картинок с прозрачным фоном'],
       ['dialog.modal', 'элемент', '—', 'Окно поверх страницы: showModal() даёт затемнение и фокус внутри окна']
     ],
     init: function (root) {
