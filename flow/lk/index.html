@@ -8,12 +8,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="../../ds/tokens.css?v=202612140413">
-<link rel="stylesheet" href="../../ds/components.css?v=202612140413">
-<link rel="stylesheet" href="../../ds/stand.css?v=202612140413">
-<link rel="stylesheet" href="../flow.css?v=202612140413">
-<script src="../../ds/stand.js?v=202612140413"></script>
-<script src="../flow-icons.js?v=202612140413"></script>
+<link rel="stylesheet" href="../../ds/tokens.css?v=202612140418">
+<link rel="stylesheet" href="../../ds/components.css?v=202612140418">
+<link rel="stylesheet" href="../../ds/stand.css?v=202612140418">
+<link rel="stylesheet" href="../flow.css?v=202612140418">
+<script src="../../ds/stand.js?v=202612140418"></script>
+<script src="../flow-icons.js?v=202612140418"></script>
 </head>
 <body class="stand ds flow">
 <div id="bar"></div>
@@ -28,13 +28,31 @@
   </header>
   <main class="flow-canvas" id="canvas" aria-label="Карта экранов личного кабинета">
     <div class="flow-world" id="world"></div>
-    <div class="flow-tools" role="toolbar" aria-label="Масштаб карты">
-      <button class="btn" type="button" data-type="secondary" data-size="small" data-icon-only id="zOut" aria-label="Отдалить"></button>
-      <span class="flow-tools__zoom t-caption-medium-wide" id="zVal">100 %</span>
-      <button class="btn" type="button" data-type="secondary" data-size="small" data-icon-only id="zIn" aria-label="Приблизить"></button>
-      <button class="btn" type="button" data-type="secondary" data-size="small" data-icon-only id="zFit" aria-label="Вся карта"></button>
+
+    <!-- инструменты слева: выбор, рука, масштаб -->
+    <div class="flow-rail" role="toolbar" aria-label="Инструменты карты" aria-orientation="vertical">
+      <button class="item" type="button" data-with-icon="only" data-tool="select" data-state="active" aria-pressed="true" aria-label="Выбор — открыть экран по клику (V)" title="Выбор — открыть экран по клику (V)"></button>
+      <button class="item" type="button" data-with-icon="only" data-tool="hand" aria-pressed="false" aria-label="Рука — только двигать карту (H или пробел)" title="Рука — только двигать карту (H или пробел)"></button>
+      <hr class="divider">
+      <button class="item" type="button" data-with-icon="only" id="zIn" aria-label="Приблизить (+)" title="Приблизить (+)"></button>
+      <button class="item" type="button" data-with-icon="only" id="zOut" aria-label="Отдалить (−)" title="Отдалить (−)"></button>
+      <button class="item" type="button" data-with-icon="only" id="zFit" aria-label="Вся карта (0)" title="Вся карта (0)"></button>
     </div>
-    <span class="promo-badge flow-hint" data-color="white" id="mapHint">Тяни — двигать · ⌘ + колесо — масштаб · экран открывается по клику</span>
+
+    <span class="promo-badge flow-hint" data-color="white">Колесо — двигать · ⌘ + колесо — масштаб · пробел — рука</span>
+
+    <!-- справа внизу: миникарта и масштаб -->
+    <div class="flow-mini" id="mini" aria-label="Миникарта: нажми, чтобы перейти"><div class="flow-mini__map" id="miniMap"><span class="flow-mini__view" id="miniView"></span></div></div>
+    <div class="flow-zoom">
+      <button class="item" type="button" data-with-icon="only" id="miniToggle" data-state="active" aria-pressed="true" aria-label="Миникарта" title="Миникарта"></button>
+      <button class="flow-zoom__value t-h5-tight" type="button" id="zBtn" aria-haspopup="menu" aria-expanded="false"><span id="zVal">100 %</span><span class="icon" id="zChevron" aria-hidden="true"></span></button>
+      <div class="dropdown flow-zoom__menu" id="zMenu" role="menu" hidden>
+        <button class="item" type="button" role="menuitem" data-z="0.5"><span>50 %</span></button>
+        <button class="item" type="button" role="menuitem" data-z="1"><span>100 %</span></button>
+        <button class="item" type="button" role="menuitem" data-z="2"><span>200 %</span></button>
+        <button class="item" type="button" role="menuitem" data-z="fit"><span>Вся карта</span></button>
+      </div>
+    </div>
   </main>
 
   <!-- Окно экрана: раскрывается из карточки -->
@@ -44,6 +62,7 @@
       <span class="flow-top__grow"></span>
       <div class="tabs" role="tablist" aria-label="Ширина экрана" id="pWidth"></div>
       <span class="flow-top__grow"></span>
+      <a class="btn" data-type="outline" data-size="small" id="pFull" href="#" target="_blank" rel="noopener"><span class="icon" aria-hidden="true"></span><span>Полная версия</span></a>
       <button class="btn" type="button" data-type="outline" data-size="small" id="pClose"><span class="icon" aria-hidden="true"></span><span>К карте</span></button>
     </header>
     <div class="flow-player__body">
@@ -54,7 +73,7 @@
 </div>
 <div class="flow-toast" id="toast" aria-live="polite"><div class="snackbar" role="status"><span class="snackbar__text" id="toastText"></span></div></div>
 
-<script src="data.js?v=202612140413"></script>
-<script src="map.js?v=202612140413"></script>
+<script src="data.js?v=202612140418"></script>
+<script src="map.js?v=202612140418"></script>
 </body>
 </html>

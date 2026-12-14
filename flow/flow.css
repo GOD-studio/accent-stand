@@ -18,44 +18,66 @@ body.flow { display: flex; flex-direction: column; height: 100vh; height: 100dvh
 a.list-data[data-background="white"]:hover { background: var(--system-button-hover-gray); }
 @media (max-width: 767px) { .flow-pick__tiles { grid-template-columns: minmax(0, 1fr); } }
 
-/* ---------- Карта: поле с зонами разделов и карточками экранов, двигается и масштабируется ---------- */
-.flow-canvas { position: relative; flex: 1 1 auto; min-height: 0; margin: 0 24px 24px; overflow: hidden; border-radius: var(--corner-radius-xl); background: var(--basic-grey-0); cursor: default; touch-action: none; user-select: none; }
-.flow-canvas.is-panning { cursor: grabbing; }
-.flow-world { position: absolute; left: 0; top: 0; display: grid; grid-template-columns: repeat(3, max-content); align-items: start; gap: 40px; padding: 40px; transform-origin: 0 0; }
-.flow-zone { display: flex; flex-direction: column; gap: 16px; padding: 20px; border-radius: var(--corner-radius-xl); background: var(--basic-base); box-shadow: inset 0 0 0 1px var(--basic-grey-1); }
-.flow-zone__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.flow-zone__title { margin: 0; }
-.flow-zone__grid { display: grid; grid-template-columns: repeat(var(--cols, 3), 176px); gap: 12px; }
+/* ---------- Карта — по образцу UI-стенда Boostra: светлое поле, разделы в пунктирной рамке, экраны — карточки со схемой ---------- */
+.flow-canvas { position: relative; flex: 1 1 auto; min-height: 0; margin: 0 24px 24px; overflow: hidden; border-radius: var(--corner-radius-xl); background: var(--basic-grey-0); box-shadow: inset 0 0 0 1px var(--basic-grey-1); cursor: default; touch-action: none; user-select: none; }
+.flow-canvas.is-hand, .flow-canvas.is-hand .flow-screen { cursor: grab; }
+.flow-canvas.is-panning, .flow-canvas.is-panning .flow-screen { cursor: grabbing; }
+.flow-canvas.is-hand .flow-screen { pointer-events: none; }
+.flow-world { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
 
-/* карточка экрана: превью и подпись; собранный экран открывается, остальные — «ещё не собран» */
-.flow-card { display: flex; flex-direction: column; gap: 8px; width: 176px; padding: 8px; border-radius: var(--corner-radius-l); background: var(--basic-grey-0); color: var(--basic-content); text-align: left; transition: box-shadow .15s, background .15s; }
-.flow-card__shot { position: relative; display: block; height: 104px; overflow: hidden; border-radius: var(--corner-radius-m); background: var(--basic-base); box-shadow: inset 0 0 0 1px var(--basic-grey-1); }
-.flow-card__shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 0 0; }
-.flow-card__shot::before { content: ""; position: absolute; inset: 12px; border-radius: var(--corner-radius-s); background:
-  linear-gradient(var(--basic-grey-1), var(--basic-grey-1)) 0 0 / 28% 100% no-repeat,
-  linear-gradient(var(--basic-grey-0), var(--basic-grey-0)) 36% 0 / 64% 18% no-repeat,
-  linear-gradient(var(--basic-grey-0), var(--basic-grey-0)) 36% 34% / 64% 66% no-repeat; }
-.flow-card__shot:has(img)::before { display: none; }
-.flow-card__text { display: flex; flex-direction: column; gap: 2px; min-width: 0; padding: 0 4px 4px; }
-.flow-card__title { font-size: 12px; line-height: 18px; font-weight: 500; }
-.flow-card__sub { font-size: 12px; line-height: 14px; color: var(--basic-grey-3); }
-.flow-card[data-ready] { cursor: pointer; background: var(--soft-brand-red-10); }
-.flow-card[data-ready]:hover, .flow-card[data-ready]:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--basic-brand-red); }
-.flow-card[data-ready]::after { content: ""; position: absolute; inset: -4px; border-radius: var(--corner-radius-xl); box-shadow: 0 0 0 2px var(--basic-brand-red); animation: flow-pulse 1.8s ease-out infinite; pointer-events: none; }
-.flow-card { position: relative; }
-.flow-card:not([data-ready]) { cursor: default; }
-.flow-card:not([data-ready]) .flow-card__title { color: var(--basic-grey-4); }
-.flow-card.was-here { box-shadow: 0 0 0 3px var(--basic-brand-red); }
-@keyframes flow-pulse { 0% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: scale(1.08); } }
+/* раздел: пунктирная рамка и подпись сверху слева */
+.flow-zone { position: absolute; border: 1.5px dashed var(--basic-grey-2); border-radius: var(--corner-radius-xl); }
+.flow-zone__title { position: absolute; left: 20px; top: 16px; color: var(--basic-grey-4); }
 
-/* легенда и инструменты поверх карты */
+/* экран: белая карточка с названием и схемой страницы; метки — над карточкой слева */
+.flow-screen { position: absolute; display: flex; flex-direction: column; gap: 12px; width: 240px; padding: 12px; border-radius: var(--corner-radius-m); background: var(--basic-base); color: var(--basic-content); box-shadow: inset 0 0 0 1px var(--basic-grey-1); transition: box-shadow .15s; }
+.flow-screen__tags { position: absolute; left: 0; bottom: calc(100% + 8px); display: flex; gap: 4px; }
+.flow-screen[data-ready] { cursor: pointer; }
+.flow-screen[data-ready]:hover, .flow-screen[data-ready]:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--basic-brand-red); }
+.flow-screen[data-ready]::after { content: ""; position: absolute; inset: -4px; border-radius: var(--corner-radius-l); box-shadow: 0 0 0 2px var(--basic-brand-red); animation: flow-pulse 1.8s ease-out infinite; pointer-events: none; }
+.flow-screen:not([data-ready]) { cursor: default; }
+.flow-screen:not([data-ready]) .flow-screen__title { color: var(--basic-grey-4); }
+.flow-screen.was-here { box-shadow: inset 0 0 0 3px var(--basic-brand-red); }
+@keyframes flow-pulse { 0% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: scale(1.06); } }
+
+/* схема страницы: меню слева, заголовок с кнопкой, строки списка со статусами */
+.flow-wire { display: flex; gap: 8px; height: 104px; padding: 8px; border-radius: var(--corner-radius-s); background: var(--basic-grey-0); }
+.flow-wire__side { flex: none; width: 36px; border-radius: 4px; background: var(--basic-base); }
+.flow-wire__main { display: flex; flex-direction: column; gap: 6px; flex: 1 1 auto; min-width: 0; padding: 6px; border-radius: 4px; background: var(--basic-base); }
+.flow-wire__head, .flow-wire__row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.flow-wire__head { margin-bottom: 4px; }
+.flow-wire i { display: block; height: 6px; width: 56%; border-radius: var(--corner-radius-full); background: var(--basic-grey-1); }
+.flow-wire__head i { height: 8px; width: 40%; background: var(--basic-grey-2); }
+.flow-wire__head b { display: block; width: 28px; height: 10px; border-radius: 4px; background: var(--basic-brand-red); }
+.flow-wire__row b { display: block; width: 32px; height: 8px; border-radius: var(--corner-radius-full); }
+.flow-wire__row b[data-tone="success"] { background: var(--soft-success-20); }
+.flow-wire__row b[data-tone="attention"] { background: var(--soft-attention-20); }
+.flow-wire__row b[data-tone="blue"] { background: var(--soft-blue-20); }
+.flow-wire__row b[data-tone="error"] { background: var(--soft-error-20); }
+
+/* легенда в шапке */
 .flow-legend { display: flex; align-items: center; gap: 16px; color: var(--basic-grey-4); }
 .flow-legend i { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: var(--corner-radius-full); vertical-align: 0; }
 .flow-legend .is-ready i { background: var(--basic-brand-red); }
 .flow-legend .is-wip i { box-shadow: inset 0 0 0 1.5px var(--basic-grey-3); }
-.flow-tools { position: absolute; left: 16px; bottom: 16px; z-index: 2; display: flex; align-items: center; gap: 4px; padding: 4px; border-radius: var(--corner-radius-l); background: var(--basic-base); box-shadow: inset 0 0 0 1px var(--basic-grey-1); }
-.flow-tools__zoom { min-width: 56px; text-align: center; font-variant-numeric: tabular-nums; color: var(--basic-grey-4); }
-.flow-hint { position: absolute; right: 16px; bottom: 16px; z-index: 2; height: auto; min-height: 24px; white-space: normal; }
+
+/* плашки поверх поля: белые, со скруглением L и рамкой Grey 1 */
+.flow-rail, .flow-mini, .flow-zoom { position: absolute; z-index: 2; display: flex; padding: 4px; border-radius: var(--corner-radius-l); background: var(--basic-base); box-shadow: inset 0 0 0 1px var(--basic-grey-1); }
+.flow-rail { left: 16px; top: 50%; flex-direction: column; gap: 4px; transform: translateY(-50%); }
+.flow-rail .divider { margin: 4px 8px; }
+.flow-hint { position: absolute; right: 16px; top: 16px; z-index: 2; height: auto; min-height: 24px; white-space: normal; }
+.flow-zoom { right: 16px; bottom: 16px; align-items: center; gap: 4px; }
+.flow-zoom__value { display: flex; align-items: center; gap: 4px; height: 48px; padding: 0 8px 0 12px; border-radius: var(--corner-radius-s); font-variant-numeric: tabular-nums; }
+.flow-zoom__value:hover { background: var(--basic-grey-0); }
+.flow-zoom__value .icon { --icon-size: 16px; --icon-stroke-width: 1.2px; color: var(--basic-grey-3); }
+.flow-zoom__menu { position: absolute; right: 0; bottom: calc(100% + 8px); width: 200px; }
+.flow-mini { right: 16px; bottom: 80px; width: 232px; padding: 8px; cursor: pointer; }
+.flow-mini[hidden] { display: none; }
+.flow-mini__map { position: relative; width: 216px; overflow: hidden; border-radius: var(--corner-radius-s); background: var(--basic-grey-0); }
+.flow-mini__zone { position: absolute; border: 1px dashed var(--basic-grey-2); border-radius: 4px; }
+.flow-mini__screen { position: absolute; border-radius: 2px; background: var(--basic-grey-2); }
+.flow-mini__screen[data-ready] { background: var(--basic-brand-red); }
+.flow-mini__view { position: absolute; z-index: 1; border: 2px solid var(--basic-brand-red); border-radius: 3px; background: var(--soft-brand-red-10); opacity: .5; pointer-events: none; }
 
 /* ---------- Окно экрана: раскрывается из карточки на всё рабочее поле ---------- */
 .flow-area { position: relative; display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
@@ -102,7 +124,8 @@ a.list-data[data-background="white"]:hover { background: var(--system-button-hov
 }
 @media (max-width: 767px) {
   .flow-top { flex-wrap: wrap; padding: 8px 16px; }
+  .flow-hint, .flow-mini { display: none; }
   .flow-canvas { margin: 0 16px 16px; }
   .flow-player__body { margin: 0 16px 16px; padding: 16px; }
 }
-@media (prefers-reduced-motion: reduce) { .flow-card[data-ready]::after { animation: none; } .flow-toast { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .flow-screen[data-ready]::after { animation: none; } .flow-toast { transition: none; } }
