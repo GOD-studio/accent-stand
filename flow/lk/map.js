@@ -8,7 +8,8 @@
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var WIDTHS = [['1280', 'Desktop 1280'], ['768', 'Tablet 768'], ['360', 'Mobile 360']];
+  /* ширины для просмотра — только Desktop и Mobile (Стас, 14.12) */
+  var WIDTHS = [['1280', 'Desktop 1280'], ['360', 'Mobile 360']];
 
   $('bar').innerHTML = S.topbar('../../');
   var HOME = '<a href="../../index.html" aria-label="Главная стенда">' + I('home') + '</a><span class="breadcrumbs__sep"></span><a href="../index.html">Flow</a><span class="breadcrumbs__sep"></span>';
@@ -162,7 +163,7 @@
     if (m && screens[m[1]] && screens[m[1]].ready) {
       var wasOpen = !player.hidden, s = screens[m[1]];
       if (m[1] !== state.id) state.tab = 'states';
-      state.id = m[1]; state.w = m[2];
+      state.id = m[1]; state.w = m[2] === '768' ? '1280' : m[2];
       state.v = s.states.some(function (x) { return x.v === m[3]; }) ? m[3] : s.states[0].v;
       player.hidden = false; render();
       if (!wasOpen && !first) flip(cards[state.id], false);
