@@ -106,6 +106,11 @@ a.list-data[data-background="white"]:hover { background: var(--system-button-hov
 .flow-parts__row code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 12px; line-height: 18px; color: var(--basic-grey-4); }
 .flow-side__actions { display: flex; flex-direction: column; gap: 12px; margin-top: auto; padding-top: 8px; }
 .flow-side__actions .btn { width: 100%; }
+/* для разработки: подпись, архив и инструкция */
+.flow-dev { display: flex; flex-direction: column; gap: 8px; flex: none; padding: 16px; border-radius: var(--corner-radius-m); background: var(--basic-grey-0); }
+.flow-dev__row { display: flex; gap: 8px; }
+.flow-dev__row .btn { flex: 1 1 0; }
+.flow-dev__note { margin-bottom: 4px; color: var(--basic-grey-4); }
 
 /* сцена: рамка устройства, страница во фрейме нужной ширины, уменьшенная под размер сцены */
 .flow-stage { position: relative; display: flex; align-items: center; justify-content: center; min-width: 0; min-height: 0; }

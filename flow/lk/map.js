@@ -197,8 +197,14 @@
         return '<div class="flow-parts__row"><b class="t-h5-tight">' + esc(p[0]) + '</b><span class="t-caption-wide">' + esc(p[1]) + '</span><code>' + esc(p[2]) + '</code></div>';
       }).join('') + '</div>';
     }
+    var ic = function (n) { return '<span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="' + S.ICONS[n] + '"/></svg></span>'; };
+    var dev = s.download ? '<div class="flow-dev"><span class="t-h5-tight">Для разработки</span>' +
+      '<span class="flow-dev__note t-caption-wide">Вёрстка страницы, инструкция и копия стилей ACCENT DS · версия от ' + esc(s.download.date) + ' · ' + esc(s.download.size) + '</span>' +
+      '<span class="flow-dev__row"><a class="btn" data-type="primary" data-size="small" href="' + esc(s.download.href) + '" download>' + ic('download') + '<span>Скачать</span></a>' +
+      (s.spec ? '<a class="btn" data-type="outline" data-size="small" href="' + esc(s.spec) + '" target="_blank" rel="noopener">' + ic('file-text') + '<span>Инструкция</span></a>' : '') + '</span></div>' : '';
     var actions = '<div class="flow-side__actions"><button class="btn" type="button" data-type="secondary" data-size="small" data-act="map"><span>Показать на карте</span></button></div>';
-    $('side').innerHTML = head + body + actions;
+    var parts = head.split('<div class="tabs"');
+    $('side').innerHTML = parts[0] + dev + '<div class="tabs"' + parts[1] + body + actions;
   }
   function render() {
     var s = screens[state.id];

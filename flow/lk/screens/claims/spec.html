@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Заявки — список · для разработки · Личный кабинет ACCENT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../../../../ds/tokens.css?v=202612141217">
+<link rel="stylesheet" href="../../../../ds/components.css?v=202612141217">
+<style>
+/* Служебный документ к примеру: оформление только этой страницы */
+html, body { margin: 0; padding: 0; }
+body { background: var(--system-background-gray); }
+.spec { display: flex; flex-direction: column; gap: 20px; max-width: 1120px; margin: 0 auto; padding: 32px 24px 64px; }
+.spec h1, .spec h2, .spec p, .spec ul { margin: 0; }
+.spec section { display: flex; flex-direction: column; gap: 16px; padding: 24px; border-radius: var(--corner-radius-l); background: var(--basic-base); }
+.spec p, .spec li { font-size: 15px; line-height: 24px; }
+.spec ul { padding-left: 20px; }
+.spec code { padding: 1px 4px; border-radius: 4px; background: var(--basic-grey-0); font: 13px/20px ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; }
+.spec .muted { color: var(--basic-grey-3); }
+.spec-scroll { overflow-x: auto; }
+.spec table { width: 100%; min-width: 760px; border-collapse: collapse; font-size: 15px; line-height: 24px; }
+.spec th { padding: 10px 12px; text-align: left; vertical-align: bottom; font-size: 12px; line-height: 18px; font-weight: 400; color: var(--basic-grey-3); }
+.spec td { padding: 12px; vertical-align: top; border-top: 1px solid var(--basic-grey-1); }
+.spec td:first-child { font-weight: 500; }
+.spec-links { display: flex; flex-wrap: wrap; gap: 12px; }
+</style>
+</head>
+<body class="ds">
+<main class="spec">
+
+  <section>
+    <h1 class="t-h2">Заявки — список</h1>
+    <p>Пример страницы личного кабинета ACCENT в новой дизайн-системе. Адрес в кабинете — <code>/personal/claims</code>. Состав страницы, тексты, действия и переходы сохранены. Логики, запросов и проверок полей в макете нет.</p>
+    <div class="spec-links">
+      <a class="btn" data-type="primary" data-size="small" href="index.html"><span>Открыть страницу</span></a>
+      <a class="btn" data-type="secondary" data-size="small" href="index.html?view=empty"><span>Пустой список</span></a>
+      <a class="btn" data-type="secondary" data-size="small" href="index.html?view=list&amp;advanced=open"><span>Расширенный поиск</span></a>
+      <a class="btn" data-type="secondary" data-size="small" href="index.html?theme=dark"><span>Тёмная тема</span></a>
+      <a class="btn" data-type="secondary" data-size="small" href="https://god-studio.github.io/accent-stand/flow/lk/" target="_blank" rel="noopener"><span>Flow на стенде</span></a>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="t-h3">Файлы</h2>
+    <div class="spec-scroll">
+      <table>
+        <thead><tr><th>Файл</th><th>Что в нём</th></tr></thead>
+        <tbody>
+          <tr><td><code>index.html</code></td><td>Разметка страницы со всеми состояниями. Каждый блок подписан комментарием</td></tr>
+          <tr><td><code>ds/tokens.css</code></td><td>Переменные дизайн-системы: цвета, радиусы, сетка, типографика, тёмная тема. Копия со стенда, без правок</td></tr>
+          <tr><td><code>ds/components.css</code></td><td>Стили компонентов ACCENT DS. Копия со стенда, без правок</td></tr>
+          <tr><td><code>lk.css</code></td><td>Каркас кабинета и блоки, которых пока нет в дизайн-системе: секция, фильтр, таблица, подвал, поведение на узких экранах</td></tr>
+          <tr><td><code>lk.js</code>, <code>lk-icons.js</code></td><td>Поведение примера: иконки, меню, списки, переключение состояний. В разработку не переносится</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted">Иконки — из набора ACCENT DS: в разметке стоит <code>&lt;span class="icon" data-icon="имя"&gt;</code>, имя совпадает с именем иконки в наборе.</p>
+  </section>
+
+  <section>
+    <h2 class="t-h3">Как переносить разметку</h2>
+    <p>Подключите <code>ds/tokens.css</code>, <code>ds/components.css</code> и <code>lk.css</code>, шрифт Inter 400 / 500 / 600 / 700. Тёмная тема — <code>data-theme="dark"</code> на <code>html</code>; платформа — по ширине экрана (1279 / 1023 / 767) или атрибутом <code>data-platform</code>.</p>
+    <ul>
+      <li>Берите блок со страницы целиком, с классами и data-атрибутами, и не переименовывайте их: на них держатся стили.</li>
+      <li>Вариант компонента меняется атрибутом (<code>data-type</code>, <code>data-size</code>, <code>data-theme</code>), а не новым классом.</li>
+      <li>Часть без содержимого — подзаголовок, метку, вторую кнопку — убирайте из разметки: отдельного «скрытого» варианта нет.</li>
+      <li>Примеры данных замените привязками к данным, строку таблицы — циклом.</li>
+      <li>Блоки с <code>data-show</code> показывайте по состоянию страницы — таблица «Состояния» ниже.</li>
+      <li>Цвета, отступы и радиусы — только переменные из <code>tokens.css</code>. Иконки — SVG из набора ACCENT DS (страница «Иконки» на стенде), цвет <code>currentColor</code>.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 class="t-h3">Версии стилей</h2>
+    <p>Стенд обновляется по ходу работы, поэтому не подключайте стили прямо со стенда. В проект кабинета берите копию из архива — на стенде кнопка «Скачать для разработки» в окне экрана — папку <code>ds/</code> и файл <code>lk.css</code>, и храните её у себя. В имени архива — дата версии, выложенный архив больше не меняется. Новые версии передаём архивом с перечнем изменений; классы, атрибуты и переменные без предупреждения не удаляем и не переименовываем.</p>
+    <p class="muted">Логики, запросов к серверу, проверки полей и подписания в макете нет — это часть разработки.</p>
+  </section>
+
+  <section>
+    <h2 class="t-h3">Блок → компонент</h2>
+    <div class="spec-scroll">
+      <table>
+        <thead><tr><th>Блок страницы</th><th>Компонент ACCENT DS и класс</th></tr></thead>
+        <tbody>
+          <tr><td>Каркас: меню слева, справа прокручиваемая колонка</td><td>Компонента нет. <code>.lk-shell</code>, <code>.lk-main</code>, <code>.lk-content</code> в <code>lk.css</code></td></tr>
+          <tr><td>Боковое меню</td><td>Sidebar, State open и collapsed: <code>.sidebar</code>. Пункты — Elements / Item <code>.item</code>, подписи групп <code>.sidebar__group</code>, кнопка сворачивания — NavArrow <code>.nav-arrow</code></td></tr>
+          <tr><td>Календарь инвестора</td><td>Слот Calendar в Sidebar: <code>.sidebar__widget</code>, <code>.sidebar__event</code></td></tr>
+          <tr><td>Шапка: путь, сообщения, уведомления, профиль</td><td>Header, Type page, ряд <code>.header__nav</code>: Breadcrumbs <code>.breadcrumbs</code>, Button secondary small «только иконка», NotificationBadge <code>.notification-badge</code>, карточка пользователя <code>.header__name-card</code> с Avatar <code>.avatar</code></td></tr>
+          <tr><td>Заголовок страницы и действия</td><td>Header, ряд <code>.header__main</code>: заголовок <code>.header__heading</code>, слот Actions — Button outline small «Подать обращение», Button primary small «Подать заявку»</td></tr>
+          <tr><td>Секция списка</td><td>Компонента нет. <code>.lk-card</code>: фон Basic/Base, Corner Radius/L, поля 24 и 16</td></tr>
+          <tr><td>Поиск «Номер заявки или договора»</td><td>Search, Type compact: <code>.search[data-type="compact"]</code></td></tr>
+          <tr><td>Кнопка «Расширенный поиск»</td><td>Button secondary small с иконкой: <code>.btn</code></td></tr>
+          <tr><td>Фильтры: статус, тип продукта, тип заявки, неактивные заявки</td><td>Select, Type classic: <code>.select</code> на TextField <code>.textfield</code>, список — Dropdown <code>.dropdown</code> с пунктами <code>.item</code></td></tr>
+          <tr><td>Таблица заявок</td><td>Компонента нет, кандидат Table: <code>.lk-table</code> в <code>lk.css</code>. Одна разметка для таблицы и для карточек на телефоне</td></tr>
+          <tr><td>Статус заявки</td><td>StatusBadge, View icon, background soft: <code>.status-badge</code></td></tr>
+          <tr><td>Страницы списка</td><td>Pagination: <code>.pagination</code></td></tr>
+          <tr><td>Пустой список</td><td>ContentView: <code>.content-view</code>, кнопка — Button primary medium</td></tr>
+          <tr><td>По фильтрам ничего нет</td><td>ContentView без кнопок</td></tr>
+          <tr><td>Загрузка</td><td>Preloader: <code>.preloader</code></td></tr>
+          <tr><td>Ошибка загрузки</td><td>ErrorLoad, big: <code>.error-load</code></td></tr>
+          <tr><td>Подвал</td><td>Компонента нет, кандидат Footer: <code>.lk-footer</code> в <code>lk.css</code>, кнопка — Button secondary small</td></tr>
+          <tr><td>Кнопка чата</td><td>Button primary medium «только иконка»: <code>.btn.lk-chat</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted">Соответствие блоков файлам шаблонов кабинета передаётся разработке отдельно.</p>
+  </section>
+
+  <section>
+    <h2 class="t-h3">Состояния</h2>
+    <p>Состояние задаёт атрибут <code>data-view</code> на <code>body</code>; блок с <code>data-show</code> виден в перечисленных состояниях. В адресе — параметр <code>view</code>.</p>
+    <div class="spec-scroll">
+      <table>
+        <thead><tr><th>Состояние</th><th>Что на странице</th><th>Когда</th></tr></thead>
+        <tbody>
+          <tr><td><a href="index.html?view=list"><code>list</code></a></td><td>Фильтр, таблица, пагинация. В шапке обе кнопки</td><td>У клиента есть заявки</td></tr>
+          <tr><td><a href="index.html?view=empty"><code>empty</code></a></td><td>Сообщение «Добро пожаловать» с кнопкой «Подать заявку». Фильтра нет, в шапке только «Подать обращение»</td><td>Заявок ещё не было</td></tr>
+          <tr><td><a href="index.html?view=nofound&amp;advanced=open"><code>nofound</code></a></td><td>Фильтр и сообщение «По выбранным фильтрам сведений нет»</td><td>Заявки есть, под фильтры не подошла ни одна</td></tr>
+          <tr><td><a href="index.html?view=loading"><code>loading</code></a></td><td>Фильтр и индикатор загрузки вместо таблицы</td><td>Список запрашивается</td></tr>
+          <tr><td><a href="index.html?view=error"><code>error</code></a></td><td>Сообщение об ошибке с кнопкой «повторить»</td><td>Список не загрузился</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted">Ещё параметры адреса: <code>advanced=open</code> — расширенный поиск раскрыт, <code>theme=dark</code> — тёмная тема, <code>demo=off</code> — без служебной панели внизу.</p>
+  </section>
+
+  <section>
+    <h2 class="t-h3">Ширины</h2>
+    <div class="spec-scroll">
+      <table>
+        <thead><tr><th>Ширина экрана</th><th>Меню</th><th>Содержимое</th></tr></thead>
+        <tbody>
+          <tr><td>1280 и шире</td><td>Sidebar 260, сворачивается до 72 кнопкой на границе</td><td>Поля 24. Таблица в четыре колонки, расширенный поиск — четыре поля в ряд</td></tr>
+          <tr><td>768 – 1023</td><td>Sidebar скрыт, открывается кнопкой в шапке поверх страницы</td><td>Поля 24. Таблица в четыре колонки, расширенный поиск — два поля в ряд</td></tr>
+          <tr><td>360 – 767</td><td>То же, в шапке вместо имени только аватар</td><td>Поля 16. Кнопки действий во всю ширину. Каждая заявка — карточка: тип и статус, фонд, номер и дата с подписями. Расширенный поиск — поля в столбик</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted">Между 1024 и 1279 страница выглядит как на 1280. Размеры заголовков и сетка меняются сами: переменные Platform в <code>ds/tokens.css</code>.</p>
+  </section>
+
+  <section>
+    <h2 class="t-h3">Статусы заявки</h2>
+    <div class="spec-scroll">
+      <table>
+        <thead><tr><th>Статус</th><th>StatusBadge: <code>data-theme</code></th><th>Иконка</th></tr></thead>
+        <tbody>
+          <tr><td>Новая</td><td><code>gray</code></td><td><code>clock</code></td></tr>
+          <tr><td>В работе</td><td><code>blue</code></td><td><code>progress</code></td></tr>
+          <tr><td>Необходимы уточнения</td><td><code>orange</code></td><td><code>alert-circle</code></td></tr>
+          <tr><td>Требуется подпись</td><td><code>orange</code></td><td><code>writing-sign</code></td></tr>
+          <tr><td>Исполнена</td><td><code>green</code></td><td><code>circle-check</code></td></tr>
+          <tr><td>Частично исполнена</td><td><code>green</code></td><td><code>circle-check</code></td></tr>
+          <tr><td>Отклонена</td><td><code>red</code></td><td><code>circle-x</code></td></tr>
+          <tr><td>Ошибочная</td><td><code>red</code></td><td><code>alert-triangle</code></td></tr>
+          <tr><td>Отменена</td><td><code>gray</code></td><td><code>ban</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="t-h3">Что отличается от действующей страницы</h2>
+    <ul>
+      <li>Группы меню «Паевые фонды» и «Информация» всегда раскрыты: в Sidebar группа — это подпись над пунктами.</li>
+      <li>«Подать заявку» стоит в шапке рядом с «Подать обращение», когда заявки есть; в пустом списке — в сообщении, как сейчас.</li>
+      <li>Сообщение пустого списка разбито на заголовок и текст, слова те же.</li>
+      <li>Состояние «ошибка загрузки» добавлено.</li>
+      <li>Данные в таблице, имя пользователя и события календаря — примеры.</li>
+    </ul>
+  </section>
+
+</main>
+</body>
+</html>
