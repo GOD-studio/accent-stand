@@ -1,0 +1,127 @@
+/* ACCENT · личный кабинет · каркас страницы и блоки, которых пока нет в дизайн-системе.
+   Всё остальное на странице — компоненты ACCENT DS из ds/components.css, без изменений.
+   Цвета, радиусы и сетка — только переменные из ds/tokens.css. Числом записаны поля и размеры из прототипа кабинета.
+   Что здесь лежит: каркас (.lk-shell, .lk-main, .lk-content), секция (.lk-card), фильтр (.lk-filter),
+   таблица (.lk-table — кандидат в компонент Table), подвал (.lk-footer — кандидат в компонент Footer),
+   уточнения Header и Sidebar для ширины меньше 1024 и служебная панель примера (.lk-demo). */
+
+html, body { margin: 0; padding: 0; }
+body.lk { min-height: 100vh; background: var(--system-background-gray); }
+.lk [hidden] { display: none !important; }
+
+/* ---------- Каркас: Sidebar на всю высоту экрана, справа прокручиваемая колонка — Header, содержимое, Footer ---------- */
+.lk-shell { display: flex; height: 100vh; height: 100dvh; }
+.lk-shell > .sidebar { z-index: 30; }
+.lk-main { display: flex; flex-direction: column; flex: 1 1 0; min-width: 0; height: 100%; overflow-y: auto; }
+/* Header отдаёт ряды в колонку: верхняя полоса остаётся на месте при прокрутке */
+.lk-main > .header { display: contents; }
+.lk-main > .header > .header__nav { position: sticky; top: 0; z-index: 20; flex: none; }
+.lk-main > .header > .header__main { flex: none; }
+.lk-nav-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.lk-burger { display: none; }
+.lk-content { display: flex; flex-direction: column; gap: var(--grid-gutter); flex: 1 0 auto; padding: 8px 24px 40px; }
+.lk-scrim { display: none; }
+
+/* ---------- Секция страницы: белая карточка ---------- */
+.lk-card { display: flex; flex-direction: column; gap: 16px; min-width: 0; padding: 24px; border-radius: var(--corner-radius-l); background: var(--basic-base); }
+/* состояние вместо списка: ContentView, Preloader или ErrorLoad по центру секции */
+.lk-state { display: flex; align-items: center; justify-content: center; padding: 24px 0; }
+
+/* ---------- Фильтр списка: строка поиска и кнопка, ниже — расширенный поиск ---------- */
+.lk-filter { display: flex; flex-direction: column; gap: 16px; }
+.lk-filter__main { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.lk-filter__main > .search { flex: 1 1 0; min-width: 0; max-width: 384px; }
+.lk-filter__more { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--grid-gutter); }
+
+/* ---------- Table (кандидат в компонент): заголовок, строки-ссылки, линия Divider между строками ----------
+   Колонки задаёт --lk-table-columns: у каждой таблицы свой набор (data-table). Ячейка — столбик из одной-двух строк текста.
+   Уже 768 таблица становится списком карточек: заголовок скрыт, у значений появляются подписи .lk-table__label */
+.lk-table { display: flex; flex-direction: column; min-width: 0; color: var(--basic-content); }
+/* заявки: номер и дата · тип · фонд · статус */
+.lk-table[data-table="claims"] { --lk-table-columns: 208px minmax(0, 4fr) minmax(0, 3fr) 232px; }
+.lk-table__head, .lk-table__row { display: grid; grid-template-columns: var(--lk-table-columns); align-items: center; }
+.lk-table__head { padding: 10px 0; font-size: 12px; line-height: 18px; font-weight: 400; color: var(--basic-grey-3); }
+.lk-table__head > * { padding: 0 12px; }
+.lk-table__row { padding: 12px 0; border-top: 1px solid var(--basic-grey-1); transition: background .15s; }
+.lk-table__row:hover { background: var(--basic-grey-0); }
+.lk-table__row:focus-visible { outline: 2px solid var(--system-attention); outline-offset: -2px; }
+.lk-table__cell { display: flex; flex-direction: column; gap: 2px; min-width: 0; padding: 0 12px; font-size: 15px; line-height: 24px; }
+.lk-table__cell > * { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lk-table__cell > .status-badge { align-self: flex-start; overflow: visible; }
+/* название типа заявки не обрезается, а переносится */
+.lk-table__cell[data-col="kind"] > .lk-table__title { white-space: normal; }
+.lk-table__title { font-weight: 500; }
+.lk-table__sub { font-size: 12px; line-height: 18px; color: var(--basic-grey-3); }
+.lk-table__label { display: none; font-size: 12px; line-height: 18px; color: var(--basic-grey-3); }
+.lk-table__pair { display: flex; flex-direction: column; }
+.lk-table__footer { display: flex; justify-content: center; padding-top: 16px; border-top: 1px solid var(--basic-grey-1); }
+
+/* ---------- Footer (кандидат в компонент): контакты, предупреждение, сведения о компании, ссылки ----------
+   Стоит на Basic/Content и переворачивается с темой, как тёмный Snackbar */
+.lk-footer { display: flex; flex-direction: column; gap: 24px; flex: none; margin: 0 24px 24px; padding: 24px; border-radius: var(--corner-radius-l); background: var(--basic-content); color: var(--basic-base); }
+.lk-footer__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 40px; }
+.lk-footer__contact { display: flex; flex-direction: column; gap: 4px; }
+.lk-footer__muted, .lk-footer__legal { color: color-mix(in srgb, var(--basic-base) 70%, transparent); }
+.lk-footer__phone { font-size: var(--typography-h2-size); line-height: var(--typography-h2-line-height); font-weight: 600; letter-spacing: var(--typography-letter-spacing); }
+.lk-footer__line { height: 1px; background: color-mix(in srgb, var(--basic-base) 20%, transparent); }
+.lk-footer__notice { margin: 0; font-size: 15px; line-height: 24px; }
+.lk-footer__legal { display: flex; flex-direction: column; gap: 8px; font-size: 12px; line-height: 18px; }
+.lk-footer__legal p, .lk-footer__legal ul { margin: 0; }
+.lk-footer__legal ul { padding-left: 16px; }
+.lk-footer__links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; font-size: 12px; line-height: 18px; }
+.lk-footer__links a { display: inline-flex; align-items: center; gap: 4px; }
+.lk-footer__links a:hover { text-decoration: underline; }
+.lk-footer__links .icon { --icon-size: 16px; --icon-stroke-width: 1.2px; }
+.lk-footer__links > :last-child { margin-left: auto; }
+
+/* ---------- Кнопка чата: Button Primary «только иконка», закреплена в углу экрана ---------- */
+.lk-chat { position: fixed; right: 24px; bottom: 24px; z-index: 40; box-shadow: var(--shadow-default); }
+
+/* ---------- Ширина меньше 1024: Sidebar уезжает за край и открывается кнопкой в шапке ---------- */
+@media (max-width: 1023px) {
+  .lk-shell > .sidebar { position: fixed; top: 0; bottom: 0; left: 0; z-index: 60; height: auto; transform: translateX(-100%); transition: transform .25s; }
+  .lk[data-nav="open"] .lk-shell > .sidebar { transform: none; box-shadow: var(--shadow-hover); }
+  .lk[data-nav="open"] .lk-scrim { display: block; position: fixed; inset: 0; z-index: 50; background: var(--system-overlay); }
+  .lk-shell > .sidebar .sidebar__collapse { display: none; }
+  .lk-burger { display: inline-flex; }
+  .lk-filter__more { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lk-table[data-table="claims"] { --lk-table-columns: 168px minmax(0, 1fr) 104px 216px; }
+}
+
+/* ---------- Ширина меньше 768: поля 16, действия шапки во всю ширину, таблица — карточками ---------- */
+@media (max-width: 767px) {
+  .lk-main > .header > .header__nav { padding: 8px 16px; }
+  .lk-main > .header > .header__main { padding: 12px 16px; }
+  .lk-main .header__name-text { display: none; }
+  .lk-main .header__actions { flex: 1 1 100%; flex-wrap: wrap; gap: 8px; }
+  .lk-main .header__actions > .btn { flex: 1 1 auto; }
+  .lk-content { gap: var(--grid-gutter); padding: 8px 16px 32px; }
+  .lk-card { padding: 16px; }
+  .lk-filter__main { flex-wrap: wrap; }
+  .lk-filter__main > .search { flex: 1 1 100%; max-width: none; }
+  .lk-filter__more { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+
+  .lk-table__head { display: none; }
+  .lk-table__row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "kind status" "fund fund" "number number"; row-gap: 8px; padding: 16px 0; }
+  .lk-table__row:first-of-type { border-top: 0; padding-top: 0; }
+  .lk-table__row:hover { background: none; }
+  .lk-table__cell { padding: 0; }
+  .lk-table__cell[data-col="kind"] { grid-area: kind; }
+  .lk-table__cell[data-col="status"] { grid-area: status; align-self: start; }
+  .lk-table__cell[data-col="fund"] { grid-area: fund; }
+  .lk-table__cell[data-col="number"] { grid-area: number; flex-direction: row; gap: 24px; }
+  .lk-table__cell[data-col="fund"] > *, .lk-table__cell[data-col="kind"] > * { white-space: normal; }
+  .lk-table__label { display: block; }
+  .lk-table__pair .lk-table__title, .lk-table__pair .lk-table__sub { font-size: 15px; line-height: 24px; font-weight: 400; color: var(--basic-content); }
+
+  .lk-footer { margin: 0 16px 16px; padding: 16px; }
+  .lk-footer__links > :last-child { margin-left: 0; }
+  .lk-chat { right: 16px; bottom: 16px; }
+}
+
+/* ---------- Служебная панель примера: переключает состояние страницы и тему. В макет не входит ---------- */
+.lk-demo { position: fixed; left: 50%; bottom: 16px; z-index: 70; display: flex; align-items: center; gap: 16px; max-width: calc(100vw - 32px); padding: 8px 16px 8px 8px; border-radius: var(--corner-radius-xl); background: var(--basic-base); box-shadow: var(--shadow-hover); transform: translateX(-50%); }
+.lk-demo > .tabs { flex: 0 1 auto; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.lk-demo > .switcher { flex: none; white-space: nowrap; }
+@media (max-width: 767px) { .lk-demo { bottom: 80px; } }
+@media print { .lk-demo, .lk-chat { display: none; } }

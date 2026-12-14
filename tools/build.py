@@ -27,7 +27,7 @@ print('components.css: %d файлов · pages.js: %d файлов' % (n, m))
 if '--stamp' in sys.argv:
     import re, time
     v = time.strftime('%Y%m%d%H%M')
-    for f in ('index.html', 'ds/index.html'):
+    for f in ('index.html', 'ds/index.html', 'flow/index.html', 'flow/lk/index.html', 'flow/lk/screens/claims/index.html'):
         path = os.path.join(ROOT, f)
         t = open(path, encoding='utf-8').read()
         open(path, 'w', encoding='utf-8').write(re.sub(r'\?v=[0-9a-z]+', '?v=' + v, t))

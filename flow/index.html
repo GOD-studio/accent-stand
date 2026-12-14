@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Flow · ACCENT · Design stand</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../ds/tokens.css?v=202612140356">
+<link rel="stylesheet" href="../ds/components.css?v=202612140356">
+<link rel="stylesheet" href="../ds/stand.css?v=202612140356">
+<link rel="stylesheet" href="flow.css?v=202612140356">
+<script src="../ds/stand.js?v=202612140356"></script>
+<script src="flow-icons.js?v=202612140356"></script>
+</head>
+<body class="stand ds flow">
+<div id="bar"></div>
+<div class="flow-top">
+  <nav class="breadcrumbs" aria-label="Путь" id="crumbs"></nav>
+</div>
+<main class="flow-pick">
+  <div class="flow-pick__head">
+    <h1 class="t-h2">Flow</h1>
+    <p class="t-paragraph-wide">Сценарии и экраны продуктов ACCENT, собранные на дизайн-системе</p>
+  </div>
+  <div class="flow-pick__tiles" id="tiles"></div>
+</main>
+<script>
+(function () {
+  var S = window.STAND, I = S.icon;
+  document.getElementById('bar').innerHTML = S.topbar('../');
+  document.getElementById('crumbs').innerHTML = '<a href="../index.html" aria-label="Главная стенда">' + I('home') + '</a><span class="breadcrumbs__sep"></span><span>Flow</span>';
+  /* Плитки — ListData: Сайт пока недоступен (State disabled, бейдж «Скоро»), ЛК ведёт на карту экранов кабинета */
+  document.getElementById('tiles').innerHTML =
+    '<div class="list-data" data-background="white" data-state="disabled" aria-disabled="true"><span class="list-data__icon">' + I('world') + '</span><span class="list-data__text"><span class="list-data__title">Сайт</span><span class="list-data__subtitle">Страницы сайта компании</span></span><span class="list-data__value"><span class="promo-badge">Скоро</span></span></div>' +
+    '<a class="list-data" data-background="white" data-link href="lk/index.html"><span class="list-data__icon">' + I('layout-dashboard') + '</span><span class="list-data__text"><span class="list-data__title">Личный кабинет</span><span class="list-data__subtitle">Карта экранов кабинета инвестора</span></span><span class="list-data__value">' + I('chevron-right') + '</span></a>';
+})();
+</script>
+</body>
+</html>

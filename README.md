@@ -1,7 +1,7 @@
 # ACCENT · Design stand
 
-Дизайн-стенд компании ACCENT: главная, витрина дизайн-системы ACCENT DS и (позже) Flow со сценариями
-и прототипами. Стек: чистый HTML / CSS / JS, без сборщика.
+Дизайн-стенд компании ACCENT: главная, витрина дизайн-системы ACCENT DS и Flow — экраны продуктов,
+собранные на дизайн-системе. Стек: чистый HTML / CSS / JS, без сборщика.
 
 ## Запуск
 
@@ -14,6 +14,8 @@ python3 -m http.server 8770
 | Главная стенда | http://localhost:8770/ |
 | Витрина ACCENT DS | http://localhost:8770/ds/ |
 | Страница компонента | http://localhost:8770/ds/#buttons |
+| Flow, карта экранов кабинета | http://localhost:8770/flow/lk/ |
+| Экран в окне: экран, ширина, состояние | http://localhost:8770/flow/lk/#/claims/1280/list |
 | Тёмная тема | добавить `?theme=dark` или переключатель вверху |
 
 Опубликованный стенд: https://god-studio.github.io/accent-stand/
@@ -38,7 +40,9 @@ python3 -m http.server 8770
 | `tokens/figma-tokens.json` | Снимок переменных Figma с Code Syntax (копия из репозитория accent-ds) |
 | `tools/build_tokens.py` | Сборка `tokens.css` и `tokens-data.js` из снимка |
 | `tools/build.py` | Сборка `components.css` и `pages.js` |
-| `flow/` | Сюда будут публиковаться сценарии и прототипы |
+| `flow/index.html` | Flow: выбор продукта — Сайт (скоро) и Личный кабинет |
+| `flow/lk/` | Карта экранов кабинета (`data.js` — зоны и экраны, `map.js` — карта и окно экрана); собранные экраны — `flow/lk/screens/<экран>/` |
+| `flow/flow.css`, `flow/flow-icons.js` | Стили и иконки Flow |
 
 ## Как обновить токены
 
@@ -57,6 +61,13 @@ python3 -m http.server 8770
    образец — `ds/pages/buttons.js`. `<id>` — имя пункта сайдбара в нижнем регистре.
 3. `python3 tools/build.py` — склеить. Компонент сам станет доступным в сайдбаре.
 4. Перед публикацией — `python3 tools/build.py --stamp`: меняет метку `?v=…`, чтобы браузер не взял старые файлы.
+
+## Как добавить экран во Flow
+
+1. Страница — в `flow/lk/screens/<экран>/index.html` на `ds/tokens.css` и `ds/components.css` стенда.
+   Состояния — параметр `?view=…`, служебная панель скрывается `?demo=off`, тёмная тема — `?theme=dark`.
+2. В `flow/lk/data.js` у экрана указать `ready` (путь к странице), `shot` (превью 520 px), `states` и `parts`.
+3. Добавить путь страницы в список `--stamp` в `tools/build.py`.
 
 ## Настройки
 

@@ -1,0 +1,108 @@
+/* Flow стенда ACCENT: выбор продукта, карта экранов и окно экрана.
+   Собрано на токенах и компонентах ACCENT DS (ListData, Breadcrumbs, Tabs, Radiobutton, PromoBadge, StatusBadge,
+   Button, Snackbar). Числом записаны поля и размеры раскладки стенда. */
+
+/* ---------- Каркас страницы Flow: полоса стенда сверху, под ней шапка раздела и рабочее поле ---------- */
+body.flow { display: flex; flex-direction: column; height: 100vh; height: 100dvh; overflow: hidden; background: var(--system-background-gray); }
+.flow-top { display: flex; align-items: center; gap: 24px; flex: none; min-height: 56px; padding: 8px 24px; }
+.flow-top__grow { flex: 1 1 auto; }
+.flow-top .tabs { align-self: center; }
+
+/* ---------- Выбор продукта: две плитки ListData ---------- */
+.flow-pick { display: flex; flex-direction: column; justify-content: center; gap: 32px; flex: 1 1 auto; width: 100%; max-width: 1224px; margin: 0 auto; padding: 40px 24px 80px; box-sizing: border-box; }
+.flow-pick__head { display: flex; flex-direction: column; gap: 8px; }
+.flow-pick__head h1, .flow-pick__head p { margin: 0; }
+.flow-pick__head p { color: var(--basic-grey-3); }
+.flow-pick__tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.flow-pick__tiles .list-data { min-height: 96px; text-decoration: none; }
+a.list-data[data-background="white"]:hover { background: var(--system-button-hover-gray); }
+@media (max-width: 767px) { .flow-pick__tiles { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- Карта: поле с зонами разделов и карточками экранов, двигается и масштабируется ---------- */
+.flow-canvas { position: relative; flex: 1 1 auto; min-height: 0; margin: 0 24px 24px; overflow: hidden; border-radius: var(--corner-radius-xl); background: var(--basic-grey-0); cursor: default; touch-action: none; user-select: none; }
+.flow-canvas.is-panning { cursor: grabbing; }
+.flow-world { position: absolute; left: 0; top: 0; display: grid; grid-template-columns: repeat(3, max-content); align-items: start; gap: 40px; padding: 40px; transform-origin: 0 0; }
+.flow-zone { display: flex; flex-direction: column; gap: 16px; padding: 20px; border-radius: var(--corner-radius-xl); background: var(--basic-base); box-shadow: inset 0 0 0 1px var(--basic-grey-1); }
+.flow-zone__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.flow-zone__title { margin: 0; }
+.flow-zone__grid { display: grid; grid-template-columns: repeat(var(--cols, 3), 176px); gap: 12px; }
+
+/* карточка экрана: превью и подпись; собранный экран открывается, остальные — «ещё не собран» */
+.flow-card { display: flex; flex-direction: column; gap: 8px; width: 176px; padding: 8px; border-radius: var(--corner-radius-l); background: var(--basic-grey-0); color: var(--basic-content); text-align: left; transition: box-shadow .15s, background .15s; }
+.flow-card__shot { position: relative; display: block; height: 104px; overflow: hidden; border-radius: var(--corner-radius-m); background: var(--basic-base); box-shadow: inset 0 0 0 1px var(--basic-grey-1); }
+.flow-card__shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 0 0; }
+.flow-card__shot::before { content: ""; position: absolute; inset: 12px; border-radius: var(--corner-radius-s); background:
+  linear-gradient(var(--basic-grey-1), var(--basic-grey-1)) 0 0 / 28% 100% no-repeat,
+  linear-gradient(var(--basic-grey-0), var(--basic-grey-0)) 36% 0 / 64% 18% no-repeat,
+  linear-gradient(var(--basic-grey-0), var(--basic-grey-0)) 36% 34% / 64% 66% no-repeat; }
+.flow-card__shot:has(img)::before { display: none; }
+.flow-card__text { display: flex; flex-direction: column; gap: 2px; min-width: 0; padding: 0 4px 4px; }
+.flow-card__title { font-size: 12px; line-height: 18px; font-weight: 500; }
+.flow-card__sub { font-size: 12px; line-height: 14px; color: var(--basic-grey-3); }
+.flow-card[data-ready] { cursor: pointer; background: var(--soft-brand-red-10); }
+.flow-card[data-ready]:hover, .flow-card[data-ready]:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--basic-brand-red); }
+.flow-card[data-ready]::after { content: ""; position: absolute; inset: -4px; border-radius: var(--corner-radius-xl); box-shadow: 0 0 0 2px var(--basic-brand-red); animation: flow-pulse 1.8s ease-out infinite; pointer-events: none; }
+.flow-card { position: relative; }
+.flow-card:not([data-ready]) { cursor: default; }
+.flow-card:not([data-ready]) .flow-card__title { color: var(--basic-grey-4); }
+.flow-card.was-here { box-shadow: 0 0 0 3px var(--basic-brand-red); }
+@keyframes flow-pulse { 0% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: scale(1.08); } }
+
+/* легенда и инструменты поверх карты */
+.flow-legend { display: flex; align-items: center; gap: 16px; color: var(--basic-grey-4); }
+.flow-legend i { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: var(--corner-radius-full); vertical-align: 0; }
+.flow-legend .is-ready i { background: var(--basic-brand-red); }
+.flow-legend .is-wip i { box-shadow: inset 0 0 0 1.5px var(--basic-grey-3); }
+.flow-tools { position: absolute; left: 16px; bottom: 16px; z-index: 2; display: flex; align-items: center; gap: 4px; padding: 4px; border-radius: var(--corner-radius-l); background: var(--basic-base); box-shadow: var(--shadow-default); }
+.flow-tools__zoom { min-width: 56px; text-align: center; font-variant-numeric: tabular-nums; color: var(--basic-grey-4); }
+.flow-hint { position: absolute; right: 16px; bottom: 16px; z-index: 2; height: auto; min-height: 24px; white-space: normal; }
+
+/* ---------- Окно экрана: раскрывается из карточки на всё рабочее поле ---------- */
+.flow-area { position: relative; display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+.flow-player { position: absolute; inset: 0; z-index: 10; display: flex; flex-direction: column; background: var(--system-background-gray); }
+.flow-player[hidden] { display: none; }
+.flow-player__body { display: grid; grid-template-columns: 400px minmax(0, 1fr); gap: 24px; flex: 1 1 auto; min-height: 0; margin: 0 24px 24px; padding: 24px; border-radius: var(--corner-radius-xl); background: var(--basic-grey-0); }
+.flow-side { display: flex; flex-direction: column; gap: 20px; min-height: 0; overflow-y: auto; padding: 24px; border-radius: var(--corner-radius-l); background: var(--basic-base); scrollbar-width: thin; }
+.flow-side__tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.flow-side__title { display: flex; flex-direction: column; gap: 8px; }
+.flow-side__title h2, .flow-side__title p { margin: 0; }
+.flow-side__title p { color: var(--basic-grey-4); }
+.flow-side .tabs { align-self: stretch; }
+.flow-side__label { color: var(--basic-grey-3); }
+.flow-states { display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.flow-state { display: flex; align-items: flex-start; gap: 12px; padding: 12px; border-radius: var(--corner-radius-m); cursor: pointer; }
+.flow-state:hover { background: var(--basic-grey-0); }
+.flow-state:has(input:checked) { background: var(--soft-brand-red-10); }
+.flow-state .radiobutton { flex: none; pointer-events: none; }
+.flow-state__text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.flow-state__sub { color: var(--basic-grey-3); }
+.flow-parts { display: flex; flex-direction: column; }
+.flow-parts__row { display: flex; flex-direction: column; gap: 2px; padding: 12px 0; border-top: 1px solid var(--basic-grey-1); }
+.flow-parts__row:first-child { border-top: 0; padding-top: 0; }
+.flow-parts__row b { font-weight: 500; }
+.flow-parts__row span { color: var(--basic-grey-4); }
+.flow-parts__row code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 12px; line-height: 18px; color: var(--basic-grey-4); }
+.flow-side__actions { display: flex; flex-direction: column; gap: 12px; margin-top: auto; padding-top: 8px; }
+.flow-side__actions .btn { width: 100%; }
+
+/* сцена: рамка устройства, страница во фрейме нужной ширины, уменьшенная под размер сцены */
+.flow-stage { position: relative; display: flex; align-items: center; justify-content: center; min-width: 0; min-height: 0; }
+.flow-device { position: relative; flex: none; overflow: hidden; border: 8px solid var(--basic-content); border-radius: 28px; background: var(--basic-base); box-shadow: var(--shadow-hover); }
+.flow-device[data-width="360"] { border-radius: 40px; }
+.flow-device iframe { display: block; border: 0; transform-origin: 0 0; background: var(--system-background-gray); }
+
+/* подсказка — Snackbar, внизу по центру */
+.flow-toast { position: fixed; left: 50%; bottom: 32px; z-index: 50; transform: translate(-50%, 16px); opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; }
+.flow-toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+
+@media (max-width: 1023px) {
+  .flow-player__body { grid-template-columns: minmax(0, 1fr); overflow-y: auto; }
+  .flow-stage { min-height: 560px; }
+  .flow-legend { display: none; }
+}
+@media (max-width: 767px) {
+  .flow-top { flex-wrap: wrap; padding: 8px 16px; }
+  .flow-canvas { margin: 0 16px 16px; }
+  .flow-player__body { margin: 0 16px 16px; padding: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .flow-card[data-ready]::after { animation: none; } .flow-toast { transition: none; } }

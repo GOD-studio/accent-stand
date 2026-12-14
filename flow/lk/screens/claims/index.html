@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Заявки · Личный кабинет ACCENT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<!-- ACCENT DS: токены и компоненты стенда -->
+<link rel="stylesheet" href="../../../../ds/tokens.css?v=202612140356">
+<link rel="stylesheet" href="../../../../ds/components.css?v=202612140356">
+<!-- Каркас кабинета и блоки, которых пока нет в дизайн-системе -->
+<link rel="stylesheet" href="lk.css?v=202612140356">
+</head>
+<!--
+  Страница «Заявки — список», /personal/claims.
+  Состояния переключаются атрибутом data-view на body: list · empty · nofound · loading · error
+  (в адресе: ?view=empty, тёмная тема: ?theme=dark, без служебной панели: ?demo=off).
+  Блок с data-show виден в перечисленных состояниях. Состав «блок → компонент» — в окне экрана во Flow.
+-->
+<body class="ds lk" data-view="list">
+<div class="lk-shell">
+
+  <!-- ============ Sidebar (ACCENT DS · Конструктор ЛК) ============ -->
+  <aside class="sidebar" data-state="open" aria-label="Боковое меню">
+    <div class="sidebar__header"><a class="sidebar__logo" href="#" aria-label="ACCENT" data-logo></a></div>
+    <nav class="sidebar__items" aria-label="Разделы">
+      <a class="item" href="#" aria-label="Главная"><span class="icon" data-icon="home" aria-hidden="true"></span><span>Главная</span></a>
+      <a class="item" href="#" aria-label="Заявки" aria-current="page"><span class="icon" data-icon="file-invoice" aria-hidden="true"></span><span>Заявки</span></a>
+      <span class="sidebar__group">Паевые фонды</span>
+      <a class="item" href="#" aria-label="Витрина фондов"><span class="icon" data-icon="building-store" aria-hidden="true"></span><span>Витрина фондов</span></a>
+      <a class="item" href="#" aria-label="Мой портфель"><span class="icon" data-icon="briefcase" aria-hidden="true"></span><span>Мой портфель</span></a>
+      <span class="sidebar__group">Информация</span>
+      <a class="item" href="#" aria-label="Новости компании"><span class="icon" data-icon="news" aria-hidden="true"></span><span>Новости компании</span></a>
+      <a class="item" href="#" aria-label="Часто задаваемые вопросы"><span class="icon" data-icon="help-circle" aria-hidden="true"></span><span>Часто задаваемые вопросы</span></a>
+      <a class="item" href="#" aria-label="Раскрытие информации"><span class="icon" data-icon="info-circle" aria-hidden="true"></span><span>Раскрытие информации</span></a>
+    </nav>
+    <button class="nav-arrow sidebar__collapse" type="button" data-theme="gray" data-size="small" data-direction="left" aria-expanded="true" aria-label="Свернуть меню"><span class="icon" data-icon="chevron-left" aria-hidden="true"></span></button>
+    <div class="sidebar__calendar">
+      <div class="sidebar__widget">
+        <span class="sidebar__widget-title">Календарь инвестора</span>
+        <div class="sidebar__event"><span class="sidebar__event-date"><span class="sidebar__event-day">16</span><span class="sidebar__event-month">окт</span></span><span class="sidebar__event-text"><span class="sidebar__event-title">Вебинар</span><span class="sidebar__event-subtitle">Рынок коммерческой недвижимости</span></span></div>
+        <div class="sidebar__event"><span class="sidebar__event-date"><span class="sidebar__event-day">16</span><span class="sidebar__event-month">дек</span></span><span class="sidebar__event-text"><span class="sidebar__event-title">Опрос ACCENT</span><span class="sidebar__event-subtitle">Розыгрыш подарков</span></span></div>
+      </div>
+    </div>
+  </aside>
+  <div class="lk-scrim" aria-hidden="true"></div>
+
+  <div class="lk-main">
+
+    <!-- ============ Header · Type page (ACCENT DS · Конструктор ЛК) ============ -->
+    <header class="header" data-type="page">
+      <div class="header__nav">
+        <div class="lk-nav-left">
+          <button class="btn lk-burger" type="button" data-type="secondary" data-size="small" data-icon-only aria-label="Открыть меню" aria-expanded="false"><span class="icon" data-icon="menu-2" aria-hidden="true"></span></button>
+          <nav class="breadcrumbs" aria-label="Путь"><a href="#" aria-label="Главная"><span class="icon" data-icon="home" aria-hidden="true"></span></a><span class="breadcrumbs__sep"></span><span>Заявки</span></nav>
+        </div>
+        <div class="header__right">
+          <a class="btn" href="#" data-type="secondary" data-size="small" data-icon-only aria-label="Сообщения"><span class="icon" data-icon="message" aria-hidden="true"></span></a>
+          <span class="header__notifications"><a class="btn" href="#" data-type="secondary" data-size="small" data-icon-only aria-label="Уведомления"><span class="icon" data-icon="bell" aria-hidden="true"></span></a><span class="notification-badge" role="status" aria-label="Есть новое"></span></span>
+          <button class="header__name-card" type="button" aria-haspopup="menu" aria-label="Профиль: Александр Иванов"><span class="avatar" data-type="letters" data-color="red">АИ</span><span class="header__name-text"><span class="header__name">Александр Иванов</span></span></button>
+        </div>
+      </div>
+      <div class="header__main">
+        <div class="header__line">
+          <div class="header__title-group">
+            <div class="header__title"><h1 class="header__heading">Заявки</h1></div>
+          </div>
+          <div class="header__actions">
+            <button class="btn" type="button" data-type="outline" data-size="small"><span class="icon" data-icon="plus" aria-hidden="true"></span><span>Подать обращение</span></button>
+            <!-- в пустом списке основное действие стоит в самом сообщении, поэтому здесь скрыто -->
+            <a class="btn" href="#" data-type="primary" data-size="small" data-show="list nofound loading error"><span class="icon" data-icon="plus" aria-hidden="true"></span><span>Подать заявку</span></a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="lk-content">
+      <section class="lk-card" aria-label="Список заявок">
+
+        <!-- ============ Фильтр: Search compact, Button, Select ============ -->
+        <div class="lk-filter" data-show="list nofound loading">
+          <div class="lk-filter__main">
+            <div class="search" data-type="compact">
+              <label class="search__input">
+                <span class="search__icon"><span class="icon" data-icon="search" aria-hidden="true"></span></span>
+                <input class="search__control" type="search" aria-label="Номер заявки или договора" placeholder="Номер заявки или договора">
+                <button class="search__clear" type="button" aria-label="Очистить"><span class="icon" data-icon="x" aria-hidden="true"></span></button>
+              </label>
+            </div>
+            <button class="btn" type="button" data-type="secondary" data-size="small" data-toggle="claims-advanced" aria-expanded="false" aria-controls="claims-advanced"><span class="icon" data-icon="adjustments-horizontal" aria-hidden="true"></span><span>Расширенный поиск</span></button>
+          </div>
+          <div class="lk-filter__more" id="claims-advanced" hidden>
+            <div class="select">
+              <label class="textfield"><span class="textfield__input"><span class="textfield__title"><span class="textfield__label">Статус</span><input class="textfield__control" type="text" role="combobox" aria-haspopup="listbox" aria-expanded="false" readonly placeholder=" "></span><span class="textfield__icon"><span class="icon" data-icon="chevron-down" aria-hidden="true"></span></span></span></label>
+              <div class="dropdown select__list" data-scroll role="listbox">
+                <button class="item" type="button" role="option"><span>Новая</span></button>
+                <button class="item" type="button" role="option"><span>В работе</span></button>
+                <button class="item" type="button" role="option"><span>Необходимы уточнения</span></button>
+                <button class="item" type="button" role="option"><span>Требуется подпись</span></button>
+                <button class="item" type="button" role="option"><span>Исполнена</span></button>
+                <button class="item" type="button" role="option"><span>Частично исполнена</span></button>
+                <button class="item" type="button" role="option"><span>Отклонена</span></button>
+                <button class="item" type="button" role="option"><span>Ошибочная</span></button>
+                <button class="item" type="button" role="option"><span>Отменена</span></button>
+              </div>
+            </div>
+            <div class="select">
+              <label class="textfield"><span class="textfield__input"><span class="textfield__title"><span class="textfield__label">Тип продукта</span><input class="textfield__control" type="text" role="combobox" aria-haspopup="listbox" aria-expanded="false" readonly placeholder=" "></span><span class="textfield__icon"><span class="icon" data-icon="chevron-down" aria-hidden="true"></span></span></span></label>
+              <div class="dropdown select__list" role="listbox">
+                <button class="item" type="button" role="option"><span>Паевые фонды</span></button>
+                <button class="item" type="button" role="option"><span>Не в рамках продукта</span></button>
+              </div>
+            </div>
+            <div class="select">
+              <label class="textfield"><span class="textfield__input"><span class="textfield__title"><span class="textfield__label">Тип заявки</span><input class="textfield__control" type="text" role="combobox" aria-haspopup="listbox" aria-expanded="false" readonly placeholder=" "></span><span class="textfield__icon"><span class="icon" data-icon="chevron-down" aria-hidden="true"></span></span></span></label>
+              <div class="dropdown select__list" data-scroll role="listbox">
+                <button class="item" type="button" role="option"><span>Открытие лицевого счёта</span></button>
+                <button class="item" type="button" role="option"><span>Приобретение паёв</span></button>
+                <button class="item" type="button" role="option"><span>Погашение паёв</span></button>
+                <button class="item" type="button" role="option"><span>Обмен паёв</span></button>
+                <button class="item" type="button" role="option"><span>Обращение</span></button>
+                <button class="item" type="button" role="option"><span>Изменение персональных данных</span></button>
+                <button class="item" type="button" role="option"><span>Обновление основных реквизитов</span></button>
+                <button class="item" type="button" role="option"><span>Подтверждение квалификации</span></button>
+                <button class="item" type="button" role="option"><span>Установка кодового слова</span></button>
+                <button class="item" type="button" role="option"><span>Изменение способа доставки корреспонденции</span></button>
+              </div>
+            </div>
+            <div class="select">
+              <label class="textfield"><span class="textfield__input"><span class="textfield__title"><span class="textfield__label">Неактивные заявки</span><input class="textfield__control" type="text" role="combobox" aria-haspopup="listbox" aria-expanded="false" readonly placeholder=" " value="Показать"></span><span class="textfield__icon"><span class="icon" data-icon="chevron-down" aria-hidden="true"></span></span></span></label>
+              <div class="dropdown select__list" role="listbox">
+                <button class="item" type="button" role="option"><span>Показать</span></button>
+                <button class="item" type="button" role="option"><span>Скрыть</span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============ Состояние «list»: таблица заявок и Pagination ============ -->
+        <div class="lk-table" data-table="claims" role="table" aria-label="Заявки" data-show="list">
+          <div class="lk-table__head" role="row">
+            <span role="columnheader">Номер и дата подачи заявки</span>
+            <span role="columnheader">Тип заявки</span>
+            <span role="columnheader">Фонд</span>
+            <span role="columnheader">Статус</span>
+          </div>
+
+          <a class="lk-table__row" role="row" href="#">
+            <span class="lk-table__cell" role="cell" data-col="number"><span class="lk-table__pair"><span class="lk-table__label">Номер заявки</span><span class="lk-table__title">№ 001284</span></span><span class="lk-table__pair"><span class="lk-table__label">Дата подачи</span><span class="lk-table__sub">12.12.2026</span></span></span>
+            <span class="lk-table__cell" role="cell" data-col="kind"><span class="lk-table__title">Приобретение паёв</span><span class="lk-table__sub">Паевые фонды</span></span>
+            <span class="lk-table__cell" role="cell" data-col="fund"><span>АКЦЕНТ 5</span></span>
+            <span class="lk-table__cell" role="cell" data-col="status"><span class="status-badge" data-view="icon" data-theme="orange" data-background="soft"><span class="icon" data-icon="writing-sign" aria-hidden="true"></span><span class="status-badge__caption">Требуется подпись</span></span></span>
+          </a>
+          <a class="lk-table__row" role="row" href="#">
+            <span class="lk-table__cell" role="cell" data-col="number"><span class="lk-table__pair"><span class="lk-table__label">Номер заявки</span><span class="lk-table__title">№ 001279</span></span><span class="lk-table__pair"><span class="lk-table__label">Дата подачи</span><span class="lk-table__sub">11.12.2026</span></span></span>
+            <span class="lk-table__cell" role="cell" data-col="kind"><span class="lk-table__title">Обращение</span><span class="lk-table__sub">Не в рамках продукта</span></span>
+            <span class="lk-table__cell" role="cell" data-col="fund"><span>—</span></span>
+            <span class="lk-table__cell" role="cell" data-col="status"><span class="status-badge" data-view="icon" data-theme="blue" data-background="soft"><span class="icon" data-icon="progress" aria-hidden="true"></span><span class="status-badge__caption">В работе</span></span></span>
+          </a>
+          <a class="lk-table__row" role="row" href="#">
+            <span class="lk-table__cell" role="cell" data-col="number"><span class="lk-table__pair"><span class="lk-table__label">Номер заявки</span><span class="lk-table__title">№ 001251</span></span><span class="lk-table__pair"><span class="lk-table__label">Дата подачи</span><span class="lk-table__sub">04.12.2026</span></span></span>
+            <span class="lk-table__cell" role="cell" data-col="kind"><span class="lk-table__title">Изменение способа доставки корреспонденции</span><span class="lk-table__sub">Не в рамках продукта</span></span>
+            <span class="lk-table__cell" role="cell" data-col="fund"><span>—</span></span>
+            <span class="lk-table__cell" role="cell" data-col="status"><span class="status-badge" data-view="icon" data-theme="gray" data-background="soft"><span class="icon" data-icon="clock" aria-hidden="true"></span><span class="status-badge__caption">Новая</span></span></span>
+          </a>
+          <a class="lk-table__row" role="row" href="#">
+            <span class="lk-table__cell" role="cell" data-col="number"><span class="lk-table__pair"><span class="lk-table__label">Номер заявки</span><span class="lk-table__title">№ 001198</span></span><span class="lk-table__pair"><span class="lk-table__label">Дата подачи</span><span class="lk-table__sub">21.11.2026</span></span></span>
+            <span class="lk-table__cell" role="cell" data-col="kind"><span class="lk-table__title">Подтверждение квалификации</span><span class="lk-table__sub">Не в рамках продукта</span></span>
+            <span class="lk-table__cell" role="cell" data-col="fund"><span>—</span></span>
+            <span class="lk-table__cell" role="cell" data-col="status"><span class="status-badge" data-view="icon" data-theme="orange" data-background="soft"><span class="icon" data-icon="alert-circle" aria-hidden="true"></span><span class="status-badge__caption">Необходимы уточнения</span></span></span>
+          </a>
+          <a class="lk-table__row" role="row" href="#">
+            <span class="lk-table__cell" role="cell" data-col="number"><span class="lk-table__pair"><span class="lk-table__label">Номер заявки</span><span class="lk-table__title">№ 001102</span></span><span class="lk-table__pair"><span class="lk-table__label">Дата подачи</span><span class="lk-table__sub">07.11.2026</span></span></span>
+            <span class="lk-table__cell" role="cell" data-col="kind"><span class="lk-table__title">Погашение паёв</span><span class="lk-table__sub">Паевые фонды</span></span>
+            <span class="lk-table__cell" role="cell" data-col="fund"><span>АКЦЕНТ 4</span></span>
+            <span class="lk-table__cell" role="cell" data-col="status"><span class="status-badge" data-view="icon" data-theme="green" data-background="soft"><span class="icon" data-icon="circle-check" aria-hidden="true"></span><span class="status-badge__caption">Исполнена</span></span></span>
+          </a>
+          <a class="lk-table__row" role="row" href="#">
+            <span class="lk-table__cell" role="cell" data-col="number"><span class="lk-table__pair"><span class="lk-table__label">Номер заявки</span><span class="lk-table__title">№ 000987</span></span><span class="lk-table__pair"><span class="lk-table__label">Дата подачи</span><span class="lk-table__sub">16.10.2026</span></span></span>
+            <span class="lk-table__cell" role="cell" data-col="kind"><span class="lk-table__title">Обмен паёв</span><span class="lk-table__sub">Паевые фонды</span></span>
+            <span class="lk-table__cell" role="cell" data-col="fund"><span>АКЦЕНТ 4</span></span>
+            <span class="lk-table__cell" role="cell" data-col="status"><span class="status-badge" data-view="icon" data-theme="red" data-background="soft"><span class="icon" data-icon="circle-x" aria-hidden="true"></span><span class="status-badge__caption">Отклонена</span></span></span>
+          </a>
+          <a class="lk-table__row" role="row" href="#">
+            <span class="lk-table__cell" role="cell" data-col="number"><span class="lk-table__pair"><span class="lk-table__label">Номер заявки</span><span class="lk-table__title">№ 000954</span></span><span class="lk-table__pair"><span class="lk-table__label">Дата подачи</span><span class="lk-table__sub">09.10.2026</span></span></span>
+            <span class="lk-table__cell" role="cell" data-col="kind"><span class="lk-table__title">Открытие лицевого счёта</span><span class="lk-table__sub">Паевые фонды</span></span>
+            <span class="lk-table__cell" role="cell" data-col="fund"><span>АКЦЕНТ 5</span></span>
+            <span class="lk-table__cell" role="cell" data-col="status"><span class="status-badge" data-view="icon" data-theme="green" data-background="soft"><span class="icon" data-icon="circle-check" aria-hidden="true"></span><span class="status-badge__caption">Исполнена</span></span></span>
+          </a>
+          <a class="lk-table__row" role="row" href="#">
+            <span class="lk-table__cell" role="cell" data-col="number"><span class="lk-table__pair"><span class="lk-table__label">Номер заявки</span><span class="lk-table__title">№ 000910</span></span><span class="lk-table__pair"><span class="lk-table__label">Дата подачи</span><span class="lk-table__sub">01.10.2026</span></span></span>
+            <span class="lk-table__cell" role="cell" data-col="kind"><span class="lk-table__title">Установка кодового слова</span><span class="lk-table__sub">Не в рамках продукта</span></span>
+            <span class="lk-table__cell" role="cell" data-col="fund"><span>—</span></span>
+            <span class="lk-table__cell" role="cell" data-col="status"><span class="status-badge" data-view="icon" data-theme="gray" data-background="soft"><span class="icon" data-icon="ban" aria-hidden="true"></span><span class="status-badge__caption">Отменена</span></span></span>
+          </a>
+
+          <div class="lk-table__footer">
+            <nav class="pagination" aria-label="Страницы">
+              <ul class="pagination__pages">
+                <li><button class="pagination-arrow" type="button" data-side="left" disabled aria-label="Предыдущая страница"><span class="icon" data-icon="chevron-left" aria-hidden="true"></span></button></li>
+                <li><button class="pagination-number" type="button" aria-current="page">1</button></li>
+                <li><button class="pagination-number" type="button">2</button></li>
+                <li><button class="pagination-number" type="button">3</button></li>
+                <li><button class="pagination-more" type="button" data-direction="next" aria-label="Следующие страницы"><span class="icon" data-icon="dots" aria-hidden="true"></span><span class="icon" data-icon="chevron-right" aria-hidden="true"></span></button></li>
+                <li><button class="pagination-number" type="button">12</button></li>
+                <li><button class="pagination-arrow" type="button" data-side="right" aria-label="Следующая страница"><span class="icon" data-icon="chevron-right" aria-hidden="true"></span></button></li>
+              </ul>
+            </nav>
+          </div>
+        </div>
+
+        <!-- ============ Состояние «empty»: заявок ещё нет — ContentView ============ -->
+        <div class="lk-state" data-show="empty">
+          <div class="content-view">
+            <div class="content-view__main">
+              <img class="content-view__illustration" src="../../../../assets/placeholder.png" alt="">
+              <div class="content-view__text">
+                <h2 class="content-view__title">Добро пожаловать</h2>
+                <p class="content-view__description">Тут будет отображаться список ваших заявок</p>
+              </div>
+            </div>
+            <div class="content-view__actions">
+              <div class="content-view__buttons">
+                <a class="btn" href="#" data-type="primary" data-size="medium"><span>Подать заявку</span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============ Состояние «nofound»: по фильтрам ничего нет — ContentView без кнопок ============ -->
+        <div class="lk-state" data-show="nofound">
+          <div class="content-view">
+            <div class="content-view__main">
+              <img class="content-view__illustration" src="../../../../assets/placeholder.png" alt="">
+              <div class="content-view__text">
+                <h2 class="content-view__title">По выбранным фильтрам сведений нет</h2>
+                <p class="content-view__description">Попробуйте изменить фильтры и повторить поиск</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============ Состояние «loading»: Preloader ============ -->
+        <div class="lk-state" data-show="loading"><span class="preloader" role="status" aria-label="Загрузка"></span></div>
+
+        <!-- ============ Состояние «error»: ErrorLoad big ============ -->
+        <div class="lk-state" data-show="error">
+          <div class="error-load" data-cardinal-direction="vertical" data-big role="alert">
+            <div class="error-load__text">
+              <p class="error-load__title">Не удалось загрузить заявки</p>
+              <p class="error-load__description">Проверьте соединение и повторите попытку</p>
+            </div>
+            <button class="btn" type="button" data-type="primary" data-size="medium" data-icon-only aria-label="Повторить загрузку"><span class="icon" data-icon="rotate-clockwise" aria-hidden="true"></span></button>
+          </div>
+        </div>
+
+      </section>
+    </main>
+
+    <!-- ============ Footer: контакты, предупреждение, сведения о компании ============ -->
+    <footer class="lk-footer">
+      <div class="lk-footer__top">
+        <div class="lk-footer__contact">
+          <span class="t-caption-wide lk-footer__muted">Контактный телефон</span>
+          <a class="lk-footer__phone" href="tel:88002223855">8 800 222 38 55</a>
+          <span class="t-caption-wide lk-footer__muted">Рабочие дни: пн – пт, 10:00 – 19:00</span>
+        </div>
+        <button class="btn" type="button" data-type="secondary" data-size="small"><span>Оставить отзыв</span></button>
+      </div>
+      <div class="lk-footer__line"></div>
+      <p class="lk-footer__notice">В целях безопасности не сообщайте никому логин, пароль и код подтверждения. Всегда проверяйте адрес сайта в строке браузера: https://lk.accent-am.ru</p>
+      <div class="lk-footer__legal">
+        <p>Услуги по управлению активами оказываются Обществом с ограниченной ответственностью «АКЦЕНТ УПРАВЛЕНИЕ АКТИВАМИ» (сокращённое наименование — ООО «АКЦЕНТ УПРАВЛЕНИЕ АКТИВАМИ»).</p>
+        <p>Лицензия ООО «АКЦЕНТ УПРАВЛЕНИЕ АКТИВАМИ» № 21-000-1-01009 от 21.08.2017 на осуществление деятельности по управлению инвестиционными фондами, паевыми инвестиционными фондами и негосударственными пенсионными фондами, выдана Банком России без ограничения срока действия.</p>
+        <p>Подробную информацию об ООО «АКЦЕНТ УПРАВЛЕНИЕ АКТИВАМИ» и паевых инвестиционных фондах (далее — ПИФ), а также правила доверительного управления (ПДУ) ПИФ и иные документы можно получить:</p>
+        <ul>
+          <li>на сайте: www.accent-am.ru;</li>
+          <li>по телефону: 8 800 222-38-55;</li>
+          <li>в офисе компании: 123112, г. Москва, вн. тер. г. муниципальный округ Пресненский, 1-й Красногвардейский проезд, дом 15, помещ. 1/4 (пн – пт: 10:00 – 19:00, сб – вс: выходной).</li>
+        </ul>
+        <p>Перед покупкой инвестиционного пая внимательно ознакомьтесь с правилами доверительного управления ПИФ. Стоимость паёв может как расти, так и падать. Результаты инвестирования в прошлом не гарантируют доходы в будущем. Ни государство, ни ООО «АКЦЕНТ УПРАВЛЕНИЕ АКТИВАМИ» не гарантируют доходность вложений в ПИФ.</p>
+        <p>Номера и даты регистрации ПДУ Банком России:</p>
+        <ul>
+          <li>ЗПИФ комбинированный «АКЦЕНТ ФОНД I – РЕНТНАЯ ЛОГИСТИЧЕСКАЯ НЕДВИЖИМОСТЬ» (инвестиционные паи предназначены исключительно для квалифицированных инвесторов) — 3508 от 06.06.2018;</li>
+          <li>ЗПИФ комбинированный «АКЦЕНТ 4» (инвестиционные паи предназначены исключительно для квалифицированных инвесторов) — 3872 от 03.10.2019;</li>
+          <li>ЗПИФ недвижимости «Акцент 5» — 7385 от 27.10.2025.</li>
+        </ul>
+      </div>
+      <div class="lk-footer__line"></div>
+      <div class="lk-footer__links">
+        <a href="#">Раскрытие информации</a>
+        <a href="#"><span>Официальный сайт ООО «АКЦЕНТ УПРАВЛЕНИЕ АКТИВАМИ»</span><span class="icon" data-icon="external-link" aria-hidden="true"></span></a>
+        <span class="lk-footer__muted">Строка разработчика платформы и годы — как на действующей странице</span>
+      </div>
+    </footer>
+
+  </div>
+</div>
+
+<!-- Кнопка чата: Button Primary, только иконка -->
+<button class="btn lk-chat" type="button" data-type="primary" data-size="medium" data-icon-only aria-label="Написать в чат"><span class="icon" data-icon="message-circle" aria-hidden="true"></span></button>
+
+<!-- Служебная панель примера. В макет не входит: переключает состояние страницы и тему -->
+<div class="lk-demo" role="group" aria-label="Служебная панель примера, в макет не входит">
+  <div class="tabs" role="tablist" aria-label="Состояние страницы">
+    <button class="tabs__tab" role="tab" type="button" data-view-go="list" aria-selected="true">Список</button>
+    <button class="tabs__tab" role="tab" type="button" data-view-go="empty" aria-selected="false">Пусто</button>
+    <button class="tabs__tab" role="tab" type="button" data-view-go="nofound" aria-selected="false">Нет по фильтрам</button>
+    <button class="tabs__tab" role="tab" type="button" data-view-go="loading" aria-selected="false">Загрузка</button>
+    <button class="tabs__tab" role="tab" type="button" data-view-go="error" aria-selected="false">Ошибка</button>
+  </div>
+  <label class="switcher"><span>Тёмная тема</span><input type="checkbox" id="lk-theme"><span class="switcher__body"></span></label>
+</div>
+
+<script src="lk-icons.js?v=202612140356"></script>
+<script src="lk.js?v=202612140356"></script>
+</body>
+</html>
